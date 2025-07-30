@@ -87,15 +87,15 @@ export function ScheduleView() {
                                 {timeSlots.map(time => {
                                     const isHalfHour = time.endsWith('00') || time.endsWith('30');
                                     return (
-                                    <TableRow key={time} className={cn(!isHalfHour && "h-4")}>
-                                        <TableCell className={cn("font-medium text-muted-foreground align-top pt-3", isHalfHour ? "text-sm" : "text-xs")}>{isHalfHour ? time : ""}</TableCell>
+                                    <TableRow key={time} className="h-4">
+                                        <TableCell className={cn("font-medium text-muted-foreground align-top pt-3", isHalfHour ? "text-sm" : "text-xs opacity-70")}>{time}</TableCell>
                                         {barbers.map(barber => {
                                             const appointment = getAppointment(selectedDate, time, barber.id);
                                             const customer = appointment ? customers.find(c => c.id === appointment.customerId) : null;
                                             const service = appointment ? services.find(s => s.id === appointment.serviceId) : null;
                                             
                                             return (
-                                                <TableCell key={barber.id} className={cn("p-0 align-top border-l", isHalfHour && "border-b-2 border-dashed")} onClick={() => !appointment && handleSlotClick(time, barber.id)}>
+                                                <TableCell key={barber.id} className={cn("p-0 align-top border-l", (time.endsWith('00')) && "border-b-2 border-dashed")} onClick={() => !appointment && handleSlotClick(time, barber.id)}>
                                                     {appointment && customer && service ? (
                                                         <div className="bg-sky-100 border border-sky-200 text-sky-900 p-2 rounded-lg h-full flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow cursor-pointer m-px">
                                                             <div>
