@@ -1,7 +1,7 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, ChevronUp, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, Archive, History } from 'lucide-react';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, ChevronUp, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, Archive, History, Receipt, Wallet, ArrowUpCircle, ArrowDownCircle, PlusCircle, Pencil } from 'lucide-react';
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 
@@ -42,16 +42,24 @@ const links = [
     },
     { 
         label: 'Financeiro', 
-        icon: DollarSign, 
+        icon: Wallet, 
         tooltip: "Financeiro",
-        subLinks: [] 
+        subLinks: [
+            { href: '/financeiro/comissoes', label: 'Comissões', icon: Receipt, tooltip: "Comissões" },
+            { href: '/financeiro/balanco', label: 'Balanço', icon: BarChart2, tooltip: "Balanço" },
+            { href: '/financeiro/contas-a-pagar', label: 'Contas a Pagar', icon: ArrowUpCircle, tooltip: "Contas a Pagar" },
+            { href: '/financeiro/contas-a-receber', label: 'Contas a Receber', icon: ArrowDownCircle, tooltip: "Contas a Receber" },
+            { href: '/financeiro/criar-despesa', label: 'Criar Despesa', icon: PlusCircle, tooltip: "Criar Despesa" },
+            { href: '/financeiro/criar-receita', label: 'Criar Receita', icon: PlusCircle, tooltip: "Criar Receita" },
+            { href: '/financeiro/cadastros', label: 'Cadastros', icon: Pencil, tooltip: "Cadastros" },
+        ] 
     },
     { href: '/subscriptions', label: 'Painel de Assinaturas', icon: CreditCard, tooltip: "Painel de Assinaturas" },
 ];
 
 export function MainNav() {
     const pathname = usePathname();
-    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Relatórios": false, "Caixa": false });
+    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Relatórios": false, "Caixa": false, "Financeiro": false });
 
     const toggleMenu = (label: string) => {
         setOpenMenus(prev => ({ ...prev, [label]: !prev[label] }));
