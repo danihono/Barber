@@ -1,7 +1,7 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, ChevronUp, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, Archive, History, Receipt, Wallet, ArrowUpCircle, ArrowDownCircle, PlusCircle, Pencil } from 'lucide-react';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, ChevronUp, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, Archive, History, Receipt, Wallet, ArrowUpCircle, ArrowDownCircle, PlusCircle, Pencil, FileSignature } from 'lucide-react';
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 
@@ -54,12 +54,20 @@ const links = [
             { href: '/financeiro/cadastros', label: 'Cadastros', icon: Pencil, tooltip: "Cadastros" },
         ] 
     },
-    { href: '/subscriptions', label: 'Painel de Assinaturas', icon: CreditCard, tooltip: "Painel de Assinaturas" },
+    { 
+        label: 'Painel de Assinaturas', 
+        icon: CreditCard, 
+        tooltip: "Painel de Assinaturas",
+        subLinks: [
+            { href: '/subscriptions', label: 'Planos', icon: FileText, tooltip: "Planos de Assinatura" },
+            { href: '/subscriptions/contratos-ativos', label: 'Contratos Ativos', icon: FileSignature, tooltip: "Contratos Ativos" },
+        ]
+    },
 ];
 
 export function MainNav() {
     const pathname = usePathname();
-    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Relatórios": false, "Caixa": false, "Financeiro": false });
+    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Relatórios": false, "Caixa": false, "Financeiro": false, "Painel de Assinaturas": false });
 
     const toggleMenu = (label: string) => {
         setOpenMenus(prev => ({ ...prev, [label]: !prev[label] }));
