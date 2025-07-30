@@ -37,9 +37,9 @@ export const customers: Customer[] = [
 ];
 
 export const barbers: Barber[] = [
-    { id: '1', name: 'Frankie' },
-    { id: '2', name: 'Vinny' },
-    { id: '3', name: 'Tony' },
+    { id: '1', name: 'Everton' },
+    { id: '2', name: 'Eduardo' },
+    { id: '3', name: 'Raimundo' },
 ];
 
 export const services: Service[] = [
