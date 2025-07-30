@@ -54,20 +54,13 @@ const links = [
             { href: '/financeiro/cadastros', label: 'Cadastros', icon: Pencil, tooltip: "Cadastros" },
         ] 
     },
-    { 
-        label: 'Painel de Assinaturas', 
-        icon: CreditCard, 
-        tooltip: "Painel de Assinaturas",
-        subLinks: [
-            { href: '/subscriptions', label: 'Planos', icon: FileText, tooltip: "Planos de Assinatura" },
-            { href: '/subscriptions/contratos-ativos', label: 'Contratos Ativos', icon: FileSignature, tooltip: "Contratos Ativos" },
-        ]
-    },
+    { href: '/subscriptions', label: 'Planos', icon: FileText, tooltip: "Planos" },
+    { href: '/contratos', label: 'Contratos/Vendas', icon: FileSignature, tooltip: "Contratos/Vendas" },
 ];
 
 export function MainNav() {
     const pathname = usePathname();
-    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Relatórios": false, "Caixa": false, "Financeiro": false, "Painel de Assinaturas": false });
+    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Relatórios": false, "Caixa": false, "Financeiro": false });
 
     const toggleMenu = (label: string) => {
         setOpenMenus(prev => ({ ...prev, [label]: !prev[label] }));
@@ -76,10 +69,12 @@ export function MainNav() {
     React.useEffect(() => {
         links.forEach(link => {
             if (link.subLinks && link.subLinks.some(sub => pathname.startsWith(sub.href))) {
-                setOpenMenus(prev => ({...prev, [link.label]: true}));
+                if (!openMenus[link.label]) {
+                    setOpenMenus(prev => ({...prev, [link.label]: true}));
+                }
             }
         });
-    }, [pathname]);
+    }, [pathname, openMenus]);
 
     return (
         <nav>
@@ -90,7 +85,7 @@ export function MainNav() {
                              <>
                                 <SidebarMenuButton 
                                     onClick={() => toggleMenu(link.label)} 
-                                    isActive={link.subLinks.some(sub => pathname.startsWith(sub.href))}
+                                    isActive={pathname.startsWith('/' + link.label.toLowerCase())}
                                     tooltip={link.tooltip}
                                 >
                                     <link.icon />
