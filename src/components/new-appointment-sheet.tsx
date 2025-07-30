@@ -28,9 +28,10 @@ const appointmentSchema = z.object({
 
 type AppointmentFormValues = z.infer<typeof appointmentSchema>
 
-const timeSlots = Array.from({ length: 10 }, (_, i) => {
-    const hour = i + 9;
-    return `${hour.toString().padStart(2, '0')}:00`;
+const timeSlots = Array.from({ length: 18 }, (_, i) => {
+    const hour = Math.floor(i / 2) + 9;
+    const minute = i % 2 === 0 ? '00' : '30';
+    return `${hour.toString().padStart(2, '0')}:${minute}`;
 });
 
 export function NewAppointmentSheet() {
