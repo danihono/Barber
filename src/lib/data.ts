@@ -43,11 +43,21 @@ export const barbers: Barber[] = [
 ];
 
 export const services: Service[] = [
-    { id: '1', name: 'Corte Clássico', duration: 30, price: 30 },
-    { id: '2', name: 'Aparar Barba', duration: 15, price: 15 },
-    { id: '3', name: 'Toalha Quente', duration: 30, price: 40 },
-    { id: '4', name: 'Corte e Barba', duration: 60, price: 65 },
-    { id: '5', name: 'Corte Infantil', duration: 30, price: 25 },
+    { id: '1', name: 'Barba', duration: 30, price: 30 },
+    { id: '2', name: 'Corte de Cabelo', duration: 45, price: 45 },
+    { id: '3', name: 'Corte Maquina', duration: 30, price: 35 },
+    { id: '4', name: 'Depilação de Orelha', duration: 15, price: 15 },
+    { id: '5', name: 'Depilação Nariz', duration: 15, price: 15 },
+    { id: '6', name: 'Hidratação', duration: 45, price: 50 },
+    { id: '7', name: 'Limpeza de Pele Facial', duration: 60, price: 80 },
+    { id: '8', name: 'Luzes', duration: 90, price: 120 },
+    { id: '9', name: 'Pezinho Barba', duration: 15, price: 10 },
+    { id: '10', name: 'Pigmentação', duration: 60, price: 70 },
+    { id: '11', name: 'Platinado', duration: 120, price: 200 },
+    { id: '12', name: 'Relaxamento', duration: 60, price: 90 },
+    { id: '13', name: 'Selagem', duration: 90, price: 150 },
+    { id: '14', name: 'Sobrancelha', duration: 20, price: 25 },
+    { id: '15', name: 'Tintura', duration: 60, price: 80 },
 ];
 
 // Get today's date to make appointments relevant
