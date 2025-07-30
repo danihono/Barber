@@ -1,7 +1,7 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, ChevronUp, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award } from 'lucide-react';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, ChevronUp, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, Archive, History } from 'lucide-react';
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 
@@ -34,7 +34,11 @@ const links = [
         label: 'Caixa', 
         icon: DollarSign, 
         tooltip: "Caixa",
-        subLinks: [] 
+        subLinks: [
+            { href: '/caixa/comandas', label: 'Comandas', icon: FileText, tooltip: "Comandas" },
+            { href: '/caixa/caixas', label: 'Caixas', icon: Archive, tooltip: "Caixas" },
+            { href: '/caixa/historico-de-caixas', label: 'Histórico de Caixas', icon: History, tooltip: "Histórico de Caixas" },
+        ] 
     },
     { 
         label: 'Financeiro', 
@@ -47,7 +51,7 @@ const links = [
 
 export function MainNav() {
     const pathname = usePathname();
-    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Relatórios": false });
+    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Relatórios": false, "Caixa": false });
 
     const toggleMenu = (label: string) => {
         setOpenMenus(prev => ({ ...prev, [label]: !prev[label] }));
@@ -75,7 +79,7 @@ export function MainNav() {
                                 >
                                     <link.icon />
                                     <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
-                                    {openMenus[link.label] ? <ChevronUp className="ml-auto h-4 w-4" /> : <ChevronDown className="ml-auto h-4 w-4" />}
+                                    {link.subLinks.length > 0 && (openMenus[link.label] ? <ChevronUp className="ml-auto h-4 w-4" /> : <ChevronDown className="ml-auto h-4 w-4" />)}
                                 </SidebarMenuButton>
                                 {openMenus[link.label] && link.subLinks.length > 0 && (
                                     <SidebarMenuSub>
