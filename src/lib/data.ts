@@ -6,6 +6,16 @@ export type Customer = {
     plan: 'Nenhum' | 'Básico' | 'Premium';
     nextPayment: string | null;
     preferences: string[];
+    cpf?: string;
+    address?: {
+        street: string;
+        neighborhood: string;
+        number: string;
+        state: string;
+        city: string;
+    };
+    birthDate?: string;
+    registrationDate?: string;
 };
 
 export type Barber = {
@@ -30,10 +40,31 @@ export type Appointment = {
 };
 
 export const customers: Customer[] = [
-    { id: '1', name: 'John Doe', email: 'john.d@example.com', phone: '123-456-7890', plan: 'Premium', nextPayment: '2024-08-01', preferences: ['Fades', 'Hot Towel Shave'] },
-    { id: '2', name: 'Jane Smith', email: 'jane.s@example.com', phone: '234-567-8901', plan: 'Básico', nextPayment: '2024-07-25', preferences: ['Classic Cut'] },
-    { id: '3', name: 'Mike Johnson', email: 'mike.j@example.com', phone: '345-678-9012', plan: 'Nenhum', nextPayment: null, preferences: ['Beard Trim'] },
-    { id: '4', name: 'Emily Brown', email: 'emily.b@example.com', phone: '456-789-0123', plan: 'Premium', nextPayment: '2024-08-15', preferences: ['Coloring', 'Fades'] },
+    { id: '515418', name: 'Acácio Ribeiro', email: 'ribeiro.acacio@icloud.com', phone: '(19) 99823-8828', plan: 'Premium', nextPayment: '16/10/2024', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515419', name: 'Ana Vendimiatti', email: 'apdfreitas2@gmail.com', phone: '(19) 98725-4570', plan: 'Básico', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515420', name: 'Andre Vaz', email: 'andrefvaz@gmail.com', phone: '(19) 97155-0909', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515421', name: 'Arthur Anselmi', email: 'anselmifabs@gmail.com', phone: '(19) 98923-3543', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515422', name: 'Arthur Dias', email: 'arthur.vdias.vini@gmail.com', phone: '(19) 99928-6571', plan: 'Premium', nextPayment: '16/11/2024', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515423', name: 'Brunno Perrella', email: 'perrella.brunno08@gmail.com', phone: '(19) 99244-7567', plan: 'Premium', nextPayment: '28/11/2024', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515424', name: 'Bruno Bonato', email: 'jshtbhpvy2@privaterelay.appleid.com', phone: '(11) 99520-6551', plan: 'Premium', nextPayment: '15/10/2024', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515425', name: 'Bruno Ariovaldo Mascia', email: 'masciabruno@gmail.com', phone: '(19) 99470-2917', plan: 'Premium', nextPayment: '07/05/2025', preferences: [], cpf: '339.113.118-77', address: { street: 'Rua Vinte e Quatro de Outubro', neighborhood: 'Centro', number: '174', state: 'SP', city: 'Vinhedo' }, birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515426', name: 'Bruno Turoka', email: 'brunoturolamaccariello@gmail.com', phone: '(19) 99606-8320', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515427', name: 'Caio Graciolli', email: 'caio.graciolli@gmail.com', phone: '(11) 98402-2885', plan: 'Premium', nextPayment: '04/06/2025', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515428', name: 'Caua Gurgel', email: 'cauaeag@yahoo.com', phone: '(19) 99728-8686', plan: 'Premium', nextPayment: '18/03/2025', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515429', name: 'Cláudio Botelho', email: 'claudiobotelho19@hotmail.com', phone: '(19) 99417-2910', plan: 'Premium', nextPayment: '22/07/2025', preferences: [], cpf: '444.695.798-82', address: { street: 'Rua Granada', neighborhood: 'Capela', number: '71', state: 'SP', city: 'Vinhedo' }, birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515430', name: 'Daniel Terra', email: 'dmterra@hotmail.com', phone: '(11) 98114-4537', plan: 'Premium', nextPayment: '12/07/2025', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515431', name: 'Davi Panicati', email: 'davipanicatict@gmail.com', phone: '(19) 98810-4493', plan: 'Premium', nextPayment: '12/04/2025', preferences: [], cpf: '465.106.288-13', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515432', name: 'Eduardo Diniz', email: 'cediniz.adv@gmail.com', phone: '(19) 99457-6442', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515434', name: 'Eduardo Ramos', email: 'edumavileo@gmail.com', phone: '(11) 99328-8275', plan: 'Premium', nextPayment: '26/02/2025', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515435', name: 'Eliane Barth', email: 'elianescalonbarth@gmail.com', phone: '(19) 98158-7080', plan: 'Premium', nextPayment: '15/07/2025', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515436', name: 'Enzo Zampieri', email: 'enzo.zampieri12@gmail.com', phone: '(11) 97237-2006', plan: 'Premium', nextPayment: '23/07/2025', preferences: [], cpf: '451.961.368-00', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515438', name: 'Felipe Oliveira', email: 'felipe.brossa@gmail.com', phone: '(19) 97828-3617', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515439', name: 'Fernando Sanino', email: 'fernandosanino@gmail.com', phone: '(19) 99441-8880', plan: 'Premium', nextPayment: '23/07/2025', preferences: [], cpf: '151.580.898-09', birthDate: '02/06/1972', registrationDate: '20/03/2024' },
+    { id: '515440', name: 'Frederico Antônio', email: 'tdnfred22@gmail.com', phone: '(51) 99908-2006', plan: 'Premium', nextPayment: '10/04/2025', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515441', name: 'Gabriel Galvão', email: 'galvaovinhedo@gmail.com', phone: '(19) 99797-3120', plan: 'Premium', nextPayment: '08/07/2025', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515442', name: 'Gabriel Leal', email: 'leal.gabriel@hotmail.com', phone: '(19) 97130-4205', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515443', name: 'Gabriel Viel', email: 'viel.gabriel10@gmail.com', phone: '(19) 99892-8324', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515444', name: 'Guilherme Fontanesi', email: '1guilhermefontanesi@gmail.com', phone: '(19) 97170-9494', plan: 'Premium', nextPayment: '19/03/2025', preferences: [], cpf: '545.727.568-05', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
 ];
 
 export const barbers: Barber[] = [
