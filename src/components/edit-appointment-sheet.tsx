@@ -4,7 +4,7 @@ import { useEffect } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
-import { CalendarIcon, DollarSign, Trash2 } from "lucide-react"
+import { CalendarIcon, DollarSign, Trash2, UserX } from "lucide-react"
 import { format } from "date-fns"
 import { ptBR } from "date-fns/locale"
 
@@ -28,7 +28,7 @@ const editAppointmentSchema = z.object({
   date: z.date({ required_error: "A data é obrigatória." }),
   time: z.string().min(1, "Por favor, selecione um horário."),
   duration: z.coerce.number().min(10, "A duração deve ser de pelo menos 10 minutos."),
-  status: z.enum(["agendado", "concluido", "cancelado"]),
+  status: z.enum(["agendado", "concluido", "cancelado", "nao_compareceu"]),
   amountPaid: z.coerce.number().optional(),
   paymentMethod: z.enum(["dinheiro", "cartao_credito", "cartao_debito", "pix"]).optional(),
 })
@@ -81,10 +81,10 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment }: EditAp
     const customer = customers.find(c => c.id === appointment.customerId);
     const service = services.find(s => s.id === appointment.serviceId);
 
-    function onCheckout(data: EditAppointmentFormValues) {
-        console.log("Checkout:", data);
+    function onFinalize(data: EditAppointmentFormValues) {
+        console.log("Finalize:", data);
         toast({
-            title: "Agendamento Concluído",
+            title: "Agendamento Finalizado",
             description: "O agendamento foi marcado como concluído e o pagamento foi registrado.",
         })
         if (onOpenChange) onOpenChange(false);
@@ -105,6 +105,16 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment }: EditAp
             variant: "destructive",
             title: "Agendamento Excluído",
             description: "O agendamento foi removido da agenda.",
+        })
+        if (onOpenChange) onOpenChange(false);
+    }
+
+    function onNoShow() {
+        console.log("No Show:", appointment?.id);
+        toast({
+            variant: "destructive",
+            title: "Cliente Não Compareceu",
+            description: "O agendamento foi marcado como 'não compareceu'.",
         })
         if (onOpenChange) onOpenChange(false);
     }
@@ -136,6 +146,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment }: EditAp
                                                 <SelectItem value="agendado">Agendado</SelectItem>
                                                 <SelectItem value="concluido">Concluído</SelectItem>
                                                 <SelectItem value="cancelado">Cancelado</SelectItem>
+                                                <SelectItem value="nao_compareceu">Não Compareceu</SelectItem>
                                             </SelectContent>
                                         </Select>
                                         <FormMessage />
@@ -218,33 +229,40 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment }: EditAp
                             />
                         </div>
 
-                        <SheetFooter className="pt-8">
-                             <AlertDialog>
-                                <AlertDialogTrigger asChild>
-                                    <Button type="button" variant="destructive" className="mr-auto">
-                                        <Trash2 className="mr-2 h-4 w-4" />
-                                        Excluir
-                                    </Button>
-                                </AlertDialogTrigger>
-                                <AlertDialogContent>
-                                    <AlertDialogHeader>
-                                    <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
-                                    <AlertDialogDescription>
-                                        Essa ação não pode ser desfeita. Isso irá excluir permanentemente o agendamento.
-                                    </AlertDialogDescription>
-                                    </AlertDialogHeader>
-                                    <AlertDialogFooter>
-                                    <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                                    <AlertDialogAction onClick={onDelete}>Confirmar</AlertDialogAction>
-                                    </AlertDialogFooter>
-                                </AlertDialogContent>
-                            </AlertDialog>
-
-                             <SheetClose asChild>
-                                <Button type="button" variant="ghost">Cancelar</Button>
-                            </SheetClose>
-                             <Button type="button" variant="outline" onClick={form.handleSubmit(onSave)}>Salvar Alterações</Button>
-                            <Button type="button" onClick={form.handleSubmit(onCheckout)} className="bg-green-600 hover:bg-green-700 text-white">Concluir e Cobrar</Button>
+                        <SheetFooter className="pt-8 flex-col sm:flex-col sm:space-x-0 gap-2">
+                            <div className="flex flex-col sm:flex-row sm:justify-end gap-2">
+                                <Button type="button" variant="outline" onClick={form.handleSubmit(onSave)}>Salvar</Button>
+                                <Button type="button" onClick={form.handleSubmit(onFinalize)} className="bg-green-600 hover:bg-green-700 text-white">Finalizar Atendimento</Button>
+                            </div>
+                            <div className="flex flex-col sm:flex-row sm:justify-start gap-2 pt-4">
+                                <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                        <Button type="button" variant="destructive" className="mr-auto">
+                                            <Trash2 className="mr-2 h-4 w-4" />
+                                            Excluir
+                                        </Button>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                        <AlertDialogHeader>
+                                        <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                            Essa ação não pode ser desfeita. Isso irá excluir permanentemente o agendamento.
+                                        </AlertDialogDescription>
+                                        </AlertDialogHeader>
+                                        <AlertDialogFooter>
+                                        <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                                        <AlertDialogAction onClick={onDelete}>Confirmar</AlertDialogAction>
+                                        </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                </AlertDialog>
+                                <Button type="button" variant="secondary" onClick={onNoShow}>
+                                    <UserX className="mr-2 h-4 w-4" />
+                                    Cliente Faltou
+                                </Button>
+                                <SheetClose asChild>
+                                    <Button type="button" variant="ghost" className="sm:ml-auto">Cancelar</Button>
+                                </SheetClose>
+                            </div>
                         </SheetFooter>
                     </form>
                 </Form>

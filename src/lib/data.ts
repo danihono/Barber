@@ -38,7 +38,7 @@ export type Appointment = {
     date: string; // YYYY-MM-DD
     time: string; // HH:mm
     duration: number; // in minutes
-    status: 'agendado' | 'concluido' | 'cancelado';
+    status: 'agendado' | 'concluido' | 'cancelado' | 'nao_compareceu';
     amountPaid?: number;
     paymentMethod?: 'dinheiro' | 'cartao_credito' | 'cartao_debito' | 'pix';
 };

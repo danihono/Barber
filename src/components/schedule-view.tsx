@@ -7,7 +7,7 @@ import { NewAppointmentSheet, AppointmentFormValues } from "./new-appointment-sh
 import { EditAppointmentSheet } from "./edit-appointment-sheet";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Calendar as CalendarIcon, CheckCircle2 } from "lucide-react";
+import { Calendar as CalendarIcon, CheckCircle2, UserX } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
@@ -50,6 +50,7 @@ export function ScheduleView() {
         switch (status) {
             case 'concluido': return 'default';
             case 'cancelado': return 'destructive';
+            case 'nao_compareceu': return 'destructive';
             case 'agendado':
             default:
                 return 'secondary';
@@ -127,6 +128,7 @@ export function ScheduleView() {
                                                                     "bg-sky-100 border-sky-200 text-sky-900": appointment.status === 'agendado',
                                                                     "bg-green-100 border-green-200 text-green-900": appointment.status === 'concluido',
                                                                     "bg-red-100 border-red-200 text-red-900": appointment.status === 'cancelado',
+                                                                    "bg-yellow-100 border-yellow-200 text-yellow-900": appointment.status === 'nao_compareceu',
                                                                 }
                                                             )}
                                                             onClick={() => handleAppointmentClick(appointment)}
@@ -141,8 +143,14 @@ export function ScheduleView() {
                                                                         <span>Concluído</span>
                                                                     </div>
                                                                 )}
+                                                                 {appointment.status === 'nao_compareceu' && (
+                                                                     <div className="flex items-center text-xs mt-1">
+                                                                        <UserX className="w-3 h-3 mr-1" />
+                                                                        <span>Não Compareceu</span>
+                                                                    </div>
+                                                                )}
                                                             </div>
-                                                            <Badge variant={getAppointmentStatusBadge(appointment.status)} className="self-start text-xs capitalize">{appointment.status}</Badge>
+                                                            <Badge variant={getAppointmentStatusBadge(appointment.status)} className="self-start text-xs capitalize">{appointment.status.replace('_', ' ')}</Badge>
                                                         </div>
                                                     ) : <div className="h-full cursor-pointer hover:bg-muted/50 rounded-lg m-px"></div>}
                                                 </TableCell>
