@@ -1,6 +1,6 @@
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarInset, SidebarFooter } from "@/components/ui/sidebar";
 import { MainNav } from "@/components/main-nav";
-import { Logo } from "@/components/icons";
+import { Scissors } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Settings, LogOut } from "lucide-react";
@@ -10,9 +10,14 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
         <SidebarProvider>
             <Sidebar>
                 <div className="flex flex-col h-full">
-                    <SidebarHeader className="p-4 flex items-center gap-3">
-                        <Logo className="w-8 h-8 text-sidebar-primary" />
-                        <h1 className="text-xl font-semibold font-headline text-sidebar-primary-foreground group-data-[collapsible=icon]:hidden">CartelBarber</h1>
+                    <SidebarHeader className="p-4 flex flex-col items-center gap-2">
+                        <div className="flex flex-col items-center group-data-[collapsible=icon]:hidden">
+                            <h1 className="text-2xl font-semibold font-headline text-sidebar-primary">O Cartel</h1>
+                            <Scissors className="w-6 h-6 text-sidebar-primary" />
+                        </div>
+                        <div className="hidden group-data-[collapsible=icon]:flex">
+                            <Scissors className="w-8 h-8 text-sidebar-primary" />
+                        </div>
                     </SidebarHeader>
                     <SidebarContent className="p-2">
                         <MainNav />
