@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
@@ -26,16 +26,24 @@ const appointmentSchema = z.object({
   time: z.string().min(1, "Por favor, selecione um horário."),
 })
 
-type AppointmentFormValues = z.infer<typeof appointmentSchema>
+export type AppointmentFormValues = z.infer<typeof appointmentSchema>
 
-const timeSlots = Array.from({ length: 18 }, (_, i) => {
+const timeSlots = Array.from({ length: 24 }, (_, i) => {
     const hour = Math.floor(i / 2) + 9;
     const minute = i % 2 === 0 ? '00' : '30';
+    if (hour > 20) return null;
     return `${hour.toString().padStart(2, '0')}:${minute}`;
-});
+}).filter(Boolean) as string[];
 
-export function NewAppointmentSheet() {
-    const [open, setOpen] = useState(false)
+type NewAppointmentSheetProps = {
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    children?: React.ReactNode;
+    defaultValues?: Partial<AppointmentFormValues>;
+}
+
+
+export function NewAppointmentSheet({ open, onOpenChange, children, defaultValues }: NewAppointmentSheetProps) {
     const { toast } = useToast()
 
     const form = useForm<AppointmentFormValues>({
@@ -45,8 +53,20 @@ export function NewAppointmentSheet() {
             barberId: "",
             serviceId: "",
             time: "",
+            ...defaultValues,
         },
     })
+    
+    useEffect(() => {
+        if (defaultValues) {
+            form.reset({
+                customerId: "",
+                serviceId: "",
+                ...defaultValues
+            });
+        }
+    }, [defaultValues, form]);
+
 
     function onSubmit(data: AppointmentFormValues) {
         toast({
@@ -54,17 +74,21 @@ export function NewAppointmentSheet() {
             description: "O novo agendamento foi adicionado à agenda.",
         })
         form.reset()
-        setOpen(false)
+        if (onOpenChange) {
+            onOpenChange(false)
+        }
     }
 
     return (
-        <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild>
-                <Button variant="outline" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                    <PlusCircle className="mr-2 h-4 w-4" />
-                    Novo Agendamento
-                </Button>
-            </SheetTrigger>
+        <Sheet open={open} onOpenChange={onOpenChange}>
+            {children ?? (
+                <SheetTrigger asChild>
+                    <Button variant="outline" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                        <PlusCircle className="mr-2 h-4 w-4" />
+                        Novo Agendamento
+                    </Button>
+                </SheetTrigger>
+            )}
             <SheetContent className="sm:max-w-lg">
                 <SheetHeader>
                     <SheetTitle>Criar Novo Agendamento</SheetTitle>
