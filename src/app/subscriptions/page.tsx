@@ -7,7 +7,7 @@ const plans = [
         name: "PLANO BARBA GOLD",
         price: "176,00",
         features: [
-            "Acesso a cortes de barba ilimitados",
+            "Barba ilimitada",
             "Produtos especiais para barba",
             "Descontos em outros serviços"
         ]
@@ -16,7 +16,7 @@ const plans = [
         name: "CABELO GOLD",
         price: "153,00",
         features: [
-            "Acesso a cortes de cabelo ilimitados",
+            "Cabelo ilimitado",
             "Tratamentos capilares",
             "Descontos em produtos"
         ]
@@ -25,7 +25,7 @@ const plans = [
         name: "MEDIO GOLD",
         price: "195,00",
         features: [
-            "Combinação de cortes de cabelo e barba",
+            "Corte máquina e barba ilimitados",
             "Produtos para cabelo e barba",
             "Prioridade de agendamento"
         ]
@@ -34,7 +34,7 @@ const plans = [
         name: "PREMIUM GOLD",
         price: "233,00",
         features: [
-            "Todos os serviços inclusos",
+            "Barba e cabelo ilimitados",
             "Acesso VIP",
             "Bebidas de cortesia"
         ]
