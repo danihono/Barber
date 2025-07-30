@@ -18,12 +18,11 @@ export function ScheduleView() {
     const [isSheetOpen, setIsSheetOpen] = React.useState(false);
     const [selectedAppointment, setSelectedAppointment] = React.useState<Partial<AppointmentFormValues> | null>(null);
 
-    const timeSlots = Array.from({ length: 24 }, (_, i) => {
-        const hour = Math.floor(i / 2) + 9;
-        const minute = i % 2 === 0 ? '00' : '30';
-        if (hour > 20) return null; // Barbershop closes at 21:00
-        return `${hour.toString().padStart(2, '0')}:${minute}`;
-    }).filter(Boolean) as string[];
+    const timeSlots = Array.from({ length: (21 - 9) * 6 }, (_, i) => {
+        const hour = Math.floor(i / 6) + 9;
+        const minute = (i % 6) * 10;
+        return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+    });
 
     const getAppointment = (date: Date, time: string, barberId: string) => {
         const dateString = format(date, 'yyyy-MM-dd');
@@ -69,17 +68,7 @@ export function ScheduleView() {
                             </PopoverContent>
                         </Popover>
                     </div>
-                    <NewAppointmentSheet
-                        open={isSheetOpen && !selectedAppointment}
-                        onOpenChange={(open) => {
-                            if (!open) {
-                                setSelectedAppointment(null);
-                            }
-                            setIsSheetOpen(open);
-                        }}
-                    >
-                        <button />
-                    </NewAppointmentSheet>
+                     <NewAppointmentSheet />
                 </CardHeader>
                 <CardContent>
                     <div className="overflow-x-auto rounded-lg border">
@@ -95,37 +84,39 @@ export function ScheduleView() {
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {timeSlots.map(time => (
-                                    <TableRow key={time}>
-                                        <TableCell className="font-medium text-muted-foreground align-top pt-3">{time}</TableCell>
+                                {timeSlots.map(time => {
+                                    const isHalfHour = time.endsWith('00') || time.endsWith('30');
+                                    return (
+                                    <TableRow key={time} className={cn(!isHalfHour && "h-4")}>
+                                        <TableCell className={cn("font-medium text-muted-foreground align-top pt-3", isHalfHour ? "text-sm" : "text-xs")}>{isHalfHour ? time : ""}</TableCell>
                                         {barbers.map(barber => {
                                             const appointment = getAppointment(selectedDate, time, barber.id);
                                             const customer = appointment ? customers.find(c => c.id === appointment.customerId) : null;
                                             const service = appointment ? services.find(s => s.id === appointment.serviceId) : null;
                                             
                                             return (
-                                                <TableCell key={barber.id} className="h-24 p-1 align-top border-l" onClick={() => !appointment && handleSlotClick(time, barber.id)}>
+                                                <TableCell key={barber.id} className={cn("p-0 align-top border-l", isHalfHour && "border-b-2 border-dashed")} onClick={() => !appointment && handleSlotClick(time, barber.id)}>
                                                     {appointment && customer && service ? (
-                                                        <div className="bg-blue-50 border border-blue-200 text-blue-900 p-2 rounded-lg h-full flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+                                                        <div className="bg-sky-100 border border-sky-200 text-sky-900 p-2 rounded-lg h-full flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow cursor-pointer m-px">
                                                             <div>
                                                                 <p className="font-semibold text-sm">{customer.name}</p>
                                                                 <p className="text-xs opacity-75">{service.name}</p>
                                                             </div>
                                                             <Badge variant="secondary" className="self-start text-xs">{barber.name}</Badge>
                                                         </div>
-                                                    ) : <div className="h-full cursor-pointer hover:bg-muted/50 rounded-lg"></div>}
+                                                    ) : <div className="h-full cursor-pointer hover:bg-muted/50 rounded-lg m-px"></div>}
                                                 </TableCell>
                                             );
                                         })}
                                     </TableRow>
-                                ))}
+                                )})}
                             </TableBody>
                         </Table>
                     </div>
                 </CardContent>
             </Card>
             <NewAppointmentSheet
-                open={isSheetOpen && !!selectedAppointment}
+                open={isSheetOpen}
                 onOpenChange={(open) => {
                     if (!open) {
                         setSelectedAppointment(null);

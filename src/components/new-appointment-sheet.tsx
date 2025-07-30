@@ -28,18 +28,17 @@ const appointmentSchema = z.object({
 
 export type AppointmentFormValues = z.infer<typeof appointmentSchema>
 
-const timeSlots = Array.from({ length: 24 }, (_, i) => {
-    const hour = Math.floor(i / 2) + 9;
-    const minute = i % 2 === 0 ? '00' : '30';
-    if (hour > 20) return null;
-    return `${hour.toString().padStart(2, '0')}:${minute}`;
-}).filter(Boolean) as string[];
+const timeSlots = Array.from({ length: (21 - 9) * 6 }, (_, i) => {
+    const hour = Math.floor(i / 6) + 9;
+    const minute = (i % 6) * 10;
+    return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+});
 
 type NewAppointmentSheetProps = {
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
     children?: React.ReactNode;
-    defaultValues?: Partial<AppointmentFormValues>;
+    defaultValues?: Partial<AppointmentFormValues> | null;
 }
 
 
@@ -62,6 +61,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
             form.reset({
                 customerId: "",
                 serviceId: "",
+                barberId: "",
                 ...defaultValues
             });
         }
