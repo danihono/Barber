@@ -106,12 +106,12 @@ export function ScheduleView() {
                                             return (
                                                 <TableCell key={barber.id} className="h-24 p-1 align-top border-l" onClick={() => !appointment && handleSlotClick(time, barber.id)}>
                                                     {appointment && customer && service ? (
-                                                        <div className="bg-secondary border border-border text-secondary-foreground p-2 rounded-lg h-full flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+                                                        <div className="bg-blue-100 border border-blue-200 text-blue-900 p-2 rounded-lg h-full flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow cursor-pointer">
                                                             <div>
                                                                 <p className="font-semibold text-sm">{customer.name}</p>
                                                                 <p className="text-xs opacity-75">{service.name}</p>
                                                             </div>
-                                                            <Badge variant="outline" className="self-start text-xs">{barber.name}</Badge>
+                                                            <Badge variant="secondary" className="self-start text-xs">{barber.name}</Badge>
                                                         </div>
                                                     ) : <div className="h-full cursor-pointer hover:bg-muted/50 rounded-lg"></div>}
                                                 </TableCell>

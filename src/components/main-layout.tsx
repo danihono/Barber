@@ -11,14 +11,14 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
             <Sidebar>
                 <div className="flex flex-col h-full">
                     <SidebarHeader className="p-4 flex items-center gap-3">
-                        <Logo className="w-8 h-8 text-primary" />
-                        <h1 className="text-xl font-semibold font-headline text-primary-foreground group-data-[collapsible=icon]:hidden">CartelBarber</h1>
+                        <Logo className="w-8 h-8 text-sidebar-primary" />
+                        <h1 className="text-xl font-semibold font-headline text-sidebar-primary-foreground group-data-[collapsible=icon]:hidden">CartelBarber</h1>
                     </SidebarHeader>
                     <SidebarContent className="p-2">
                         <MainNav />
                     </SidebarContent>
                     <SidebarFooter className="p-2 mt-auto">
-                        <div className="flex items-center gap-2 p-2 rounded-md bg-muted/50">
+                        <div className="flex items-center gap-2 p-2 rounded-md bg-sidebar-accent/50">
                             <Avatar className="h-9 w-9">
                                 <AvatarImage src="https://placehold.co/40x40.png" alt="Admin" data-ai-hint="person" />
                                 <AvatarFallback>A</AvatarFallback>
