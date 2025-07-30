@@ -3,7 +3,7 @@ export type Customer = {
     name: string;
     email: string;
     phone: string;
-    plan: 'None' | 'Basic' | 'Premium';
+    plan: 'Nenhum' | 'Básico' | 'Premium';
     nextPayment: string | null;
     preferences: string[];
 };
@@ -31,8 +31,8 @@ export type Appointment = {
 
 export const customers: Customer[] = [
     { id: '1', name: 'John Doe', email: 'john.d@example.com', phone: '123-456-7890', plan: 'Premium', nextPayment: '2024-08-01', preferences: ['Fades', 'Hot Towel Shave'] },
-    { id: '2', name: 'Jane Smith', email: 'jane.s@example.com', phone: '234-567-8901', plan: 'Basic', nextPayment: '2024-07-25', preferences: ['Classic Cut'] },
-    { id: '3', name: 'Mike Johnson', email: 'mike.j@example.com', phone: '345-678-9012', plan: 'None', nextPayment: null, preferences: ['Beard Trim'] },
+    { id: '2', name: 'Jane Smith', email: 'jane.s@example.com', phone: '234-567-8901', plan: 'Básico', nextPayment: '2024-07-25', preferences: ['Classic Cut'] },
+    { id: '3', name: 'Mike Johnson', email: 'mike.j@example.com', phone: '345-678-9012', plan: 'Nenhum', nextPayment: null, preferences: ['Beard Trim'] },
     { id: '4', name: 'Emily Brown', email: 'emily.b@example.com', phone: '456-789-0123', plan: 'Premium', nextPayment: '2024-08-15', preferences: ['Coloring', 'Fades'] },
 ];
 
@@ -43,11 +43,11 @@ export const barbers: Barber[] = [
 ];
 
 export const services: Service[] = [
-    { id: '1', name: 'Classic Haircut', duration: 30, price: 30 },
-    { id: '2', name: 'Beard Trim', duration: 15, price: 15 },
-    { id: '3', name: 'Hot Towel Shave', duration: 30, price: 40 },
-    { id: '4', name: 'Haircut & Shave', duration: 60, price: 65 },
-    { id: '5', name: 'Kids Cut', duration: 30, price: 25 },
+    { id: '1', name: 'Corte Clássico', duration: 30, price: 30 },
+    { id: '2', name: 'Aparar Barba', duration: 15, price: 15 },
+    { id: '3', name: 'Toalha Quente', duration: 30, price: 40 },
+    { id: '4', name: 'Corte e Barba', duration: 60, price: 65 },
+    { id: '5', name: 'Corte Infantil', duration: 30, price: 25 },
 ];
 
 // Get today's date to make appointments relevant

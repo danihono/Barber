@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form"
 import * as z from "zod"
 import { CalendarIcon, PlusCircle } from "lucide-react"
 import { format } from "date-fns"
+import { ptBR } from "date-fns/locale"
 
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger, SheetFooter, SheetClose } from "@/components/ui/sheet"
@@ -18,11 +19,11 @@ import { customers, barbers, services } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
 const appointmentSchema = z.object({
-  customerId: z.string().min(1, "Please select a customer."),
-  barberId: z.string().min(1, "Please select a barber."),
-  serviceId: z.string().min(1, "Please select a service."),
-  date: z.date({ required_error: "A date is required." }),
-  time: z.string().min(1, "Please select a time."),
+  customerId: z.string().min(1, "Por favor, selecione um cliente."),
+  barberId: z.string().min(1, "Por favor, selecione um barbeiro."),
+  serviceId: z.string().min(1, "Por favor, selecione um serviço."),
+  date: z.date({ required_error: "A data é obrigatória." }),
+  time: z.string().min(1, "Por favor, selecione um horário."),
 })
 
 type AppointmentFormValues = z.infer<typeof appointmentSchema>
@@ -48,8 +49,8 @@ export function NewAppointmentSheet() {
 
     function onSubmit(data: AppointmentFormValues) {
         toast({
-            title: "Appointment Created",
-            description: "The new appointment has been added to the schedule.",
+            title: "Agendamento Criado",
+            description: "O novo agendamento foi adicionado à agenda.",
         })
         form.reset()
         setOpen(false)
@@ -60,14 +61,14 @@ export function NewAppointmentSheet() {
             <SheetTrigger asChild>
                 <Button variant="outline" className="bg-accent hover:bg-accent/90 text-accent-foreground">
                     <PlusCircle className="mr-2 h-4 w-4" />
-                    New Appointment
+                    Novo Agendamento
                 </Button>
             </SheetTrigger>
             <SheetContent className="sm:max-w-lg">
                 <SheetHeader>
-                    <SheetTitle>Create New Appointment</SheetTitle>
+                    <SheetTitle>Criar Novo Agendamento</SheetTitle>
                     <SheetDescription>
-                        Fill in the details to book a new appointment.
+                        Preencha os detalhes para marcar um novo agendamento.
                     </SheetDescription>
                 </SheetHeader>
                 <Form {...form}>
@@ -77,10 +78,10 @@ export function NewAppointmentSheet() {
                             name="customerId"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Customer</FormLabel>
+                                    <FormLabel>Cliente</FormLabel>
                                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                                         <FormControl>
-                                            <SelectTrigger><SelectValue placeholder="Select a customer" /></SelectTrigger>
+                                            <SelectTrigger><SelectValue placeholder="Selecione um cliente" /></SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
                                             {customers.map(customer => (
@@ -97,10 +98,10 @@ export function NewAppointmentSheet() {
                             name="barberId"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Barber</FormLabel>
+                                    <FormLabel>Barbeiro</FormLabel>
                                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                                         <FormControl>
-                                            <SelectTrigger><SelectValue placeholder="Select a barber" /></SelectTrigger>
+                                            <SelectTrigger><SelectValue placeholder="Selecione um barbeiro" /></SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
                                             {barbers.map(barber => (
@@ -117,10 +118,10 @@ export function NewAppointmentSheet() {
                             name="serviceId"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Service</FormLabel>
+                                    <FormLabel>Serviço</FormLabel>
                                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                                         <FormControl>
-                                            <SelectTrigger><SelectValue placeholder="Select a service" /></SelectTrigger>
+                                            <SelectTrigger><SelectValue placeholder="Selecione um serviço" /></SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
                                             {services.map(service => (
@@ -138,18 +139,18 @@ export function NewAppointmentSheet() {
                                 name="date"
                                 render={({ field }) => (
                                     <FormItem className="flex flex-col pt-2">
-                                        <FormLabel>Date</FormLabel>
+                                        <FormLabel>Data</FormLabel>
                                         <Popover>
                                             <PopoverTrigger asChild>
                                                 <FormControl>
                                                     <Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
-                                                        {field.value ? (format(field.value, "PPP")) : (<span>Pick a date</span>)}
+                                                        {field.value ? (format(field.value, "PPP", { locale: ptBR })) : (<span>Escolha uma data</span>)}
                                                         <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                                                     </Button>
                                                 </FormControl>
                                             </PopoverTrigger>
                                             <PopoverContent className="w-auto p-0" align="start">
-                                                <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date < new Date(new Date().setHours(0,0,0,0))} initialFocus />
+                                                <Calendar locale={ptBR} mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date < new Date(new Date().setHours(0,0,0,0))} initialFocus />
                                             </PopoverContent>
                                         </Popover>
                                         <FormMessage />
@@ -161,10 +162,10 @@ export function NewAppointmentSheet() {
                                 name="time"
                                 render={({ field }) => (
                                     <FormItem className="pt-2">
-                                        <FormLabel>Time</FormLabel>
+                                        <FormLabel>Hora</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
-                                                <SelectTrigger><SelectValue placeholder="Select time" /></SelectTrigger>
+                                                <SelectTrigger><SelectValue placeholder="Selecione a hora" /></SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
                                                 {timeSlots.map(time => (
@@ -179,9 +180,9 @@ export function NewAppointmentSheet() {
                         </div>
                         <SheetFooter className="pt-8">
                              <SheetClose asChild>
-                                <Button type="button" variant="ghost">Cancel</Button>
+                                <Button type="button" variant="ghost">Cancelar</Button>
                             </SheetClose>
-                            <Button type="submit" className="bg-accent hover:bg-accent/90 text-accent-foreground">Create Appointment</Button>
+                            <Button type="submit" className="bg-accent hover:bg-accent/90 text-accent-foreground">Criar Agendamento</Button>
                         </SheetFooter>
                     </form>
                 </Form>

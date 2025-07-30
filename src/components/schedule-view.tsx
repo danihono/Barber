@@ -25,7 +25,7 @@ export function ScheduleView() {
     return (
         <Card className="shadow-lg">
             <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="font-headline">Weekly Schedule</CardTitle>
+                <CardTitle className="font-headline">Agenda Semanal</CardTitle>
                 <NewAppointmentSheet />
             </CardHeader>
             <CardContent>
@@ -33,12 +33,12 @@ export function ScheduleView() {
                     <Table className="min-w-max">
                         <TableHeader>
                             <TableRow>
-                                <TableHead className="w-24 text-muted-foreground">Time</TableHead>
+                                <TableHead className="w-24 text-muted-foreground">Hora</TableHead>
                                 {weekDays.map(day => (
                                     <TableHead key={day.toISOString()} className="text-center w-48">
-                                        {day.toLocaleDateString('en-US', { weekday: 'short' })}
+                                        {day.toLocaleDateString('pt-BR', { weekday: 'short' })}
                                         <div className="text-sm font-normal text-muted-foreground">
-                                            {day.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                                            {day.toLocaleDateString('pt-BR', { month: 'short', day: 'numeric' })}
                                         </div>
                                     </TableHead>
                                 ))}

@@ -9,10 +9,10 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 
 export function CustomerView() {
 
-    const getPlanBadgeVariant = (plan: 'None' | 'Basic' | 'Premium') => {
+    const getPlanBadgeVariant = (plan: 'Nenhum' | 'Básico' | 'Premium') => {
         switch (plan) {
             case 'Premium': return 'default';
-            case 'Basic': return 'secondary';
+            case 'Básico': return 'secondary';
             default: return 'outline';
         }
     }
@@ -20,7 +20,7 @@ export function CustomerView() {
     return (
         <Card className="shadow-lg">
             <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="font-headline">Customers</CardTitle>
+                <CardTitle className="font-headline">Clientes</CardTitle>
                 <NewCustomerDialog />
             </CardHeader>
             <CardContent>
@@ -28,11 +28,11 @@ export function CustomerView() {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead>Name</TableHead>
-                                <TableHead className="hidden md:table-cell">Contact</TableHead>
-                                <TableHead>Plan Status</TableHead>
-                                <TableHead className="hidden sm:table-cell">Next Payment</TableHead>
-                                <TableHead><span className="sr-only">Actions</span></TableHead>
+                                <TableHead>Nome</TableHead>
+                                <TableHead className="hidden md:table-cell">Contato</TableHead>
+                                <TableHead>Status do Plano</TableHead>
+                                <TableHead className="hidden sm:table-cell">Próximo Pagamento</TableHead>
+                                <TableHead><span className="sr-only">Ações</span></TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -51,16 +51,16 @@ export function CustomerView() {
                                         <DropdownMenu>
                                             <DropdownMenuTrigger asChild>
                                                 <Button variant="ghost" className="h-8 w-8 p-0">
-                                                    <span className="sr-only">Open menu</span>
+                                                    <span className="sr-only">Abrir menu</span>
                                                     <MoreHorizontal className="h-4 w-4" />
                                                 </Button>
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent align="end">
-                                                <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                                                <DropdownMenuItem>Edit Customer</DropdownMenuItem>
-                                                <DropdownMenuItem>View Payment History</DropdownMenuItem>
+                                                <DropdownMenuLabel>Ações</DropdownMenuLabel>
+                                                <DropdownMenuItem>Editar Cliente</DropdownMenuItem>
+                                                <DropdownMenuItem>Ver Histórico de Pagamento</DropdownMenuItem>
                                                 <DropdownMenuSeparator />
-                                                <DropdownMenuItem className="text-destructive focus:bg-destructive/10 focus:text-destructive">Delete Customer</DropdownMenuItem>
+                                                <DropdownMenuItem className="text-destructive focus:bg-destructive/10 focus:text-destructive">Excluir Cliente</DropdownMenuItem>
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     </TableCell>

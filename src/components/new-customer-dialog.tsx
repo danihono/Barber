@@ -14,10 +14,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast"
 
 const customerSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Please enter a valid email address."),
-  phone: z.string().min(10, "Please enter a valid phone number."),
-  plan: z.enum(["None", "Basic", "Premium"]),
+  name: z.string().min(2, "O nome deve ter pelo menos 2 caracteres."),
+  email: z.string().email("Por favor, insira um endereço de e-mail válido."),
+  phone: z.string().min(10, "Por favor, insira um número de telefone válido."),
+  plan: z.enum(["Nenhum", "Básico", "Premium"]),
 })
 
 type CustomerFormValues = z.infer<typeof customerSchema>
@@ -32,14 +32,14 @@ export function NewCustomerDialog() {
             name: "",
             email: "",
             phone: "",
-            plan: "None",
+            plan: "Nenhum",
         },
     })
 
     function onSubmit(data: CustomerFormValues) {
         toast({
-            title: "Customer Added",
-            description: `${data.name} has been added to the customer database.`,
+            title: "Cliente Adicionado",
+            description: `${data.name} foi adicionado ao banco de dados de clientes.`,
         })
         form.reset()
         setOpen(false)
@@ -50,14 +50,14 @@ export function NewCustomerDialog() {
             <DialogTrigger asChild>
                  <Button variant="outline" className="bg-accent hover:bg-accent/90 text-accent-foreground">
                     <UserPlus className="mr-2 h-4 w-4" />
-                    New Customer
+                    Novo Cliente
                 </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>Add New Customer</DialogTitle>
+                    <DialogTitle>Adicionar Novo Cliente</DialogTitle>
                     <DialogDescription>
-                        Enter the details for the new customer.
+                        Insira os detalhes do novo cliente.
                     </DialogDescription>
                 </DialogHeader>
                 <Form {...form}>
@@ -67,7 +67,7 @@ export function NewCustomerDialog() {
                             name="name"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Full Name</FormLabel>
+                                    <FormLabel>Nome Completo</FormLabel>
                                     <FormControl>
                                         <Input placeholder="John Doe" {...field} />
                                     </FormControl>
@@ -80,7 +80,7 @@ export function NewCustomerDialog() {
                             name="email"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Email Address</FormLabel>
+                                    <FormLabel>Endereço de Email</FormLabel>
                                     <FormControl>
                                         <Input type="email" placeholder="john.d@example.com" {...field} />
                                     </FormControl>
@@ -93,7 +93,7 @@ export function NewCustomerDialog() {
                             name="phone"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Phone Number</FormLabel>
+                                    <FormLabel>Número de Telefone</FormLabel>
                                     <FormControl>
                                         <Input type="tel" placeholder="123-456-7890" {...field} />
                                     </FormControl>
@@ -106,16 +106,16 @@ export function NewCustomerDialog() {
                             name="plan"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Subscription Plan</FormLabel>
+                                    <FormLabel>Plano de Assinatura</FormLabel>
                                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                                         <FormControl>
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Select a plan" />
+                                                <SelectValue placeholder="Selecione um plano" />
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
-                                            <SelectItem value="None">None</SelectItem>
-                                            <SelectItem value="Basic">Basic</SelectItem>
+                                            <SelectItem value="Nenhum">Nenhum</SelectItem>
+                                            <SelectItem value="Básico">Básico</SelectItem>
                                             <SelectItem value="Premium">Premium</SelectItem>
                                         </SelectContent>
                                     </Select>
@@ -125,9 +125,9 @@ export function NewCustomerDialog() {
                         />
                         <DialogFooter className="pt-4">
                             <DialogClose asChild>
-                                <Button type="button" variant="ghost">Cancel</Button>
+                                <Button type="button" variant="ghost">Cancelar</Button>
                             </DialogClose>
-                            <Button type="submit" className="bg-accent hover:bg-accent/90 text-accent-foreground">Add Customer</Button>
+                            <Button type="submit" className="bg-accent hover:bg-accent/90 text-accent-foreground">Adicionar Cliente</Button>
                         </DialogFooter>
                     </form>
                 </Form>

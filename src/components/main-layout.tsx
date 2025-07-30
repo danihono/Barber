@@ -30,11 +30,11 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                         </div>
                         <Button variant="ghost" className="w-full justify-start gap-2">
                             <Settings className="w-4 h-4" />
-                            <span className="group-data-[collapsible=icon]:hidden">Settings</span>
+                            <span className="group-data-[collapsible=icon]:hidden">Configurações</span>
                         </Button>
                         <Button variant="ghost" className="w-full justify-start gap-2 text-destructive hover:text-destructive">
                             <LogOut className="w-4 h-4" />
-                            <span className="group-data-[collapsible=icon]:hidden">Log Out</span>
+                            <span className="group-data-[collapsible=icon]:hidden">Sair</span>
                         </Button>
                     </SidebarFooter>
                 </div>
