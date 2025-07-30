@@ -1,8 +1,8 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, ChevronUp } from 'lucide-react';
-import { SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton } from '@/components/ui/sidebar';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, ChevronUp, UserCheck, UserX, CalendarOff } from 'lucide-react';
+import { SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 
 const links = [
@@ -13,6 +13,9 @@ const links = [
         tooltip: "Gestão",
         subLinks: [
             { href: '/customers', label: 'Clientes', icon: Users, tooltip: "Clientes" },
+            { href: '/pre-approved-customers', label: 'Cliente pré-aprovado', icon: UserCheck, tooltip: 'Clientes Pré-Aprovados' },
+            { href: '/pre-canceled-customers', label: 'Cliente pré-cancelado', icon: UserX, tooltip: 'Clientes Pré-Cancelados' },
+            { href: '/holiday-hours', label: 'Horários de feriados', icon: CalendarOff, tooltip: 'Horários de Feriados' },
         ]
     },
     { 
@@ -38,11 +41,19 @@ const links = [
 
 export function MainNav() {
     const pathname = usePathname();
-    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({});
+    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true });
 
     const toggleMenu = (label: string) => {
         setOpenMenus(prev => ({ ...prev, [label]: !prev[label] }));
     }
+
+    React.useEffect(() => {
+        links.forEach(link => {
+            if (link.subLinks && link.subLinks.some(sub => pathname === sub.href)) {
+                setOpenMenus(prev => ({...prev, [link.label]: true}));
+            }
+        });
+    }, [pathname]);
 
     return (
         <nav>
@@ -50,7 +61,7 @@ export function MainNav() {
                 {links.map((link) => (
                     <SidebarMenuItem key={link.label}>
                         {link.subLinks ? (
-                            <>
+                             <>
                                 <SidebarMenuButton 
                                     onClick={() => toggleMenu(link.label)} 
                                     isActive={link.subLinks.some(sub => pathname === sub.href)}
@@ -60,7 +71,7 @@ export function MainNav() {
                                     <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
                                     {openMenus[link.label] ? <ChevronUp className="ml-auto h-4 w-4" /> : <ChevronDown className="ml-auto h-4 w-4" />}
                                 </SidebarMenuButton>
-                                {openMenus[link.label] && (
+                                {openMenus[link.label] && link.subLinks.length > 0 && (
                                     <SidebarMenuSub>
                                         {link.subLinks.map(subLink => (
                                              <SidebarMenuSubItem key={subLink.href}>
