@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
@@ -17,6 +17,7 @@ import { Calendar } from "@/components/ui/calendar"
 import { useToast } from "@/hooks/use-toast"
 import { customers, barbers, services } from "@/lib/data"
 import { cn } from "@/lib/utils"
+import { Input } from "./ui/input"
 
 const appointmentSchema = z.object({
   customerId: z.string().min(1, "Por favor, selecione um cliente."),
@@ -24,6 +25,7 @@ const appointmentSchema = z.object({
   serviceId: z.string().min(1, "Por favor, selecione um serviço."),
   date: z.date({ required_error: "A data é obrigatória." }),
   time: z.string().min(1, "Por favor, selecione um horário."),
+  duration: z.coerce.number().min(10, "A duração deve ser de pelo menos 10 minutos."),
 })
 
 export type AppointmentFormValues = z.infer<typeof appointmentSchema>
@@ -52,16 +54,30 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
             barberId: "",
             serviceId: "",
             time: "",
+            duration: 30,
             ...defaultValues,
         },
     })
     
+    const selectedServiceId = form.watch("serviceId");
+
+    useEffect(() => {
+        if (selectedServiceId) {
+            const service = services.find(s => s.id === selectedServiceId);
+            if (service) {
+                form.setValue("duration", service.duration);
+            }
+        }
+    }, [selectedServiceId, form]);
+
     useEffect(() => {
         if (defaultValues) {
+            const service = defaultValues.serviceId ? services.find(s => s.id === defaultValues.serviceId) : undefined;
             form.reset({
                 customerId: "",
                 serviceId: "",
                 barberId: "",
+                duration: service?.duration || 30,
                 ...defaultValues
             });
         }
@@ -69,6 +85,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
 
 
     function onSubmit(data: AppointmentFormValues) {
+        console.log(data);
         toast({
             title: "Agendamento Criado",
             description: "O novo agendamento foi adicionado à agenda.",
@@ -154,6 +171,19 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                                             ))}
                                         </SelectContent>
                                     </Select>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                         <FormField
+                            control={form.control}
+                            name="duration"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Duração (minutos)</FormLabel>
+                                    <FormControl>
+                                        <Input type="number" placeholder="30" {...field} />
+                                    </FormControl>
                                     <FormMessage />
                                 </FormItem>
                             )}

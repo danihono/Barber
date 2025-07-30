@@ -37,6 +37,10 @@ export type Appointment = {
     serviceId: string;
     date: string; // YYYY-MM-DD
     time: string; // HH:mm
+    duration: number; // in minutes
+    status: 'agendado' | 'concluido' | 'cancelado';
+    amountPaid?: number;
+    paymentMethod?: 'dinheiro' | 'cartao_credito' | 'cartao_debito' | 'pix';
 };
 
 export const customers: Customer[] = [
@@ -100,9 +104,9 @@ const getDay = (dayOffset: number) => {
 }
 
 export const appointments: Appointment[] = [
-    { id: '101', customerId: '1', barberId: '1', serviceId: '4', date: getDay(0), time: '10:00' },
-    { id: '102', customerId: '2', barberId: '2', serviceId: '1', date: getDay(0), time: '11:00' },
-    { id: '103', customerId: '3', barberId: '1', serviceId: '2', date: getDay(1), time: '14:00' },
-    { id: '104', customerId: '4', barberId: '3', serviceId: '1', date: getDay(2), time: '09:00' },
-    { id: '105', customerId: '1', barberId: '2', serviceId: '3', date: getDay(2), time: '15:00' },
+    { id: '101', customerId: '515418', barberId: '1', serviceId: '2', date: getDay(0), time: '10:00', duration: 45, status: 'agendado' },
+    { id: '102', customerId: '515419', barberId: '2', serviceId: '1', date: getDay(0), time: '11:00', duration: 30, status: 'agendado' },
+    { id: '103', customerId: '515420', barberId: '1', serviceId: '2', date: getDay(1), time: '14:00', duration: 45, status: 'agendado' },
+    { id: '104', customerId: '515421', barberId: '3', serviceId: '1', date: getDay(2), time: '09:00', duration: 30, status: 'agendado' },
+    { id: '105', customerId: '515422', barberId: '2', serviceId: '3', date: getDay(2), time: '15:00', duration: 30, status: 'agendado' },
 ];

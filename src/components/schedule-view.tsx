@@ -2,11 +2,12 @@
 import * as React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { appointments, barbers, customers, services } from "@/lib/data";
+import { appointments, barbers, customers, services, Appointment } from "@/lib/data";
 import { NewAppointmentSheet, AppointmentFormValues } from "./new-appointment-sheet";
+import { EditAppointmentSheet } from "./edit-appointment-sheet";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Calendar as CalendarIcon } from "lucide-react";
+import { Calendar as CalendarIcon, CheckCircle2 } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
@@ -15,8 +16,10 @@ import { cn } from "@/lib/utils";
 
 export function ScheduleView() {
     const [selectedDate, setSelectedDate] = React.useState<Date>(new Date());
-    const [isSheetOpen, setIsSheetOpen] = React.useState(false);
-    const [selectedAppointment, setSelectedAppointment] = React.useState<Partial<AppointmentFormValues> | null>(null);
+    const [isNewSheetOpen, setIsNewSheetOpen] = React.useState(false);
+    const [isEditSheetOpen, setIsEditSheetOpen] = React.useState(false);
+    const [newAppointmentSlot, setNewAppointmentSlot] = React.useState<Partial<AppointmentFormValues> | null>(null);
+    const [selectedAppointment, setSelectedAppointment] = React.useState<Appointment | null>(null);
 
     const timeSlots = Array.from({ length: (21 - 9) * 6 }, (_, i) => {
         const hour = Math.floor(i / 6) + 9;
@@ -30,13 +33,29 @@ export function ScheduleView() {
     };
 
     const handleSlotClick = (time: string, barberId: string) => {
-        setSelectedAppointment({
+        setNewAppointmentSlot({
             date: selectedDate,
             time,
             barberId,
         });
-        setIsSheetOpen(true);
+        setIsNewSheetOpen(true);
     };
+
+    const handleAppointmentClick = (appointment: Appointment) => {
+        setSelectedAppointment(appointment);
+        setIsEditSheetOpen(true);
+    }
+
+    const getAppointmentStatusBadge = (status: Appointment['status']) => {
+        switch (status) {
+            case 'concluido': return 'default';
+            case 'cancelado': return 'destructive';
+            case 'agendado':
+            default:
+                return 'secondary';
+        }
+    }
+
 
     return (
         <>
@@ -68,7 +87,11 @@ export function ScheduleView() {
                             </PopoverContent>
                         </Popover>
                     </div>
-                     <NewAppointmentSheet />
+                     <NewAppointmentSheet 
+                        open={isNewSheetOpen} 
+                        onOpenChange={setIsNewSheetOpen} 
+                        defaultValues={newAppointmentSlot}
+                     />
                 </CardHeader>
                 <CardContent>
                     <div className="overflow-x-auto rounded-lg border">
@@ -97,12 +120,29 @@ export function ScheduleView() {
                                             return (
                                                 <TableCell key={barber.id} className={cn("p-0 align-top border-l", (time.endsWith('00')) && "border-b-2 border-dashed")} onClick={() => !appointment && handleSlotClick(time, barber.id)}>
                                                     {appointment && customer && service ? (
-                                                        <div className="bg-sky-100 border border-sky-200 text-sky-900 p-2 rounded-lg h-full flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow cursor-pointer m-px">
+                                                        <div 
+                                                            className={cn(
+                                                                "border text-card-foreground p-2 rounded-lg h-full flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow cursor-pointer m-px",
+                                                                {
+                                                                    "bg-sky-100 border-sky-200 text-sky-900": appointment.status === 'agendado',
+                                                                    "bg-green-100 border-green-200 text-green-900": appointment.status === 'concluido',
+                                                                    "bg-red-100 border-red-200 text-red-900": appointment.status === 'cancelado',
+                                                                }
+                                                            )}
+                                                            onClick={() => handleAppointmentClick(appointment)}
+                                                            style={{ height: `${appointment.duration * 0.8}px` }}
+                                                        >
                                                             <div>
                                                                 <p className="font-semibold text-sm">{customer.name}</p>
                                                                 <p className="text-xs opacity-75">{service.name}</p>
+                                                                {appointment.status === 'concluido' && (
+                                                                     <div className="flex items-center text-xs mt-1">
+                                                                        <CheckCircle2 className="w-3 h-3 mr-1" />
+                                                                        <span>Concluído</span>
+                                                                    </div>
+                                                                )}
                                                             </div>
-                                                            <Badge variant="secondary" className="self-start text-xs">{barber.name}</Badge>
+                                                            <Badge variant={getAppointmentStatusBadge(appointment.status)} className="self-start text-xs capitalize">{appointment.status}</Badge>
                                                         </div>
                                                     ) : <div className="h-full cursor-pointer hover:bg-muted/50 rounded-lg m-px"></div>}
                                                 </TableCell>
@@ -116,15 +156,35 @@ export function ScheduleView() {
                 </CardContent>
             </Card>
             <NewAppointmentSheet
-                open={isSheetOpen}
+                open={isNewSheetOpen}
                 onOpenChange={(open) => {
                     if (!open) {
-                        setSelectedAppointment(null);
+                        setNewAppointmentSlot(null);
                     }
-                    setIsSheetOpen(open);
+                    setIsNewSheetOpen(open);
                 }}
-                defaultValues={selectedAppointment}
-            />
+                defaultValues={newAppointmentSlot}
+            >
+                <NewAppointmentSheet.Trigger />
+            </NewAppointmentSheet>
+
+            {selectedAppointment && (
+                 <EditAppointmentSheet
+                    open={isEditSheetOpen}
+                    onOpenChange={(open) => {
+                        if (!open) {
+                            setSelectedAppointment(null);
+                        }
+                        setIsEditSheetOpen(open);
+                    }}
+                    appointment={selectedAppointment}
+                />
+            )}
         </>
     );
+}
+
+// Add a simple trigger to the NewAppointmentSheet component
+NewAppointmentSheet.Trigger = function Trigger() {
+    return <NewAppointmentSheet />;
 }
