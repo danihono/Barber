@@ -45,9 +45,11 @@ type EditAppointmentSheetProps = {
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
     appointment: Appointment | null;
+    onUpdate?: (appointment: Appointment) => void;
+    onDelete?: (appointmentId: string) => void;
 }
 
-export function EditAppointmentSheet({ open, onOpenChange, appointment }: EditAppointmentSheetProps) {
+export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate, onDelete: onDeleteProp }: EditAppointmentSheetProps) {
     const { toast } = useToast()
 
     const form = useForm<EditAppointmentFormValues>({
@@ -83,6 +85,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment }: EditAp
 
     function onFinalize(data: EditAppointmentFormValues) {
         console.log("Finalize:", data);
+        onUpdate?.({ ...data, date: format(data.date, 'yyyy-MM-dd'), status: 'concluido' });
         toast({
             title: "Agendamento Finalizado",
             description: "O agendamento foi marcado como concluído e o pagamento foi registrado.",
@@ -92,6 +95,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment }: EditAp
     
     function onSave(data: EditAppointmentFormValues) {
         console.log("Save:", data);
+        onUpdate?.({ ...data, date: format(data.date, 'yyyy-MM-dd') });
         toast({
             title: "Agendamento Atualizado",
             description: "As informações do agendamento foram salvas.",
@@ -100,7 +104,8 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment }: EditAp
     }
     
     function onDelete() {
-        console.log("Delete:", appointment?.id);
+        if (!appointment) return;
+        onDeleteProp?.(appointment.id);
         toast({
             variant: "destructive",
             title: "Agendamento Excluído",
@@ -110,7 +115,10 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment }: EditAp
     }
 
     function onNoShow() {
+        if (!appointment) return;
         console.log("No Show:", appointment?.id);
+        const updatedAppointment = { ...appointment, status: 'nao_compareceu' as const };
+        onUpdate?.(updatedAppointment);
         toast({
             variant: "destructive",
             title: "Cliente Não Compareceu",

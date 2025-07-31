@@ -2,7 +2,7 @@
 import * as React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { appointments, barbers, customers, services, Appointment } from "@/lib/data";
+import { appointments as initialAppointments, barbers, customers, services, Appointment } from "@/lib/data";
 import { NewAppointmentSheet, AppointmentFormValues } from "./new-appointment-sheet";
 import { EditAppointmentSheet } from "./edit-appointment-sheet";
 import { Badge } from "@/components/ui/badge";
@@ -15,6 +15,7 @@ import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 
 export function ScheduleView() {
+    const [appointments, setAppointments] = React.useState<Appointment[]>(initialAppointments);
     const [selectedDate, setSelectedDate] = React.useState<Date>(new Date());
     const [isNewSheetOpen, setIsNewSheetOpen] = React.useState(false);
     const [isEditSheetOpen, setIsEditSheetOpen] = React.useState(false);
@@ -44,6 +45,18 @@ export function ScheduleView() {
     const handleAppointmentClick = (appointment: Appointment) => {
         setSelectedAppointment(appointment);
         setIsEditSheetOpen(true);
+    }
+    
+    const handleAddAppointment = (newAppointment: Appointment) => {
+        setAppointments(prev => [...prev, newAppointment]);
+    }
+    
+    const handleUpdateAppointment = (updatedAppointment: Appointment) => {
+        setAppointments(prev => prev.map(app => app.id === updatedAppointment.id ? updatedAppointment : app));
+    }
+    
+    const handleDeleteAppointment = (appointmentId: string) => {
+        setAppointments(prev => prev.filter(app => app.id !== appointmentId));
     }
 
     const getAppointmentStatusBadge = (status: Appointment['status']) => {
@@ -186,6 +199,8 @@ export function ScheduleView() {
                         setIsEditSheetOpen(open);
                     }}
                     appointment={selectedAppointment}
+                    onUpdate={handleUpdateAppointment}
+                    onDelete={handleDeleteAppointment}
                 />
             )}
         </>
