@@ -59,27 +59,6 @@ export function MainNav() {
     const pathname = usePathname();
     const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": false, "Caixa": false, "Relatórios": false, "Financeiro": false });
 
-    React.useEffect(() => {
-        const initialState: Record<string, boolean> = {};
-        links.forEach(link => {
-            if (link.subLinks) {
-                const isCurrentPathInSublinks = link.subLinks.some(sub => sub.href && pathname.startsWith(sub.href));
-                if (isCurrentPathInSublinks) {
-                    initialState[link.label] = true;
-                }
-                link.subLinks.forEach(subLink => {
-                    if (subLink.subLinks && subLink.subLinks.some(sub => sub.href && pathname.startsWith(sub.href))) {
-                         initialState[link.label] = true;
-                         initialState[subLink.label] = true;
-                    }
-                });
-            }
-        });
-        setOpenMenus(prev => ({...prev, ...initialState}));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [pathname]);
-
-
     const toggleMenu = (label: string) => {
         setOpenMenus(prev => ({ ...prev, [label]: !prev[label] }));
     }
