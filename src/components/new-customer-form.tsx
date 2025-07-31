@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
+import { useCallback } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -55,6 +56,44 @@ export function NewCustomerForm() {
       number: "",
     },
   })
+
+  const handleZipCodeBlur = useCallback(async (event: React.FocusEvent<HTMLInputElement>) => {
+    const zipCode = event.target.value.replace(/\D/g, '');
+    if (zipCode.length !== 8) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`https://viacep.com.br/ws/${zipCode}/json/`);
+      const data = await response.json();
+
+      if (data.erro) {
+        toast({
+          variant: "destructive",
+          title: "CEP não encontrado",
+          description: "Por favor, verifique o CEP digitado.",
+        });
+        return;
+      }
+
+      form.setValue('street', data.logradouro);
+      form.setValue('neighborhood', data.bairro);
+      form.setValue('city', data.localidade);
+      form.setValue('state', data.uf);
+      
+      toast({
+        title: "Endereço preenchido",
+        description: "O endereço foi preenchido automaticamente.",
+      })
+
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Erro ao buscar CEP",
+        description: "Não foi possível buscar o endereço. Tente novamente.",
+      });
+    }
+  }, [form, toast]);
 
   function onSubmit(data: CustomerFormValues) {
     console.log(data)
@@ -170,7 +209,7 @@ export function NewCustomerForm() {
                         <FormItem>
                         <FormLabel>CEP</FormLabel>
                         <FormControl>
-                            <Input placeholder="12345-678" {...field} />
+                            <Input placeholder="12345-678" {...field} onBlur={handleZipCodeBlur} />
                         </FormControl>
                         <FormMessage />
                         </FormItem>
@@ -252,3 +291,5 @@ export function NewCustomerForm() {
     </Form>
   )
 }
+
+    
