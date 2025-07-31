@@ -57,72 +57,72 @@ const links = [
 
 export function MainNav() {
     const pathname = usePathname();
-    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Caixa": false, "Relatórios": true, "Financeiro": false });
+    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>(() => {
+        const initialState: Record<string, boolean> = { "Gestão": false, "Caixa": false, "Relatórios": false, "Financeiro": false };
+        links.forEach(link => {
+            if (link.subLinks) {
+                const isCurrentPathInSublinks = link.subLinks.some(sub => sub.href && pathname.startsWith(sub.href));
+                if (isCurrentPathInSublinks) {
+                    initialState[link.label] = true;
+                }
+                link.subLinks.forEach(subLink => {
+                    if (subLink.subLinks && subLink.subLinks.some(sub => sub.href && pathname.startsWith(sub.href))) {
+                         initialState[link.label] = true;
+                         initialState[subLink.label] = true;
+                    }
+                });
+            }
+        });
+        return initialState;
+    });
 
     const toggleMenu = (label: string) => {
         setOpenMenus(prev => ({ ...prev, [label]: !prev[label] }));
     }
 
-    React.useEffect(() => {
-        links.forEach(link => {
-            if (link.subLinks) {
-                const isCurrentPathInSublinks = link.subLinks.some(sub => pathname.startsWith(sub.href || ''));
-                if (isCurrentPathInSublinks && !openMenus[link.label]) {
-                    setOpenMenus(prev => ({...prev, [link.label]: true}));
-                }
-                link.subLinks.forEach(subLink => {
-                    if (subLink.subLinks && subLink.subLinks.some(sub => pathname.startsWith(sub.href))) {
-                        if (!openMenus[subLink.label]) {
-                            setOpenMenus(prev => ({...prev, [subLink.label]: true}));
-                        }
-                    }
-                });
-            }
-        });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [pathname]);
-
     const renderLinks = (links: any[], isSubmenu = false) => {
         return links.map((link, index) => {
-            if (isSubmenu && !link.subLinks) {
+            if (link.subLinks) {
                 return (
-                    <SidebarMenuSubItem key={`${link.label}-${index}`}>
-                        <SidebarMenuSubButton asChild isActive={pathname === link.href}>
-                            <Link href={link.href!}>{link.label}</Link>
-                        </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
+                    <SidebarMenuItem key={`${link.label}-${index}`}>
+                        <SidebarMenuButton 
+                            onClick={() => toggleMenu(link.label)} 
+                            isActive={link.subLinks.some((sub: any) => sub.href && pathname.startsWith(sub.href))}
+                            tooltip={link.tooltip}
+                        >
+                            {link.icon && <link.icon />}
+                            <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
+                            {openMenus[link.label] ? <ChevronUp className="ml-auto h-4 w-4" /> : <ChevronDown className="ml-auto h-4 w-4" />}
+                        </SidebarMenuButton>
+                        {openMenus[link.label] && (
+                            <SidebarMenuSub>
+                                {renderLinks(link.subLinks, true)}
+                            </SidebarMenuSub>
+                        )}
+                    </SidebarMenuItem>
                 );
             }
             
-            return (
+            const button = (
+                <SidebarMenuSubButton asChild isActive={pathname === link.href}>
+                    <Link href={link.href!}>{link.label}</Link>
+                </SidebarMenuSubButton>
+            );
+
+            return isSubmenu ? (
+                <SidebarMenuSubItem key={`${link.label}-${index}`}>
+                   {button}
+                </SidebarMenuSubItem>
+            ) : (
                 <SidebarMenuItem key={`${link.label}-${index}`}>
-                    {link.subLinks ? (
-                         <>
-                            <SidebarMenuButton 
-                                onClick={() => toggleMenu(link.label)} 
-                                isActive={link.subLinks.some(sub => pathname === sub.href)}
-                                tooltip={link.tooltip}
-                            >
-                                {link.icon && <link.icon />}
-                                <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
-                                {link.subLinks.length > 0 && (openMenus[link.label] ? <ChevronUp className="ml-auto h-4 w-4" /> : <ChevronDown className="ml-auto h-4 w-4" />)}
-                            </SidebarMenuButton>
-                            {openMenus[link.label] && link.subLinks.length > 0 && (
-                                <SidebarMenuSub>
-                                    {renderLinks(link.subLinks, true)}
-                                </SidebarMenuSub>
-                            )}
-                        </>
-                    ) : (
-                        <SidebarMenuButton asChild isActive={pathname === link.href} tooltip={link.tooltip}>
-                            <Link href={link.href!}>
-                                <link.icon />
-                                <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
-                            </Link>
-                        </SidebarMenuButton>
-                    )}
+                    <SidebarMenuButton asChild isActive={pathname === link.href} tooltip={link.tooltip}>
+                        <Link href={link.href!}>
+                            <link.icon />
+                            <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
+                        </Link>
+                    </SidebarMenuButton>
                 </SidebarMenuItem>
-            )
+            );
         });
     };
 
