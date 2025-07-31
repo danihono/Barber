@@ -96,7 +96,16 @@ const links = [
             { href: '/financeiro/contas-a-receber', label: 'Contas a Receber', icon: ArrowUp, tooltip: "Contas a Receber" },
             { href: '/financeiro/criar-despesa', label: 'Criar Despesa', icon: FilePlus, tooltip: "Criar Despesa" },
             { href: '/financeiro/criar-receita', label: 'Criar Receita', icon: FilePlus, tooltip: "Criar Receita" },
-            { href: '/financeiro/cadastros', label: 'Cadastros', icon: Settings, tooltip: "Cadastros" },
+            {
+                label: 'Cadastros',
+                icon: Settings,
+                tooltip: "Cadastros",
+                subLinks: [
+                    { href: '/financeiro/cadastros/contas-bancarias', label: 'Contas Bancárias', icon: Landmark, tooltip: "Contas Bancárias" },
+                    { href: '/financeiro/cadastros/categorias-financeiras', label: 'Categorias Financeiras', icon: List, tooltip: "Categorias Financeiras" },
+                    { href: '/financeiro/cadastros/formas-de-pagamento', label: 'Formas de Pagamento', icon: CreditCard, tooltip: "Formas de Pagamento" },
+                ]
+            },
         ]
     },
     {
