@@ -1,7 +1,7 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User, List, UserPlus, UserCog, Repeat, Scale, ArrowDown, ArrowUp, Edit, Settings, FilePlus } from 'lucide-react';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User, List, UserPlus, UserCog, Repeat, Scale, ArrowDown, ArrowUp, Edit, Settings, FilePlus, Banknote } from 'lucide-react';
 import { SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -118,7 +118,7 @@ const links = [
     },
     {
         label: 'Caixa',
-        icon: DollarSign,
+        icon: Banknote,
         tooltip: "Caixa",
         subLinks: [
             { href: '/caixa/comandas', label: 'Comandas', icon: FileText, tooltip: "Comandas" },
