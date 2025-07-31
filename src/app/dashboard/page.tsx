@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { DollarSign, Users, CreditCard, Calendar, BarChart, Gift, UserCheck, Repeat, ShoppingCart, AlertTriangle, Users2, Briefcase } from "lucide-react";
+import { DollarSign, Users, CreditCard, Calendar, BarChart, Gift, UserCheck, Repeat, ShoppingCart, AlertTriangle, Users2, Briefcase, TrendingUp, TrendingDown, Package, LineChart, FileText } from "lucide-react";
 import { DashboardStatCard } from "@/components/dashboard-stat-card";
 import { DashboardListCard, DashboardListItem } from "@/components/dashboard-list-card";
 import { DashboardChartCard } from "@/components/dashboard-chart-card";
@@ -9,6 +9,15 @@ const originData = [
   { name: 'App', value: 450, fill: 'hsl(var(--chart-1))' },
   { name: 'Recepção', value: 250, fill: 'hsl(var(--chart-2))' },
   { name: 'Outros', value: 100, fill: 'hsl(var(--chart-3))' },
+];
+
+const revenueData = [
+  { month: 'Jan', revenue: 4200 },
+  { month: 'Fev', revenue: 4800 },
+  { month: 'Mar', revenue: 5500 },
+  { month: 'Abr', revenue: 5300 },
+  { month: 'Mai', revenue: 6200 },
+  { month: 'Jun', revenue: 7100 },
 ];
 
 
@@ -77,7 +86,7 @@ export default function DashboardPage() {
                         />
                     </div>
                      <div className="grid gap-6 mt-6 md:grid-cols-2 lg:grid-cols-3">
-                        <DashboardChartCard title="Origem de Agendamentos" chartData={originData} />
+                        <DashboardChartCard title="Origem de Agendamentos" chartType="pie" chartData={originData} />
                         <DashboardListCard title="Clientes que Mais Compram" items={topCustomers} icon={UserCheck} />
                         <DashboardListCard title="Aniversariantes da Semana" items={birthdays} icon={Gift} />
                         <DashboardListCard title="Clientes com Pagamento Incompleto" items={incompletePayments} icon={DollarSign} />
@@ -94,14 +103,66 @@ export default function DashboardPage() {
                     </div>
                 </TabsContent>
                 <TabsContent value="estrategico">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Visão Estratégica</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <p>Aqui você pode visualizar os dados estratégicos para tomada de decisão.</p>
-                        </CardContent>
-                    </Card>
+                   <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                        <DashboardStatCard
+                            title="Planos Ativos"
+                            value="87"
+                            icon={Package}
+                            description="Total de assinantes"
+                        />
+                        <DashboardStatCard
+                            title="Vendas no Mês"
+                            value="12"
+                            icon={TrendingUp}
+                            description="+5.2% vs. mês anterior"
+                        />
+                        <DashboardStatCard
+                            title="Cancelados no Mês"
+                            value="3"
+                            icon={TrendingDown}
+                            description="-1.8% vs. mês anterior"
+                        />
+                         <DashboardStatCard
+                            title="Faturamento Mensal"
+                            value="R$ 7.100,00"
+                            icon={DollarSign}
+                            description="Mês atual"
+                        />
+                   </div>
+                   <div className="grid gap-6 mt-6 md:grid-cols-2 lg:grid-cols-3">
+                        <DashboardChartCard 
+                            title="Faturamento (Últimos 6 meses)" 
+                            chartType="bar" 
+                            chartData={revenueData} 
+                            dataKey="revenue"
+                            xAxisKey="month"
+                            className="lg:col-span-2"
+                        />
+                        <Card>
+                            <CardHeader>
+                                <CardTitle className="text-lg flex items-center gap-2">
+                                    <LineChart className="w-5 h-5 text-muted-foreground" />
+                                    Faturamento (Ano)
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <p className="text-3xl font-bold">R$ 58.450,00</p>
+                                <p className="text-xs text-muted-foreground">+18% vs. ano anterior</p>
+                            </CardContent>
+                        </Card>
+                         <Card>
+                            <CardHeader>
+                                <CardTitle className="text-lg flex items-center gap-2">
+                                    <FileText className="w-5 h-5 text-muted-foreground" />
+                                    Faturamento (Total)
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <p className="text-3xl font-bold">R$ 234.980,00</p>
+                                <p className="text-xs text-muted-foreground">Desde o início</p>
+                            </CardContent>
+                        </Card>
+                   </div>
                 </TabsContent>
             </Tabs>
         </div>
