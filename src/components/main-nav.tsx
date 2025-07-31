@@ -18,11 +18,18 @@ const links = [
             { href: '/holiday-hours', label: 'Horários de feriados', icon: CalendarOff, tooltip: 'Horários de Feriados' },
         ]
     },
-    { href: '/reports/financial', label: 'Rel. Financeiro', icon: FileText, tooltip: "Relatório Financeiro" },
-    { href: '/reports/management', label: 'Rel. Gestão', icon: Briefcase, tooltip: "Relatório de Gestão" },
-    { href: '/reports/stock', label: 'Rel. Estoque', icon: Package, tooltip: "Relatório de Estoque" },
-    { href: '/reports/professional', label: 'Rel. Profissional', icon: Award, tooltip: "Relatório de Profissional" },
-    { href: '/reports/subscriptions', label: 'Rel. Assinaturas', icon: CreditCard, tooltip: "Relatório de Assinaturas" },
+    { 
+        label: 'Relatórios', 
+        icon: BarChart2, 
+        tooltip: "Relatórios",
+        subLinks: [
+            { href: '/reports/financial', label: 'Financeiro', icon: FileText, tooltip: "Relatório Financeiro" },
+            { href: '/reports/management', label: 'Gestão', icon: Briefcase, tooltip: "Relatório de Gestão" },
+            { href: '/reports/stock', label: 'Estoque', icon: Package, tooltip: "Relatório de Estoque" },
+            { href: '/reports/professional', label: 'Profissional', icon: Award, tooltip: "Relatório de Profissional" },
+            { href: '/reports/subscriptions', label: 'Assinaturas', icon: CreditCard, tooltip: "Relatório de Assinaturas" },
+        ]
+    },
     { 
         label: 'Caixa', 
         icon: DollarSign, 
@@ -53,7 +60,7 @@ const links = [
 
 export function MainNav() {
     const pathname = usePathname();
-    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Caixa": false, "Financeiro": false });
+    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Caixa": false, "Financeiro": false, "Relatórios": false });
 
     const toggleMenu = (label: string) => {
         setOpenMenus(prev => ({ ...prev, [label]: !prev[label] }));
@@ -73,8 +80,8 @@ export function MainNav() {
     return (
         <nav>
             <SidebarMenu>
-                {links.map((link) => (
-                    <SidebarMenuItem key={link.label}>
+                {links.map((link, index) => (
+                    <SidebarMenuItem key={`${link.label}-${index}`}>
                         {link.subLinks ? (
                              <>
                                 <SidebarMenuButton 
