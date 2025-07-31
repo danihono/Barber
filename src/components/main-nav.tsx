@@ -28,7 +28,6 @@ const links = [
             { href: '/reports/management', label: 'Gestão', icon: Briefcase, tooltip: "Relatório de Gestão" },
             { href: '/reports/stock', label: 'Estoque', icon: Package, tooltip: "Relatório de Estoque" },
             { href: '/reports/professional', label: 'Profissional', icon: Award, tooltip: "Relatório de Profissional" },
-            { href: '/reports/subscriptions', label: 'Assinaturas', icon: CreditCard, tooltip: "Relatório de Assinaturas" },
             {
                 label: 'Financeiro',
                 icon: Landmark,
@@ -39,6 +38,19 @@ const links = [
                     { href: '/financeiro/faturamento', label: 'Faturamento', icon: TrendingUp, tooltip: "Faturamento" },
                     { href: '/financeiro/historico-de-movimentacoes', label: 'Histórico de movimentações', icon: History, tooltip: "Histórico de Movimentações" },
                     { href: '/financeiro/faturamento-simplificado', label: 'Faturamento simplificado', icon: FileText, tooltip: "Faturamento Simplificado" },
+                ]
+            },
+            {
+                label: 'Assinaturas',
+                icon: CreditCard,
+                tooltip: "Assinaturas",
+                subLinks: [
+                    { href: '/subscriptions/subscriber-count', label: 'Quantidade de Assinantes', icon: Users, tooltip: "Quantidade de Assinantes" },
+                    { href: '/subscriptions/cancellations-by-period', label: 'Cancelados por Período', icon: UserMinus, tooltip: "Cancelados por Período" },
+                    { href: '/subscriptions/new-sales-by-period', label: 'Vendas Novas por Período', icon: PlusCircle, tooltip: "Vendas Novas por Período" },
+                    { href: '/subscriptions/transaction-history', label: 'Histórico de Transações', icon: History, tooltip: "Histórico de Transações" },
+                    { href: '/subscriptions/sales-by-origin', label: 'Vendas por Origem', icon: Landmark, tooltip: "Vendas por Origem" },
+                    { href: '/subscriptions/subscription-changes', label: 'Alterações nas Assinaturas', icon: FileSignature, tooltip: "Alterações nas Assinaturas" },
                 ]
             },
         ]
@@ -54,19 +66,6 @@ const links = [
         ]
     },
     { href: '/planos', label: 'Planos', icon: FileText, tooltip: "Planos" },
-    {
-        label: 'Assinaturas',
-        icon: CreditCard,
-        tooltip: "Assinaturas",
-        subLinks: [
-            { href: '/subscriptions/subscriber-count', label: 'Quantidade de Assinantes', icon: Users, tooltip: "Quantidade de Assinantes" },
-            { href: '/subscriptions/cancellations-by-period', label: 'Cancelados por Período', icon: UserMinus, tooltip: "Cancelados por Período" },
-            { href: '/subscriptions/new-sales-by-period', label: 'Vendas Novas por Período', icon: PlusCircle, tooltip: "Vendas Novas por Período" },
-            { href: '/subscriptions/transaction-history', label: 'Histórico de Transações', icon: History, tooltip: "Histórico de Transações" },
-            { href: '/subscriptions/sales-by-origin', label: 'Vendas por Origem', icon: Landmark, tooltip: "Vendas por Origem" },
-            { href: '/subscriptions/subscription-changes', label: 'Alterações nas Assinaturas', icon: FileSignature, tooltip: "Alterações nas Assinaturas" },
-        ]
-    },
     { href: '/contratos', label: 'Contratos/Vendas', icon: FileSignature, tooltip: "Contratos/Vendas" },
 ];
 
