@@ -18,11 +18,11 @@ const links = [
             { href: '/holiday-hours', label: 'Horários de feriados', icon: CalendarOff, tooltip: 'Horários de Feriados' },
         ]
     },
-    { href: '/reports/financial', label: 'Financeiro', icon: FileText, tooltip: "Relatório Financeiro" },
-    { href: '/reports/management', label: 'Gestão', icon: Briefcase, tooltip: "Relatório de Gestão" },
-    { href: '/reports/stock', label: 'Estoque', icon: Package, tooltip: "Relatório de Estoque" },
-    { href: '/reports/professional', label: 'Profissional', icon: Award, tooltip: "Relatório de Profissional" },
-    { href: '/reports/subscriptions', label: 'Assinaturas', icon: CreditCard, tooltip: "Relatório de Assinaturas" },
+    { href: '/reports/financial', label: 'Rel. Financeiro', icon: FileText, tooltip: "Relatório Financeiro" },
+    { href: '/reports/management', label: 'Rel. Gestão', icon: Briefcase, tooltip: "Relatório de Gestão" },
+    { href: '/reports/stock', label: 'Rel. Estoque', icon: Package, tooltip: "Relatório de Estoque" },
+    { href: '/reports/professional', label: 'Rel. Profissional', icon: Award, tooltip: "Relatório de Profissional" },
+    { href: '/reports/subscriptions', label: 'Rel. Assinaturas', icon: CreditCard, tooltip: "Relatório de Assinaturas" },
     { 
         label: 'Caixa', 
         icon: DollarSign, 
@@ -79,7 +79,7 @@ export function MainNav() {
                              <>
                                 <SidebarMenuButton 
                                     onClick={() => toggleMenu(link.label)} 
-                                    isActive={pathname.startsWith('/' + link.label.toLowerCase())}
+                                    isActive={link.subLinks.some(sub => pathname === sub.href)}
                                     tooltip={link.tooltip}
                                 >
                                     <link.icon />
