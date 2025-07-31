@@ -8,7 +8,7 @@ export default function ManagementReportPage() {
                     <CardTitle>Relatório de Gestão</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p>Aqui você pode visualizar o relatório de gestão.</p>
+                    <p>Aqui você pode visualizar o relatório de gestão. Selecione uma opção no menu lateral.</p>
                 </CardContent>
             </Card>
         </div>

@@ -1,7 +1,7 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle } from 'lucide-react';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors } from 'lucide-react';
 import { SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -25,7 +25,18 @@ const links = [
         icon: BarChart2,
         tooltip: "Relatórios",
         subLinks: [
-            { href: '/reports/management', label: 'Gestão', icon: Briefcase, tooltip: "Relatório de Gestão" },
+            {
+                label: 'Gestão',
+                icon: Briefcase,
+                tooltip: "Relatório de Gestão",
+                subLinks: [
+                    { href: '/reports/management/frequencia-de-cliente', label: 'Frequência de Cliente', icon: Users, tooltip: "Frequência de Cliente" },
+                    { href: '/reports/management/cliente-por-periodo-e-servico', label: 'Cliente por Período e Serviço', icon: Users, tooltip: "Cliente por Período e Serviço" },
+                    { href: '/reports/management/servicos', label: 'Serviços', icon: Scissors, tooltip: "Serviços" },
+                    { href: '/reports/management/historico-de-agendamentos', label: 'Histórico de Agendamentos', icon: History, tooltip: "Histórico de Agendamentos" },
+                    { href: '/reports/management/historico-de-venda-de-produtos', label: 'Histórico de Venda de Produtos', icon: History, tooltip: "Histórico de Venda de Produtos" },
+                ]
+            },
             { href: '/reports/stock', label: 'Estoque', icon: Package, tooltip: "Relatório de Estoque" },
             { href: '/reports/professional', label: 'Profissional', icon: Award, tooltip: "Relatório de Profissional" },
             {
