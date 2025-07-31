@@ -8,7 +8,7 @@ export default function TicketMedioPage() {
                     <CardTitle>Ticket Médio</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p>Visualize o ticket médio aqui.</p>
+                    <p>Visualize o ticket médio aqui. Selecione uma opção no menu lateral.</p>
                 </CardContent>
             </Card>
         </div>

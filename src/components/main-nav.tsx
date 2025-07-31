@@ -1,7 +1,7 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors } from 'lucide-react';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User } from 'lucide-react';
 import { SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -89,7 +89,16 @@ const links = [
     },
     { href: '/planos', label: 'Planos', icon: FileText, tooltip: "Planos" },
     { href: '/contratos', label: 'Contratos/Vendas', icon: FileSignature, tooltip: "Contratos/Vendas" },
-    { href: '/ticket-medio', label: 'Ticket Médio', icon: DollarSign, tooltip: "Ticket Médio" },
+    {
+        label: 'Ticket Médio',
+        icon: DollarSign,
+        tooltip: "Ticket Médio",
+        subLinks: [
+            { href: '/ticket-medio/por-profissional', label: 'Por profissional', icon: User, tooltip: "Por profissional" },
+            { href: '/ticket-medio/por-cliente', label: 'Por cliente', icon: Users, tooltip: "Por cliente" },
+            { href: '/ticket-medio/por-atendimento', label: 'Por atendimento', icon: FileText, tooltip: "Por atendimento" },
+        ]
+    },
 ];
 
 function checkActive(pathname: string, link: any): boolean {
