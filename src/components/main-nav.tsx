@@ -1,7 +1,7 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User, List, UserPlus, UserCog, Repeat } from 'lucide-react';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User, List, UserPlus, UserCog, Repeat, Scale, ArrowDown, ArrowUp, Edit, Settings, FilePlus } from 'lucide-react';
 import { SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -51,7 +51,6 @@ const links = [
                 label: 'Profissional',
                 icon: Award,
                 tooltip: "Relatório de Profissional",
-                href: '/reports/professional',
                 subLinks: [
                     { href: '/reports/professional/ticket-medio-por-atendimento', label: 'Ticket médio por atendimento', icon: FileText, tooltip: "Ticket médio por atendimento" },
                     { href: '/reports/professional/ticket-medio-de-clientes-distintos', label: 'Ticket médio de clientes distintos', icon: FileText, tooltip: "Ticket médio de clientes distintos" },
@@ -85,6 +84,19 @@ const links = [
                     { href: '/subscriptions/subscription-changes', label: 'Alterações nas Assinaturas', icon: FileSignature, tooltip: "Alterações nas Assinaturas" },
                 ]
             },
+        ]
+    },
+    {
+        label: 'Financeiro',
+        icon: DollarSign,
+        tooltip: "Financeiro",
+        subLinks: [
+            { href: '/financeiro/balanco', label: 'Balanço', icon: Scale, tooltip: "Balanço" },
+            { href: '/financeiro/contas-a-pagar', label: 'Contas a Pagar', icon: ArrowDown, tooltip: "Contas a Pagar" },
+            { href: '/financeiro/contas-a-receber', label: 'Contas a Receber', icon: ArrowUp, tooltip: "Contas a Receber" },
+            { href: '/financeiro/criar-despesa', label: 'Criar Despesa', icon: FilePlus, tooltip: "Criar Despesa" },
+            { href: '/financeiro/criar-receita', label: 'Criar Receita', icon: FilePlus, tooltip: "Criar Receita" },
+            { href: '/financeiro/cadastros', label: 'Cadastros', icon: Settings, tooltip: "Cadastros" },
         ]
     },
     {
