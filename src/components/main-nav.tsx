@@ -57,8 +57,10 @@ const links = [
 
 export function MainNav() {
     const pathname = usePathname();
-    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>(() => {
-        const initialState: Record<string, boolean> = { "Gestão": false, "Caixa": false, "Relatórios": false, "Financeiro": false };
+    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": false, "Caixa": false, "Relatórios": false, "Financeiro": false });
+
+    React.useEffect(() => {
+        const initialState: Record<string, boolean> = {};
         links.forEach(link => {
             if (link.subLinks) {
                 const isCurrentPathInSublinks = link.subLinks.some(sub => sub.href && pathname.startsWith(sub.href));
@@ -73,21 +75,25 @@ export function MainNav() {
                 });
             }
         });
-        return initialState;
-    });
+        setOpenMenus(prev => ({...prev, ...initialState}));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [pathname]);
+
 
     const toggleMenu = (label: string) => {
         setOpenMenus(prev => ({ ...prev, [label]: !prev[label] }));
     }
 
-    const renderLinks = (links: any[], isSubmenu = false) => {
+    const renderLinks = (links: any[], isSubmenu = false, level = 0): React.ReactNode[] => {
         return links.map((link, index) => {
+            const uniqueKey = `${link.label}-${level}-${index}`;
             if (link.subLinks) {
+                const isActive = link.subLinks.some((sub: any) => sub.href ? pathname.startsWith(sub.href) : (sub.subLinks && sub.subLinks.some((s:any) => s.href && pathname.startsWith(s.href))));
                 return (
-                    <SidebarMenuItem key={`${link.label}-${index}`}>
+                    <SidebarMenuItem key={uniqueKey}>
                         <SidebarMenuButton 
                             onClick={() => toggleMenu(link.label)} 
-                            isActive={link.subLinks.some((sub: any) => sub.href && pathname.startsWith(sub.href))}
+                            isActive={isActive}
                             tooltip={link.tooltip}
                         >
                             {link.icon && <link.icon />}
@@ -96,7 +102,7 @@ export function MainNav() {
                         </SidebarMenuButton>
                         {openMenus[link.label] && (
                             <SidebarMenuSub>
-                                {renderLinks(link.subLinks, true)}
+                                {renderLinks(link.subLinks, true, level + 1)}
                             </SidebarMenuSub>
                         )}
                     </SidebarMenuItem>
@@ -104,23 +110,31 @@ export function MainNav() {
             }
             
             const button = (
+                 <SidebarMenuButton asChild isActive={pathname === link.href} tooltip={link.tooltip} className="h-auto">
+                    <Link href={link.href!}>
+                        {link.icon && <link.icon />}
+                        <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
+                    </Link>
+                </SidebarMenuButton>
+            );
+
+            const subMenuButton = (
                 <SidebarMenuSubButton asChild isActive={pathname === link.href}>
                     <Link href={link.href!}>{link.label}</Link>
                 </SidebarMenuSubButton>
             );
 
-            return isSubmenu ? (
-                <SidebarMenuSubItem key={`${link.label}-${index}`}>
-                   {button}
-                </SidebarMenuSubItem>
-            ) : (
-                <SidebarMenuItem key={`${link.label}-${index}`}>
-                    <SidebarMenuButton asChild isActive={pathname === link.href} tooltip={link.tooltip}>
-                        <Link href={link.href!}>
-                            <link.icon />
-                            <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
-                        </Link>
-                    </SidebarMenuButton>
+            if (isSubmenu) {
+                 return (
+                    <SidebarMenuSubItem key={uniqueKey}>
+                       {subMenuButton}
+                    </SidebarMenuSubItem>
+                )
+            }
+
+            return (
+                <SidebarMenuItem key={uniqueKey}>
+                    {button}
                 </SidebarMenuItem>
             );
         });
