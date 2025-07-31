@@ -1,7 +1,7 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature } from 'lucide-react';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle } from 'lucide-react';
 import { SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -53,7 +53,20 @@ const links = [
             { href: '/caixa/historico-de-caixas', label: 'Histórico de Caixas', icon: History, tooltip: "Histórico de Caixas" },
         ]
     },
-    { href: '/subscriptions', label: 'Planos', icon: FileText, tooltip: "Planos" },
+    { href: '/planos', label: 'Planos', icon: FileText, tooltip: "Planos" },
+    {
+        label: 'Assinaturas',
+        icon: CreditCard,
+        tooltip: "Assinaturas",
+        subLinks: [
+            { href: '/subscriptions/subscriber-count', label: 'Quantidade de Assinantes', icon: Users, tooltip: "Quantidade de Assinantes" },
+            { href: '/subscriptions/cancellations-by-period', label: 'Cancelados por Período', icon: UserMinus, tooltip: "Cancelados por Período" },
+            { href: '/subscriptions/new-sales-by-period', label: 'Vendas Novas por Período', icon: PlusCircle, tooltip: "Vendas Novas por Período" },
+            { href: '/subscriptions/transaction-history', label: 'Histórico de Transações', icon: History, tooltip: "Histórico de Transações" },
+            { href: '/subscriptions/sales-by-origin', label: 'Vendas por Origem', icon: Landmark, tooltip: "Vendas por Origem" },
+            { href: '/subscriptions/subscription-changes', label: 'Alterações nas Assinaturas', icon: FileSignature, tooltip: "Alterações nas Assinaturas" },
+        ]
+    },
     { href: '/contratos', label: 'Contratos/Vendas', icon: FileSignature, tooltip: "Contratos/Vendas" },
 ];
 
@@ -94,7 +107,7 @@ export function MainNav() {
                                 </SidebarMenuButton>
                             </CollapsibleTrigger>
                             <CollapsibleContent>
-                                <SidebarMenuSub>
+                                <SidebarMenuSub className="gap-4">
                                     {renderLinks(link.subLinks, true, level + 1)}
                                 </SidebarMenuSub>
                             </CollapsibleContent>
@@ -102,33 +115,25 @@ export function MainNav() {
                     </SidebarMenuItem>
                 );
             }
-
-            const button = (
-                <SidebarMenuButton asChild isActive={pathname === link.href} tooltip={link.tooltip}>
-                    <Link href={link.href!}>
-                        {link.icon && <link.icon />}
-                        <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
-                    </Link>
-                </SidebarMenuButton>
-            );
-
-            const subMenuButton = (
-                <SidebarMenuSubButton asChild isActive={pathname === link.href}>
-                    <Link href={link.href!}>{link.label}</Link>
-                </SidebarMenuSubButton>
-            );
             
             if (isSubmenu) {
                 return (
-                    <SidebarMenuSubItem key={uniqueKey}>
-                       {subMenuButton}
-                    </SidebarMenuSubItem>
+                     <SidebarMenuSubItem key={uniqueKey}>
+                        <SidebarMenuSubButton asChild isActive={pathname === link.href}>
+                           <Link href={link.href!}>{link.label}</Link>
+                        </SidebarMenuSubButton>
+                     </SidebarMenuSubItem>
                 )
             }
 
             return (
                 <SidebarMenuItem key={uniqueKey}>
-                    {button}
+                    <SidebarMenuButton asChild isActive={pathname === link.href} tooltip={link.tooltip}>
+                        <Link href={link.href!}>
+                            {link.icon && <link.icon />}
+                            <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
+                        </Link>
+                    </SidebarMenuButton>
                 </SidebarMenuItem>
             );
         });
