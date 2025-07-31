@@ -1,13 +1,14 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User, List, UserPlus, UserCog, Repeat, Scale, ArrowDown, ArrowUp, Edit, Settings, FilePlus, Banknote, Building, Tag } from 'lucide-react';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User, List, UserPlus, UserCog, Repeat, Scale, ArrowDown, ArrowUp, Edit, Settings, FilePlus, Banknote, Building, Tag, LayoutDashboard } from 'lucide-react';
 import { SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { cn } from '@/lib/utils';
 
 const links = [
+    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, tooltip: "Dashboard" },
     { href: '/', label: 'Agendamentos', icon: Calendar, tooltip: "Agendamentos" },
     {
         label: 'Gestão',
@@ -166,7 +167,11 @@ const links = [
 function checkActive(pathname: string, link: any): boolean {
     if (link.href && pathname.startsWith(link.href)) {
         if (link.href === '/') {
+            // Special case for home to avoid matching all sub-routes
             return pathname === '/';
+        }
+        if (link.href === '/dashboard'){
+            return pathname === '/dashboard'
         }
         return true;
     }
