@@ -1,7 +1,7 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User, List, UserPlus, UserCog, Repeat, Scale, ArrowDown, ArrowUp, Edit, Settings, FilePlus, Banknote } from 'lucide-react';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User, List, UserPlus, UserCog, Repeat, Scale, ArrowDown, ArrowUp, Edit, Settings, FilePlus, Banknote, Building } from 'lucide-react';
 import { SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -136,6 +136,18 @@ const links = [
             { href: '/ticket-medio/por-profissional', label: 'Por profissional', icon: User, tooltip: "Por profissional" },
             { href: '/ticket-medio/por-cliente', label: 'Por cliente', icon: Users, tooltip: "Por cliente" },
             { href: '/ticket-medio/por-atendimento', label: 'Por atendimento', icon: FileText, tooltip: "Por atendimento" },
+        ]
+    },
+    {
+        label: 'Minha Empresa',
+        icon: Building,
+        tooltip: "Minha Empresa",
+        subLinks: [
+            { href: '/minha-empresa/dados', label: 'Dados', icon: FileText, tooltip: "Dados da Empresa" },
+            { href: '/minha-empresa/estoque', label: 'Estoque', icon: Package, tooltip: "Estoque" },
+            { href: '/minha-empresa/grupos-de-acesso', label: 'Grupos de Acesso', icon: Users, tooltip: "Grupos de Acesso" },
+            { href: '/minha-empresa/configuracoes-de-whatsapp', label: 'Configurações de WhatsApp', icon: Settings, tooltip: "Configurações de WhatsApp" },
+            { href: '/minha-empresa/cadastros', label: 'Cadastros', icon: FilePlus, tooltip: "Cadastros" },
         ]
     },
 ];
