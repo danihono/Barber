@@ -1,7 +1,7 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User } from 'lucide-react';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User, List, UserPlus, UserCog, Repeat } from 'lucide-react';
 import { SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -14,7 +14,17 @@ const links = [
         icon: Users,
         tooltip: "Gestão",
         subLinks: [
-            { href: '/customers', label: 'Clientes', icon: Users, tooltip: "Clientes" },
+            {
+                label: 'Clientes',
+                icon: Users,
+                tooltip: "Clientes",
+                subLinks: [
+                    { href: '/customers', label: 'Lista de Clientes', icon: List, tooltip: "Lista de Clientes" },
+                    { href: '/customers/new', label: 'Cadastrar Clientes', icon: UserPlus, tooltip: "Cadastrar Clientes" },
+                    { href: '/customers/blocked', label: 'Clientes Bloqueados', icon: UserCog, tooltip: "Clientes Bloqueados" },
+                    { href: '/customers/repurchases', label: 'Clientes Recompras', icon: Repeat, tooltip: "Clientes Recompras" },
+                ]
+            },
             { href: '/pre-approved-customers', label: 'Cliente pré-aprovado', icon: UserCheck, tooltip: 'Clientes Pré-Aprovados' },
             { href: '/pre-canceled-customers', label: 'Cliente pré-cancelado', icon: UserX, tooltip: 'Clientes Pré-Cancelados' },
             { href: '/holiday-hours', label: 'Horários de feriados', icon: CalendarOff, tooltip: 'Horários de Feriados' },
