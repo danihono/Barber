@@ -83,32 +83,36 @@ export function MainNav() {
     }, [pathname]);
 
     const renderLinks = (links: any[], isSubmenu = false) => {
-        return links.map((link, index) => (
-            <SidebarMenuItem key={`${link.label}-${index}`}>
-                {link.subLinks ? (
-                     <>
-                        <SidebarMenuButton 
-                            onClick={() => toggleMenu(link.label)} 
-                            isActive={link.subLinks.some(sub => pathname === sub.href)}
-                            tooltip={link.tooltip}
-                        >
-                            {link.icon && <link.icon />}
-                            <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
-                            {link.subLinks.length > 0 && (openMenus[link.label] ? <ChevronUp className="ml-auto h-4 w-4" /> : <ChevronDown className="ml-auto h-4 w-4" />)}
-                        </SidebarMenuButton>
-                        {openMenus[link.label] && link.subLinks.length > 0 && (
-                            <SidebarMenuSub>
-                                {renderLinks(link.subLinks, true)}
-                            </SidebarMenuSub>
-                        )}
-                    </>
-                ) : (
-                    isSubmenu ? (
-                        <SidebarMenuSubItem>
-                            <SidebarMenuSubButton asChild isActive={pathname === link.href}>
-                                <Link href={link.href!}>{link.label}</Link>
-                            </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
+        return links.map((link, index) => {
+            if (isSubmenu && !link.subLinks) {
+                return (
+                    <SidebarMenuSubItem key={`${link.label}-${index}`}>
+                        <SidebarMenuSubButton asChild isActive={pathname === link.href}>
+                            <Link href={link.href!}>{link.label}</Link>
+                        </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                );
+            }
+            
+            return (
+                <SidebarMenuItem key={`${link.label}-${index}`}>
+                    {link.subLinks ? (
+                         <>
+                            <SidebarMenuButton 
+                                onClick={() => toggleMenu(link.label)} 
+                                isActive={link.subLinks.some(sub => pathname === sub.href)}
+                                tooltip={link.tooltip}
+                            >
+                                {link.icon && <link.icon />}
+                                <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
+                                {link.subLinks.length > 0 && (openMenus[link.label] ? <ChevronUp className="ml-auto h-4 w-4" /> : <ChevronDown className="ml-auto h-4 w-4" />)}
+                            </SidebarMenuButton>
+                            {openMenus[link.label] && link.subLinks.length > 0 && (
+                                <SidebarMenuSub>
+                                    {renderLinks(link.subLinks, true)}
+                                </SidebarMenuSub>
+                            )}
+                        </>
                     ) : (
                         <SidebarMenuButton asChild isActive={pathname === link.href} tooltip={link.tooltip}>
                             <Link href={link.href!}>
@@ -116,10 +120,10 @@ export function MainNav() {
                                 <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
                             </Link>
                         </SidebarMenuButton>
-                    )
-                )}
-            </SidebarMenuItem>
-        ));
+                    )}
+                </SidebarMenuItem>
+            )
+        });
     };
 
     return (
