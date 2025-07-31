@@ -117,7 +117,7 @@ export function MainNav() {
                                 </SidebarMenuButton>
                             </CollapsibleTrigger>
                             <CollapsibleContent>
-                                <SidebarMenuSub className="gap-4">
+                                <SidebarMenuSub className="gap-5">
                                     {renderLinks(link.subLinks, true, level + 1)}
                                 </SidebarMenuSub>
                             </CollapsibleContent>
