@@ -23,11 +23,22 @@ const links = [
         icon: BarChart2, 
         tooltip: "Relatórios",
         subLinks: [
-            { href: '/reports/financial', label: 'Financeiro', icon: FileText, tooltip: "Relatório Financeiro" },
             { href: '/reports/management', label: 'Gestão', icon: Briefcase, tooltip: "Relatório de Gestão" },
             { href: '/reports/stock', label: 'Estoque', icon: Package, tooltip: "Relatório de Estoque" },
             { href: '/reports/professional', label: 'Profissional', icon: Award, tooltip: "Relatório de Profissional" },
             { href: '/reports/subscriptions', label: 'Assinaturas', icon: CreditCard, tooltip: "Relatório de Assinaturas" },
+            { 
+                label: 'Financeiro', 
+                icon: Wallet, 
+                tooltip: "Financeiro",
+                subLinks: [
+                    { href: '/financeiro/vendas', label: 'Vendas', icon: ShoppingCart, tooltip: "Vendas" },
+                    { href: '/financeiro/formas-de-pagamento', label: 'Formas de pagamento', icon: CreditCard, tooltip: "Formas de Pagamento" },
+                    { href: '/financeiro/faturamento', label: 'Faturamento', icon: TrendingUp, tooltip: "Faturamento" },
+                    { href: '/financeiro/historico-de-movimentacoes', label: 'Histórico de movimentações', icon: History, tooltip: "Histórico de Movimentações" },
+                    { href: '/financeiro/faturamento-simplificado', label: 'Faturamento simplificado', icon: FileText, tooltip: "Faturamento Simplificado" },
+                ] 
+            },
         ]
     },
     { 
@@ -40,25 +51,13 @@ const links = [
             { href: '/caixa/historico-de-caixas', label: 'Histórico de Caixas', icon: History, tooltip: "Histórico de Caixas" },
         ] 
     },
-    { 
-        label: 'Financeiro', 
-        icon: Wallet, 
-        tooltip: "Financeiro",
-        subLinks: [
-            { href: '/financeiro/vendas', label: 'Vendas', icon: ShoppingCart, tooltip: "Vendas" },
-            { href: '/financeiro/formas-de-pagamento', label: 'Formas de pagamento', icon: CreditCard, tooltip: "Formas de Pagamento" },
-            { href: '/financeiro/faturamento', label: 'Faturamento', icon: TrendingUp, tooltip: "Faturamento" },
-            { href: '/financeiro/historico-de-movimentacoes', label: 'Histórico de movimentações', icon: History, tooltip: "Histórico de Movimentações" },
-            { href: '/financeiro/faturamento-simplificado', label: 'Faturamento simplificado', icon: FileText, tooltip: "Faturamento Simplificado" },
-        ] 
-    },
     { href: '/subscriptions', label: 'Planos', icon: FileText, tooltip: "Planos" },
     { href: '/contratos', label: 'Contratos/Vendas', icon: FileSignature, tooltip: "Contratos/Vendas" },
 ];
 
 export function MainNav() {
     const pathname = usePathname();
-    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Caixa": false, "Financeiro": false, "Relatórios": true });
+    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Caixa": false, "Relatórios": true, "Financeiro": false });
 
     const toggleMenu = (label: string) => {
         setOpenMenus(prev => ({ ...prev, [label]: !prev[label] }));
@@ -66,53 +65,67 @@ export function MainNav() {
 
     React.useEffect(() => {
         links.forEach(link => {
-            if (link.subLinks && link.subLinks.some(sub => pathname.startsWith(sub.href))) {
-                if (!openMenus[link.label]) {
+            if (link.subLinks) {
+                const isCurrentPathInSublinks = link.subLinks.some(sub => pathname.startsWith(sub.href || ''));
+                if (isCurrentPathInSublinks && !openMenus[link.label]) {
                     setOpenMenus(prev => ({...prev, [link.label]: true}));
                 }
+                link.subLinks.forEach(subLink => {
+                    if (subLink.subLinks && subLink.subLinks.some(sub => pathname.startsWith(sub.href))) {
+                        if (!openMenus[subLink.label]) {
+                            setOpenMenus(prev => ({...prev, [subLink.label]: true}));
+                        }
+                    }
+                });
             }
         });
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [pathname]);
 
+    const renderLinks = (links: any[], isSubmenu = false) => {
+        return links.map((link, index) => (
+            <SidebarMenuItem key={`${link.label}-${index}`}>
+                {link.subLinks ? (
+                     <>
+                        <SidebarMenuButton 
+                            onClick={() => toggleMenu(link.label)} 
+                            isActive={link.subLinks.some(sub => pathname === sub.href)}
+                            tooltip={link.tooltip}
+                        >
+                            {link.icon && <link.icon />}
+                            <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
+                            {link.subLinks.length > 0 && (openMenus[link.label] ? <ChevronUp className="ml-auto h-4 w-4" /> : <ChevronDown className="ml-auto h-4 w-4" />)}
+                        </SidebarMenuButton>
+                        {openMenus[link.label] && link.subLinks.length > 0 && (
+                            <SidebarMenuSub>
+                                {renderLinks(link.subLinks, true)}
+                            </SidebarMenuSub>
+                        )}
+                    </>
+                ) : (
+                    isSubmenu ? (
+                        <SidebarMenuSubItem>
+                            <SidebarMenuSubButton asChild isActive={pathname === link.href}>
+                                <Link href={link.href!}>{link.label}</Link>
+                            </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                    ) : (
+                        <SidebarMenuButton asChild isActive={pathname === link.href} tooltip={link.tooltip}>
+                            <Link href={link.href!}>
+                                <link.icon />
+                                <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
+                            </Link>
+                        </SidebarMenuButton>
+                    )
+                )}
+            </SidebarMenuItem>
+        ));
+    };
+
     return (
         <nav>
             <SidebarMenu>
-                {links.map((link, index) => (
-                    <SidebarMenuItem key={`${link.label}-${index}`}>
-                        {link.subLinks ? (
-                             <>
-                                <SidebarMenuButton 
-                                    onClick={() => toggleMenu(link.label)} 
-                                    isActive={link.subLinks.some(sub => pathname === sub.href)}
-                                    tooltip={link.tooltip}
-                                >
-                                    <link.icon />
-                                    <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
-                                    {link.subLinks.length > 0 && (openMenus[link.label] ? <ChevronUp className="ml-auto h-4 w-4" /> : <ChevronDown className="ml-auto h-4 w-4" />)}
-                                </SidebarMenuButton>
-                                {openMenus[link.label] && link.subLinks.length > 0 && (
-                                    <SidebarMenuSub>
-                                        {link.subLinks.map(subLink => (
-                                             <SidebarMenuSubItem key={subLink.href}>
-                                                <SidebarMenuSubButton asChild isActive={pathname === subLink.href}>
-                                                    <Link href={subLink.href}>{subLink.label}</Link>
-                                                </SidebarMenuSubButton>
-                                            </SidebarMenuSubItem>
-                                        ))}
-                                    </SidebarMenuSub>
-                                )}
-                            </>
-                        ) : (
-                            <SidebarMenuButton asChild isActive={pathname === link.href} tooltip={link.tooltip}>
-                                <Link href={link.href!}>
-                                    <link.icon />
-                                    <span className="group-data-[collapsible=icon]:hidden">{link.label}</span>
-                                </Link>
-                            </SidebarMenuButton>
-                        )}
-                    </SidebarMenuItem>
-                ))}
+                {renderLinks(links)}
             </SidebarMenu>
         </nav>
     );
