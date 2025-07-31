@@ -60,7 +60,7 @@ const links = [
 
 export function MainNav() {
     const pathname = usePathname();
-    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Caixa": false, "Financeiro": false, "Relatórios": false });
+    const [openMenus, setOpenMenus] = React.useState<Record<string, boolean>>({ "Gestão": true, "Caixa": false, "Financeiro": false, "Relatórios": true });
 
     const toggleMenu = (label: string) => {
         setOpenMenus(prev => ({ ...prev, [label]: !prev[label] }));
