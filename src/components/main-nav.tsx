@@ -89,6 +89,7 @@ const links = [
     },
     { href: '/planos', label: 'Planos', icon: FileText, tooltip: "Planos" },
     { href: '/contratos', label: 'Contratos/Vendas', icon: FileSignature, tooltip: "Contratos/Vendas" },
+    { href: '/ticket-medio', label: 'Ticket Médio', icon: DollarSign, tooltip: "Ticket Médio" },
 ];
 
 function checkActive(pathname: string, link: any): boolean {
