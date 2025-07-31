@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 export default function FormasDePagamentoCadastroPage() {
     return (
@@ -6,9 +6,10 @@ export default function FormasDePagamentoCadastroPage() {
             <Card>
                 <CardHeader>
                     <CardTitle>Formas de Pagamento</CardTitle>
+                    <CardDescription>Gerencie as formas de pagamento selecionando uma das opções no menu lateral.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <p>Aqui você pode gerenciar as formas de pagamento.</p>
+                    <p>Selecione uma opção como 'De Comanda' ou 'De Despesa' para começar.</p>
                 </CardContent>
             </Card>
         </div>

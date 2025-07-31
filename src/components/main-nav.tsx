@@ -103,7 +103,15 @@ const links = [
                 subLinks: [
                     { href: '/financeiro/cadastros/contas-bancarias', label: 'Contas Bancárias', icon: Landmark, tooltip: "Contas Bancárias" },
                     { href: '/financeiro/cadastros/categorias-financeiras', label: 'Categorias Financeiras', icon: List, tooltip: "Categorias Financeiras" },
-                    { href: '/financeiro/cadastros/formas-de-pagamento', label: 'Formas de Pagamento', icon: CreditCard, tooltip: "Formas de Pagamento" },
+                    {
+                        label: 'Formas de Pagamento',
+                        icon: CreditCard,
+                        tooltip: "Formas de Pagamento",
+                        subLinks: [
+                            { href: '/financeiro/cadastros/formas-de-pagamento/de-comanda', label: 'De Comanda', icon: FileText, tooltip: "De Comanda" },
+                            { href: '/financeiro/cadastros/formas-de-pagamento/de-despesa', label: 'De Despesa', icon: FileText, tooltip: "De Despesa" },
+                        ]
+                    },
                 ]
             },
         ]
