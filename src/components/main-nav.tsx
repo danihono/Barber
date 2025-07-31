@@ -1,7 +1,7 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User, List, UserPlus, UserCog, Repeat, Scale, ArrowDown, ArrowUp, Edit, Settings, FilePlus, Banknote, Building } from 'lucide-react';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User, List, UserPlus, UserCog, Repeat, Scale, ArrowDown, ArrowUp, Edit, Settings, FilePlus, Banknote, Building, Tag } from 'lucide-react';
 import { SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -147,7 +147,18 @@ const links = [
             { href: '/minha-empresa/estoque', label: 'Estoque', icon: Package, tooltip: "Estoque" },
             { href: '/minha-empresa/grupos-de-acesso', label: 'Grupos de Acesso', icon: Users, tooltip: "Grupos de Acesso" },
             { href: '/minha-empresa/configuracoes-de-whatsapp', label: 'Configurações de WhatsApp', icon: Settings, tooltip: "Configurações de WhatsApp" },
-            { href: '/minha-empresa/cadastros', label: 'Cadastros', icon: FilePlus, tooltip: "Cadastros" },
+            {
+                label: 'Cadastros',
+                icon: FilePlus,
+                tooltip: "Cadastros",
+                subLinks: [
+                    { href: '/minha-empresa/cadastros/clientes', label: 'Clientes', icon: Users, tooltip: "Cadastro de Clientes" },
+                    { href: '/minha-empresa/cadastros/profissionais', label: 'Profissionais', icon: Award, tooltip: "Cadastro de Profissionais" },
+                    { href: '/minha-empresa/cadastros/servicos', label: 'Serviços', icon: Scissors, tooltip: "Cadastro de Serviços" },
+                    { href: '/minha-empresa/cadastros/promocoes', label: 'Promoções', icon: Tag, tooltip: "Cadastro de Promoções" },
+                    { href: '/minha-empresa/cadastros/categorias', label: 'Categorias', icon: List, tooltip: "Cadastro de Categorias" },
+                ]
+            },
         ]
     },
 ];
