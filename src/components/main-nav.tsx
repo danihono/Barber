@@ -37,7 +37,6 @@ const links = [
                     { href: '/reports/management/historico-de-venda-de-produtos', label: 'Histórico de Venda de Produtos', icon: History, tooltip: "Histórico de Venda de Produtos" },
                 ]
             },
-            { href: '/reports/stock', label: 'Estoque', icon: Package, tooltip: "Relatório de Estoque" },
             { href: '/reports/professional', label: 'Profissional', icon: Award, tooltip: "Relatório de Profissional" },
             {
                 label: 'Financeiro',
