@@ -1,7 +1,7 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, ChevronUp, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, Archive, History, Receipt, Wallet, ArrowUpCircle, ArrowDownCircle, PlusCircle, Pencil, FileSignature } from 'lucide-react';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, ChevronUp, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, Archive, History, Receipt, Wallet, ArrowUpCircle, ArrowDownCircle, PlusCircle, Pencil, FileSignature, ShoppingCart, TrendingUp, Landmark } from 'lucide-react';
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 
@@ -45,13 +45,11 @@ const links = [
         icon: Wallet, 
         tooltip: "Financeiro",
         subLinks: [
-            { href: '/financeiro/comissoes', label: 'Comissões', icon: Receipt, tooltip: "Comissões" },
-            { href: '/financeiro/balanco', label: 'Balanço', icon: BarChart2, tooltip: "Balanço" },
-            { href: '/financeiro/contas-a-pagar', label: 'Contas a Pagar', icon: ArrowUpCircle, tooltip: "Contas a Pagar" },
-            { href: '/financeiro/contas-a-receber', label: 'Contas a Receber', icon: ArrowDownCircle, tooltip: "Contas a Receber" },
-            { href: '/financeiro/criar-despesa', label: 'Criar Despesa', icon: PlusCircle, tooltip: "Criar Despesa" },
-            { href: '/financeiro/criar-receita', label: 'Criar Receita', icon: PlusCircle, tooltip: "Criar Receita" },
-            { href: '/financeiro/cadastros', label: 'Cadastros', icon: Pencil, tooltip: "Cadastros" },
+            { href: '/financeiro/vendas', label: 'Vendas', icon: ShoppingCart, tooltip: "Vendas" },
+            { href: '/financeiro/formas-de-pagamento', label: 'Formas de pagamento', icon: CreditCard, tooltip: "Formas de Pagamento" },
+            { href: '/financeiro/faturamento', label: 'Faturamento', icon: TrendingUp, tooltip: "Faturamento" },
+            { href: '/financeiro/historico-de-movimentacoes', label: 'Histórico de movimentações', icon: History, tooltip: "Histórico de Movimentações" },
+            { href: '/financeiro/faturamento-simplificado', label: 'Faturamento simplificado', icon: FileText, tooltip: "Faturamento Simplificado" },
         ] 
     },
     { href: '/subscriptions', label: 'Planos', icon: FileText, tooltip: "Planos" },

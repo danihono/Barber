@@ -1,14 +1,14 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-export default function BalancoPage() {
+export default function FaturamentoPage() {
     return (
         <div className="p-4 sm:p-6 lg:p-8">
             <Card>
                 <CardHeader>
-                    <CardTitle>Balanço</CardTitle>
+                    <CardTitle>Faturamento</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p>Visualize o balanço financeiro aqui.</p>
+                    <p>Visualize o faturamento aqui.</p>
                 </CardContent>
             </Card>
         </div>
