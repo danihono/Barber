@@ -37,7 +37,19 @@ const links = [
                     { href: '/reports/management/historico-de-venda-de-produtos', label: 'Histórico de Venda de Produtos', icon: History, tooltip: "Histórico de Venda de Produtos" },
                 ]
             },
-            { href: '/reports/professional', label: 'Profissional', icon: Award, tooltip: "Relatório de Profissional" },
+            {
+                label: 'Profissional',
+                icon: Award,
+                tooltip: "Relatório de Profissional",
+                href: '/reports/professional',
+                subLinks: [
+                    { href: '/reports/professional/ticket-medio-por-atendimento', label: 'Ticket médio por atendimento', icon: FileText, tooltip: "Ticket médio por atendimento" },
+                    { href: '/reports/professional/ticket-medio-de-clientes-distintos', label: 'Ticket médio de clientes distintos', icon: FileText, tooltip: "Ticket médio de clientes distintos" },
+                    { href: '/reports/professional/comissoes-de-servicos', label: 'Comissões de serviços', icon: FileText, tooltip: "Comissões de serviços" },
+                    { href: '/reports/professional/comissao-de-produtos', label: 'Comissão de produtos', icon: FileText, tooltip: "Comissão de produtos" },
+                    { href: '/reports/professional/documentos', label: 'Documentos', icon: FileText, tooltip: "Documentos" },
+                ]
+            },
             {
                 label: 'Financeiro',
                 icon: Landmark,

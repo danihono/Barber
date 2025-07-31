@@ -8,7 +8,7 @@ export default function ProfessionalReportPage() {
                     <CardTitle>Relatório de Profissional</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p>Aqui você pode visualizar o relatório de desempenho profissional.</p>
+                    <p>Aqui você pode visualizar o relatório de desempenho profissional. Selecione uma opção no menu lateral.</p>
                 </CardContent>
             </Card>
         </div>
