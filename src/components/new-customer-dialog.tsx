@@ -17,7 +17,7 @@ const customerSchema = z.object({
   name: z.string().min(2, "O nome deve ter pelo menos 2 caracteres."),
   email: z.string().email("Por favor, insira um endereço de e-mail válido."),
   phone: z.string().min(10, "Por favor, insira um número de telefone válido."),
-  plan: z.enum(["Nenhum", "Básico", "Premium"]),
+  plan: z.enum(["Nenhum", "PLANO BARBA GOLD", "CABELO GOLD", "MEDIO GOLD", "PREMIUM GOLD"]),
 })
 
 type CustomerFormValues = z.infer<typeof customerSchema>
@@ -115,8 +115,10 @@ export function NewCustomerDialog() {
                                         </FormControl>
                                         <SelectContent>
                                             <SelectItem value="Nenhum">Nenhum</SelectItem>
-                                            <SelectItem value="Básico">Básico</SelectItem>
-                                            <SelectItem value="Premium">Premium</SelectItem>
+                                            <SelectItem value="PLANO BARBA GOLD">PLANO BARBA GOLD</SelectItem>
+                                            <SelectItem value="CABELO GOLD">CABELO GOLD</SelectItem>
+                                            <SelectItem value="MEDIO GOLD">MEDIO GOLD</SelectItem>
+                                            <SelectItem value="PREMIUM GOLD">PREMIUM GOLD</SelectItem>
                                         </SelectContent>
                                     </Select>
                                     <FormMessage />

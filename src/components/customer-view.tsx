@@ -13,10 +13,12 @@ import { Input } from "./ui/input";
 export function CustomerView() {
     const [searchQuery, setSearchQuery] = React.useState("");
 
-    const getPlanBadgeVariant = (plan: 'Nenhum' | 'Básico' | 'Premium') => {
+    const getPlanBadgeVariant = (plan: 'Nenhum' | 'PLANO BARBA GOLD' | 'CABELO GOLD' | 'MEDIO GOLD' | 'PREMIUM GOLD') => {
         switch (plan) {
-            case 'Premium': return 'default';
-            case 'Básico': return 'secondary';
+            case 'PREMIUM GOLD': return 'default';
+            case 'CABELO GOLD': return 'secondary';
+            case 'MEDIO GOLD': return 'secondary';
+            case 'PLANO BARBA GOLD': return 'secondary';
             default: return 'outline';
         }
     }
