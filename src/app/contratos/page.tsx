@@ -5,7 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { customers, contracts } from "@/lib/data";
 import { AlertTriangle, User, FileSignature, Users, Package, ChevronLeft, ChevronRight } from "lucide-react";
-import { parse, isPast, format } from "date-fns";
+import { parse, isPast, format, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
 
@@ -121,7 +121,7 @@ export default function ContratosPage() {
                                                     <TableCell>{contract.planName}</TableCell>
                                                     <TableCell>R$ {contract.price.toFixed(2)}</TableCell>
                                                     <TableCell>{contract.periodicity}</TableCell>
-                                                    <TableCell>{format(new Date(contract.transactionDate), 'dd/MM/yyyy')}</TableCell>
+                                                    <TableCell>{format(parseISO(contract.transactionDate), 'dd/MM/yyyy')}</TableCell>
                                                     <TableCell>
                                                         <Badge variant={getStatusBadgeVariant(contract.status)}>{contract.status}</Badge>
                                                     </TableCell>
