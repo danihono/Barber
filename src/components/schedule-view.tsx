@@ -16,11 +16,15 @@ import { cn } from "@/lib/utils";
 
 export function ScheduleView() {
     const [appointments, setAppointments] = React.useState<Appointment[]>(initialAppointments);
-    const [selectedDate, setSelectedDate] = React.useState<Date>(new Date());
+    const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(undefined);
     const [isNewSheetOpen, setIsNewSheetOpen] = React.useState(false);
     const [isEditSheetOpen, setIsEditSheetOpen] = React.useState(false);
     const [newAppointmentSlot, setNewAppointmentSlot] = React.useState<Partial<AppointmentFormValues> | null>(null);
     const [selectedAppointment, setSelectedAppointment] = React.useState<Appointment | null>(null);
+
+    React.useEffect(() => {
+        setSelectedDate(new Date());
+    }, []);
 
     const timeSlots = Array.from({ length: (21 - 9) * 6 }, (_, i) => {
         const hour = Math.floor(i / 6) + 9;
@@ -34,6 +38,7 @@ export function ScheduleView() {
     };
 
     const handleSlotClick = (time: string, barberId: string) => {
+        if (!selectedDate) return;
         setNewAppointmentSlot({
             date: selectedDate,
             time,
@@ -127,7 +132,7 @@ export function ScheduleView() {
                                     <TableRow key={time} className="h-4">
                                         <TableCell className={cn("font-medium text-muted-foreground align-top pt-3", isHalfHour ? "text-sm" : "text-xs opacity-70")}>{time}</TableCell>
                                         {barbers.map(barber => {
-                                            const appointment = getAppointment(selectedDate, time, barber.id);
+                                            const appointment = selectedDate ? getAppointment(selectedDate, time, barber.id) : undefined;
                                             const customer = appointment ? customers.find(c => c.id === appointment.customerId) : null;
                                             const service = appointment ? services.find(s => s.id === appointment.serviceId) : null;
                                             
