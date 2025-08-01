@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { customers } from "@/lib/data";
-import { AlertTriangle, User, FileSignature, Users } from "lucide-react";
+import { AlertTriangle, User, FileSignature, Users, Package } from "lucide-react";
 import { parse, isPast, format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
@@ -21,6 +21,9 @@ export default function ContratosPage() {
             return false;
         }
     });
+    
+    // Filter for customers with an active plan
+    const activePlanCustomers = customers.filter(customer => customer.plan !== "Nenhum");
 
     const getPlanBadgeVariant = (plan: 'Nenhum' | 'PLANO BARBA GOLD' | 'CABELO GOLD' | 'MEDIO GOLD' | 'PREMIUM GOLD') => {
         switch (plan) {
@@ -46,6 +49,51 @@ export default function ContratosPage() {
                 </CardHeader>
                 <CardContent>
                     <p>Esta seção pode ser usada para exibir um resumo das vendas, contratos recentes, etc.</p>
+                </CardContent>
+            </Card>
+
+             <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-primary">
+                        <Package className="w-6 h-6" />
+                        Clientes com Planos Ativos
+                    </CardTitle>
+                    <CardDescription>
+                        Clientes que possuem um plano de assinatura ativo.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    {activePlanCustomers.length > 0 ? (
+                        <div className="rounded-lg border">
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Nome</TableHead>
+                                        <TableHead>Plano</TableHead>
+                                        <TableHead className="text-right">Próximo Vencimento</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {activePlanCustomers.map((customer) => (
+                                        <TableRow key={customer.id}>
+                                            <TableCell className="font-medium">{customer.name}</TableCell>
+                                            <TableCell>
+                                                <Badge variant={getPlanBadgeVariant(customer.plan)}>{customer.plan}</Badge>
+                                            </TableCell>
+                                            <TableCell className="text-right font-medium">
+                                                {customer.nextPayment || 'N/A'}
+                                            </TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </div>
+                    ) : (
+                        <div className="text-center py-8 text-muted-foreground">
+                            <Users className="mx-auto h-12 w-12" />
+                            <p className="mt-4 text-sm">Nenhum cliente com plano ativo no momento.</p>
+                        </div>
+                    )}
                 </CardContent>
             </Card>
 
