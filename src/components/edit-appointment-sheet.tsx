@@ -4,7 +4,7 @@ import { useEffect } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
-import { CalendarIcon, DollarSign, Trash2, UserX } from "lucide-react"
+import { CalendarIcon, DollarSign, Trash2, UserX, MessageCircle } from "lucide-react"
 import { format } from "date-fns"
 import { ptBR } from "date-fns/locale"
 
@@ -78,10 +78,12 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
         }
     }, [appointment, form]);
 
-    if (!appointment) return null;
 
+    if (!appointment) return null;
+    
     const customer = customers.find(c => c.id === appointment.customerId);
     const service = services.find(s => s.id === appointment.serviceId);
+    const barber = barbers.find(b => b.id === appointment.barberId);
 
     function onFinalize(data: EditAppointmentFormValues) {
         console.log("Finalize:", data);
@@ -126,6 +128,31 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
         })
         if (onOpenChange) onOpenChange(false);
     }
+
+    function onSendWhatsAppConfirmation() {
+        if (!customer || !service || !appointment) return;
+
+        const phoneNumber = customer.phone.replace(/\D/g, '');
+        const customerName = customer.name.split(' ')[0];
+        const serviceName = service.name;
+        const appointmentDate = format(new Date(appointment.date), "dd/MM/yyyy", { locale: ptBR });
+        const appointmentTime = appointment.time;
+        const barberName = barber?.name;
+
+        const message = encodeURIComponent(
+            `Olá, ${customerName}! Gostaríamos de confirmar seu agendamento para o serviço de *${serviceName}* com *${barberName}* no dia *${appointmentDate}* às *${appointmentTime}h*. Por favor, responda com "SIM" para confirmar. Obrigado!`
+        );
+        
+        const whatsappUrl = `https://wa.me/55${phoneNumber}?text=${message}`;
+
+        window.open(whatsappUrl, '_blank');
+
+        toast({
+            title: "Confirmação Enviada",
+            description: `A mensagem de confirmação foi aberta no WhatsApp para ${customer.name}.`,
+        });
+    }
+
 
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
@@ -236,6 +263,11 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
                                 )}
                             />
                         </div>
+                        
+                        <Button type="button" variant="outline" className="w-full" onClick={onSendWhatsAppConfirmation}>
+                            <MessageCircle className="mr-2 h-4 w-4" />
+                            Confirmar Presença (WhatsApp)
+                        </Button>
 
                         <SheetFooter className="pt-8 flex-col sm:flex-col sm:space-x-0 gap-2">
                             <div className="flex flex-col sm:flex-row sm:justify-end gap-2">
