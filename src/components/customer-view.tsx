@@ -5,7 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { customers } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { NewCustomerDialog } from "./new-customer-dialog";
-import { MoreHorizontal, Search } from "lucide-react";
+import { MoreHorizontal, Search, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuLabel, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Input } from "./ui/input";
@@ -27,11 +27,18 @@ export function CustomerView() {
         customer.name.toLowerCase().includes(searchQuery.toLowerCase())
     );
 
+    const totalCustomers = customers.length;
+
     return (
         <Card className="shadow-lg">
             <CardHeader className="flex flex-row items-center justify-between gap-4">
                 <CardTitle className="font-headline">Clientes</CardTitle>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-2 bg-muted/50 p-2 rounded-md">
+                        <Users className="h-5 w-5 text-muted-foreground" />
+                        <span className="text-sm font-semibold">{totalCustomers}</span>
+                        <span className="text-sm text-muted-foreground">Clientes</span>
+                    </div>
                     <div className="relative w-full max-w-sm">
                         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                         <Input
