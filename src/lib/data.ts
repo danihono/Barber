@@ -16,6 +16,7 @@ export type Customer = {
     };
     birthDate?: string;
     registrationDate?: string;
+    lastVisit?: string; // YYYY-MM-DD
 };
 
 export type Barber = {
@@ -44,15 +45,15 @@ export type Appointment = {
 };
 
 export const customers: Customer[] = [
-    { id: '515418', name: 'Acácio Ribeiro', email: 'ribeiro.acacio@icloud.com', phone: '(19) 99823-8828', plan: 'Nenhum', nextPayment: '16/10/2024', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515418', name: 'Acácio Ribeiro', email: 'ribeiro.acacio@icloud.com', phone: '(19) 99823-8828', plan: 'Nenhum', nextPayment: '16/10/2024', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2024-04-10' },
     { id: '515419', name: 'Ana Vendimiatti', email: 'apdfreitas2@gmail.com', phone: '(19) 98725-4570', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
-    { id: '515420', name: 'Andre Vaz', email: 'andrefvaz@gmail.com', phone: '(19) 97155-0909', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515420', name: 'Andre Vaz', email: 'andrefvaz@gmail.com', phone: '(19) 97155-0909', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2024-04-12' },
     { id: '515421', name: 'Arthur Anselmi', email: 'anselmifabs@gmail.com', phone: '(19) 98923-3543', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
     { id: '515422', name: 'Arthur Dias', email: 'arthur.vdias.vini@gmail.com', phone: '(19) 99928-6571', plan: 'Nenhum', nextPayment: '16/11/2024', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
     { id: '515423', name: 'Brunno Perrella', email: 'perrella.brunno08@gmail.com', phone: '(19) 99244-7567', plan: 'Nenhum', nextPayment: '28/11/2024', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
     { id: '515424', name: 'Bruno Bonato', email: 'jshtbhpvy2@privaterelay.appleid.com', phone: '(11) 99520-6551', plan: 'Nenhum', nextPayment: '15/10/2024', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
     { id: '515425', name: 'Bruno Ariovaldo Mascia', email: 'masciabruno@gmail.com', phone: '(19) 99470-2917', plan: 'PLANO BARBA GOLD', nextPayment: '07/05/2024', preferences: [], cpf: '339.113.118-77', address: { street: 'Rua Vinte e Quatro de Outubro', neighborhood: 'Centro', number: '174', state: 'SP', city: 'Vinhedo' }, birthDate: '01/01/2000', registrationDate: '20/03/2024' },
-    { id: '515426', name: 'Bruno Turoka', email: 'brunoturolamaccariello@gmail.com', phone: '(19) 99606-8320', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '515426', name: 'Bruno Turoka', email: 'brunoturolamaccariello@gmail.com', phone: '(19) 99606-8320', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2024-03-25' },
     { id: '515427', name: 'Caio Graciolli', email: 'caio.graciolli@gmail.com', phone: '(11) 98402-2885', plan: 'PREMIUM GOLD', nextPayment: '04/06/2024', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
     { id: '515428', name: 'Caua Gurgel', email: 'cauaeag@yahoo.com', phone: '(19) 99728-8686', plan: 'Nenhum', nextPayment: '18/03/2025', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
     { id: '515429', name: 'Cláudio Botelho', email: 'claudiobotelho19@hotmail.com', phone: '(19) 99417-2910', plan: 'MEDIO GOLD', nextPayment: '22/07/2024', preferences: [], cpf: '444.695.798-82', address: { street: 'Rua Granada', neighborhood: 'Capela', number: '71', state: 'SP', city: 'Vinhedo' }, birthDate: '01/01/2000', registrationDate: '20/03/2024' },
@@ -634,4 +635,7 @@ export const appointments: Appointment[] = [
     { id: '103', customerId: '515420', barberId: '1', serviceId: '2', date: getDay(1), time: '14:00', duration: 45, status: 'agendado' },
     { id: '104', customerId: '515421', barberId: '3', serviceId: '1', date: getDay(2), time: '09:00', duration: 30, status: 'agendado' },
     { id: '105', customerId: '515422', barberId: '2', serviceId: '3', date: getDay(2), time: '15:00', duration: 30, status: 'agendado' },
+    { id: '106', customerId: '515426', barberId: '1', serviceId: '6', date: '2024-03-25', time: '16:00', duration: 45, status: 'concluido' },
+    { id: '107', customerId: '515418', barberId: '2', serviceId: '5', date: '2024-04-10', time: '12:00', duration: 15, status: 'concluido' },
+    { id: '108', customerId: '515420', barberId: '3', serviceId: '13', date: '2024-04-12', time: '18:00', duration: 90, status: 'concluido' },
 ];

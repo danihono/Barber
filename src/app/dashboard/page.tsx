@@ -4,6 +4,8 @@ import { DollarSign, Users, CreditCard, Calendar, BarChart, Gift, UserCheck, Rep
 import { DashboardStatCard } from "@/components/dashboard-stat-card";
 import { DashboardListCard, DashboardListItem } from "@/components/dashboard-list-card";
 import { DashboardChartCard } from "@/components/dashboard-chart-card";
+import { customers, appointments, services } from "@/lib/data";
+import { subDays, isBefore, parse } from 'date-fns';
 
 const originData = [
   { name: 'App', value: 450, fill: 'hsl(var(--chart-1))' },
@@ -38,15 +40,32 @@ export default function DashboardPage() {
 
     const incompletePayments: DashboardListItem[] = [
         { id: "1", primary: "Eduardo Diniz", secondary: "R$ 45.00 pendente" },
-        { id: "2", primary
-: "Gabriel Leal", secondary: "R$ 30.00 pendente" },
+        { id: "2", primary: "Gabriel Leal", secondary: "R$ 30.00 pendente" },
     ];
     
-    const repurchaseItems: DashboardListItem[] = [
-        { id: "1", primary: "Acácio Ribeiro", secondary: "Selagem (próx. 30 dias)" },
-        { id: "2", primary: "Andre Vaz", secondary: "Pomada Modeladora (25 dias)" },
-        { id: "3", primary: "Bruno Turoka", secondary: "Hidratação (15 dias)" },
-    ];
+    const twentyDaysAgo = subDays(new Date(), 20);
+
+    const repurchaseCustomers = customers.filter(customer => {
+        if (customer.plan !== "Nenhum" || !customer.lastVisit) {
+            return false;
+        }
+        const lastVisitDate = parse(customer.lastVisit, 'yyyy-MM-dd', new Date());
+        return isBefore(lastVisitDate, twentyDaysAgo);
+    });
+
+    const repurchaseItems: DashboardListItem[] = repurchaseCustomers.map(customer => {
+        const lastAppointment = appointments
+            .filter(a => a.customerId === customer.id)
+            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0];
+        const lastService = services.find(s => s.id === lastAppointment?.serviceId);
+        
+        return {
+            id: customer.id,
+            primary: customer.name,
+            secondary: `Último serviço: ${lastService?.name || 'Não informado'}. Convidar para voltar!`
+        };
+    });
+
 
     return (
         <div className="p-4 sm:p-6 lg:p-8">
