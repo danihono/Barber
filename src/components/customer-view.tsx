@@ -1,13 +1,17 @@
+"use client"
+import * as React from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { customers } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { NewCustomerDialog } from "./new-customer-dialog";
-import { MoreHorizontal } from "lucide-react";
+import { MoreHorizontal, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuLabel, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
+import { Input } from "./ui/input";
 
 export function CustomerView() {
+    const [searchQuery, setSearchQuery] = React.useState("");
 
     const getPlanBadgeVariant = (plan: 'Nenhum' | 'Básico' | 'Premium') => {
         switch (plan) {
@@ -17,11 +21,27 @@ export function CustomerView() {
         }
     }
 
+    const filteredCustomers = customers.filter(customer =>
+        customer.name.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
     return (
         <Card className="shadow-lg">
-            <CardHeader className="flex flex-row items-center justify-between">
+            <CardHeader className="flex flex-row items-center justify-between gap-4">
                 <CardTitle className="font-headline">Clientes</CardTitle>
-                <NewCustomerDialog />
+                <div className="flex items-center gap-2">
+                    <div className="relative w-full max-w-sm">
+                        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                        <Input
+                            type="search"
+                            placeholder="Pesquisar cliente..."
+                            className="pl-8"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                        />
+                    </div>
+                    <NewCustomerDialog />
+                </div>
             </CardHeader>
             <CardContent>
                 <div className="rounded-lg border">
@@ -36,7 +56,7 @@ export function CustomerView() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {customers.map((customer) => (
+                            {filteredCustomers.map((customer) => (
                                 <TableRow key={customer.id}>
                                     <TableCell className="font-medium">{customer.name}</TableCell>
                                     <TableCell className="hidden md:table-cell">
