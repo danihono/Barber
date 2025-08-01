@@ -1,12 +1,18 @@
+"use client"
+import * as React from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { customers, contracts } from "@/lib/data";
-import { AlertTriangle, User, FileSignature, Users, Package } from "lucide-react";
+import { AlertTriangle, User, FileSignature, Users, Package, ChevronLeft, ChevronRight } from "lucide-react";
 import { parse, isPast, format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { Button } from "@/components/ui/button";
 
 export default function ContratosPage() {
+    const [currentPage, setCurrentPage] = React.useState(1);
+    const contractsPerPage = 20;
+
     // Filter for delinquent customers
     const delinquentCustomers = customers.filter(customer => {
         if (!customer.nextPayment || customer.plan === "Nenhum") {
@@ -32,16 +38,32 @@ export default function ContratosPage() {
         }
     }
 
-     const getStatusBadgeVariant = (status: 'Ativo' | 'Inativo' | 'Cancelado') => {
+     const getStatusBadgeVariant = (status: 'Ativo' | 'Inativo' | 'Cancelado' | 'Ativa') => {
         switch (status) {
-            case 'Ativo': return 'default';
+            case 'Ativo': 
+            case 'Ativa':
+                return 'default';
             case 'Inativo': return 'secondary';
             case 'Cancelado': return 'destructive';
             default: return 'outline';
         }
     }
 
-    const activeContracts = contracts.filter(c => c.status === 'Ativo');
+    const activeContracts = contracts.filter(c => c.status === 'Ativo' || c.status === 'Ativa');
+    
+    // Pagination logic
+    const indexOfLastContract = currentPage * contractsPerPage;
+    const indexOfFirstContract = indexOfLastContract - contractsPerPage;
+    const currentContracts = activeContracts.slice(indexOfFirstContract, indexOfLastContract);
+    const totalPages = Math.ceil(activeContracts.length / contractsPerPage);
+
+    const handlePreviousPage = () => {
+        setCurrentPage(prev => Math.max(prev - 1, 1));
+    };
+
+    const handleNextPage = () => {
+        setCurrentPage(prev => Math.min(prev + 1, totalPages));
+    };
 
     return (
         <div className="p-4 sm:p-6 lg:p-8 space-y-6">
@@ -72,42 +94,69 @@ export default function ContratosPage() {
                 </CardHeader>
                 <CardContent>
                     {activeContracts.length > 0 ? (
-                        <div className="rounded-lg border">
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Cód. Cliente</TableHead>
-                                        <TableHead>Nome</TableHead>
-                                        <TableHead>CPF</TableHead>
-                                        <TableHead>Plano</TableHead>
-                                        <TableHead>Valor</TableHead>
-                                        <TableHead>Periodicidade</TableHead>
-                                        <TableHead>Data Transação</TableHead>
-                                        <TableHead>Status</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {activeContracts.map((contract) => {
-                                        const customer = customers.find(c => c.id === contract.customerId);
-                                        if (!customer) return null;
-                                        return (
-                                            <TableRow key={contract.id}>
-                                                <TableCell className="font-mono text-xs">{customer.id}</TableCell>
-                                                <TableCell className="font-medium">{customer.name}</TableCell>
-                                                <TableCell>{customer.cpf || 'N/A'}</TableCell>
-                                                <TableCell>{contract.planName}</TableCell>
-                                                <TableCell>R$ {contract.price.toFixed(2)}</TableCell>
-                                                <TableCell>{contract.periodicity}</TableCell>
-                                                <TableCell>{format(new Date(contract.transactionDate), 'dd/MM/yyyy')}</TableCell>
-                                                <TableCell>
-                                                    <Badge variant={getStatusBadgeVariant(contract.status)}>{contract.status}</Badge>
-                                                </TableCell>
-                                            </TableRow>
-                                        )
-                                    })}
-                                </TableBody>
-                            </Table>
-                        </div>
+                        <>
+                            <div className="rounded-lg border">
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Cód. Cliente</TableHead>
+                                            <TableHead>Nome</TableHead>
+                                            <TableHead>CPF</TableHead>
+                                            <TableHead>Plano</TableHead>
+                                            <TableHead>Valor</TableHead>
+                                            <TableHead>Periodicidade</TableHead>
+                                            <TableHead>Data Transação</TableHead>
+                                            <TableHead>Status</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {currentContracts.map((contract) => {
+                                            const customer = customers.find(c => c.id === contract.customerId);
+                                            if (!customer) return null;
+                                            return (
+                                                <TableRow key={contract.id}>
+                                                    <TableCell className="font-mono text-xs">{customer.id}</TableCell>
+                                                    <TableCell className="font-medium">{customer.name}</TableCell>
+                                                    <TableCell>{customer.cpf || 'N/A'}</TableCell>
+                                                    <TableCell>{contract.planName}</TableCell>
+                                                    <TableCell>R$ {contract.price.toFixed(2)}</TableCell>
+                                                    <TableCell>{contract.periodicity}</TableCell>
+                                                    <TableCell>{format(new Date(contract.transactionDate), 'dd/MM/yyyy')}</TableCell>
+                                                    <TableCell>
+                                                        <Badge variant={getStatusBadgeVariant(contract.status)}>{contract.status}</Badge>
+                                                    </TableCell>
+                                                </TableRow>
+                                            )
+                                        })}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                            <div className="flex items-center justify-between mt-4">
+                                <span className="text-sm text-muted-foreground">
+                                    Página {currentPage} de {totalPages}
+                                </span>
+                                <div className="flex items-center gap-2">
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={handlePreviousPage}
+                                        disabled={currentPage === 1}
+                                    >
+                                        <ChevronLeft className="h-4 w-4 mr-1" />
+                                        Anterior
+                                    </Button>
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={handleNextPage}
+                                        disabled={currentPage === totalPages}
+                                    >
+                                        Próximo
+                                        <ChevronRight className="h-4 w-4 ml-1" />
+                                    </Button>
+                                </div>
+                            </div>
+                        </>
                     ) : (
                         <div className="text-center py-8 text-muted-foreground">
                             <Users className="mx-auto h-12 w-12" />
