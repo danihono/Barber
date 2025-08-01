@@ -44,6 +44,16 @@ export type Appointment = {
     paymentMethod?: 'dinheiro' | 'cartao_credito' | 'cartao_debito' | 'pix';
 };
 
+export type Contract = {
+    id: string;
+    customerId: string;
+    planName: 'PLANO BARBA GOLD' | 'CABELO GOLD' | 'MEDIO GOLD' | 'PREMIUM GOLD';
+    price: number;
+    periodicity: 'Mensal';
+    transactionDate: string; // YYYY-MM-DD
+    status: 'Ativo' | 'Inativo' | 'Cancelado';
+}
+
 export const customers: Customer[] = [
     { id: '515418', name: 'Acácio Ribeiro', email: 'ribeiro.acacio@icloud.com', phone: '(19) 99823-8828', plan: 'Nenhum', nextPayment: '16/10/2024', preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2024-04-10' },
     { id: '515419', name: 'Ana Vendimiatti', email: 'apdfreitas2@gmail.com', phone: '(19) 98725-4570', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
@@ -638,4 +648,8 @@ export const appointments: Appointment[] = [
     { id: '106', customerId: '515426', barberId: '1', serviceId: '6', date: '2024-03-25', time: '16:00', duration: 45, status: 'concluido' },
     { id: '107', customerId: '515418', barberId: '2', serviceId: '5', date: '2024-04-10', time: '12:00', duration: 15, status: 'concluido' },
     { id: '108', customerId: '515420', barberId: '3', serviceId: '13', date: '2024-04-12', time: '18:00', duration: 90, status: 'concluido' },
+];
+
+export const contracts: Contract[] = [
+    // This is an empty list for now. You can add contracts here.
 ];

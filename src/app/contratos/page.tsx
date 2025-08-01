@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { customers } from "@/lib/data";
+import { customers, contracts } from "@/lib/data";
 import { AlertTriangle, User, FileSignature, Users, Package } from "lucide-react";
 import { parse, isPast, format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -21,9 +21,6 @@ export default function ContratosPage() {
             return false;
         }
     });
-    
-    // Filter for customers with an active plan
-    const activePlanCustomers = customers.filter(customer => customer.plan !== "Nenhum");
 
     const getPlanBadgeVariant = (plan: 'Nenhum' | 'PLANO BARBA GOLD' | 'CABELO GOLD' | 'MEDIO GOLD' | 'PREMIUM GOLD') => {
         switch (plan) {
@@ -34,6 +31,17 @@ export default function ContratosPage() {
             default: return 'outline';
         }
     }
+
+     const getStatusBadgeVariant = (status: 'Ativo' | 'Inativo' | 'Cancelado') => {
+        switch (status) {
+            case 'Ativo': return 'default';
+            case 'Inativo': return 'secondary';
+            case 'Cancelado': return 'destructive';
+            default: return 'outline';
+        }
+    }
+
+    const activeContracts = contracts.filter(c => c.status === 'Ativo');
 
     return (
         <div className="p-4 sm:p-6 lg:p-8 space-y-6">
@@ -56,42 +64,54 @@ export default function ContratosPage() {
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-primary">
                         <Package className="w-6 h-6" />
-                        Clientes com Planos Ativos
+                        Contratos de Planos Ativos
                     </CardTitle>
                     <CardDescription>
                         Clientes que possuem um plano de assinatura ativo.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    {activePlanCustomers.length > 0 ? (
+                    {activeContracts.length > 0 ? (
                         <div className="rounded-lg border">
                             <Table>
                                 <TableHeader>
                                     <TableRow>
+                                        <TableHead>Cód. Cliente</TableHead>
                                         <TableHead>Nome</TableHead>
+                                        <TableHead>CPF</TableHead>
                                         <TableHead>Plano</TableHead>
-                                        <TableHead className="text-right">Próximo Vencimento</TableHead>
+                                        <TableHead>Valor</TableHead>
+                                        <TableHead>Periodicidade</TableHead>
+                                        <TableHead>Data Transação</TableHead>
+                                        <TableHead>Status</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
-                                    {activePlanCustomers.map((customer) => (
-                                        <TableRow key={customer.id}>
-                                            <TableCell className="font-medium">{customer.name}</TableCell>
-                                            <TableCell>
-                                                <Badge variant={getPlanBadgeVariant(customer.plan)}>{customer.plan}</Badge>
-                                            </TableCell>
-                                            <TableCell className="text-right font-medium">
-                                                {customer.nextPayment || 'N/A'}
-                                            </TableCell>
-                                        </TableRow>
-                                    ))}
+                                    {activeContracts.map((contract) => {
+                                        const customer = customers.find(c => c.id === contract.customerId);
+                                        if (!customer) return null;
+                                        return (
+                                            <TableRow key={contract.id}>
+                                                <TableCell className="font-mono text-xs">{customer.id}</TableCell>
+                                                <TableCell className="font-medium">{customer.name}</TableCell>
+                                                <TableCell>{customer.cpf || 'N/A'}</TableCell>
+                                                <TableCell>{contract.planName}</TableCell>
+                                                <TableCell>R$ {contract.price.toFixed(2)}</TableCell>
+                                                <TableCell>{contract.periodicity}</TableCell>
+                                                <TableCell>{format(new Date(contract.transactionDate), 'dd/MM/yyyy')}</TableCell>
+                                                <TableCell>
+                                                    <Badge variant={getStatusBadgeVariant(contract.status)}>{contract.status}</Badge>
+                                                </TableCell>
+                                            </TableRow>
+                                        )
+                                    })}
                                 </TableBody>
                             </Table>
                         </div>
                     ) : (
                         <div className="text-center py-8 text-muted-foreground">
                             <Users className="mx-auto h-12 w-12" />
-                            <p className="mt-4 text-sm">Nenhum cliente com plano ativo no momento.</p>
+                            <p className="mt-4 text-sm">Nenhum contrato ativo no momento.</p>
                         </div>
                     )}
                 </CardContent>
