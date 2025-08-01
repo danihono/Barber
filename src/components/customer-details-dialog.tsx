@@ -7,7 +7,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { User, Calendar, Scissors, Award, BarChart3, Clock } from "lucide-react"
 import { customers, appointments, services, barbers, Customer } from "@/lib/data"
-import { format, parseISO, differenceInDays } from "date-fns"
+import { format, parseISO, differenceInDays, parse } from "date-fns"
 import { ptBR } from "date-fns/locale"
 
 type CustomerDetailsDialogProps = {
@@ -35,6 +35,10 @@ export function CustomerDetailsDialog({ open, onOpenChange, customer }: Customer
             default: return "outline";
         }
     };
+
+    const registrationDate = customer.registrationDate 
+        ? parse(customer.registrationDate, 'dd/MM/yyyy', new Date()) 
+        : null;
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -67,7 +71,7 @@ export function CustomerDetailsDialog({ open, onOpenChange, customer }: Customer
                     </div>
                      <div className="p-4 bg-muted/50 rounded-lg">
                         <Calendar className="mx-auto h-8 w-8 text-primary mb-2" />
-                        <p className="text-xl font-bold">{customer.registrationDate ? format(new Date(customer.registrationDate), "dd/MM/yyyy") : "N/A"}</p>
+                        <p className="text-xl font-bold">{registrationDate ? format(registrationDate, "dd/MM/yyyy") : "N/A"}</p>
                         <p className="text-sm text-muted-foreground">Cliente desde</p>
                     </div>
                 </div>
