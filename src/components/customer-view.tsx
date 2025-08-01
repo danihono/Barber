@@ -5,11 +5,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { customers } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { NewCustomerDialog } from "./new-customer-dialog";
-import { MoreHorizontal, Search, Users, Eye } from "lucide-react";
+import { MoreHorizontal, Search, Users, Eye, Edit } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuLabel, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Input } from "./ui/input";
 import { CustomerDetailsDialog } from "./customer-details-dialog";
+import { EditCustomerDialog } from "./edit-customer-dialog"; // Import EditCustomerDialog
 import type { Customer } from "@/lib/data";
 
 
@@ -17,6 +18,7 @@ export function CustomerView() {
     const [searchQuery, setSearchQuery] = React.useState("");
     const [selectedCustomer, setSelectedCustomer] = React.useState<Customer | null>(null);
     const [isDetailsOpen, setIsDetailsOpen] = React.useState(false);
+    const [isEditOpen, setIsEditOpen] = React.useState(false); // State for edit dialog
 
 
     const getPlanBadgeVariant = (plan: 'Nenhum' | 'PLANO BARBA GOLD' | 'CABELO GOLD' | 'MEDIO GOLD' | 'PREMIUM GOLD') => {
@@ -32,6 +34,11 @@ export function CustomerView() {
     const handleViewDetails = (customer: Customer) => {
         setSelectedCustomer(customer);
         setIsDetailsOpen(true);
+    }
+
+    const handleEdit = (customer: Customer) => {
+        setSelectedCustomer(customer);
+        setIsEditOpen(true);
     }
 
     const filteredCustomers = customers.filter(customer =>
@@ -104,7 +111,7 @@ export function CustomerView() {
                                                     <DropdownMenuContent align="end">
                                                         <DropdownMenuLabel>Ações</DropdownMenuLabel>
                                                         <DropdownMenuItem onSelect={() => handleViewDetails(customer)}>Ver Detalhes</DropdownMenuItem>
-                                                        <DropdownMenuItem>Editar Cliente</DropdownMenuItem>
+                                                        <DropdownMenuItem onSelect={() => handleEdit(customer)}>Editar Cliente</DropdownMenuItem>
                                                         <DropdownMenuItem>Ver Histórico de Pagamento</DropdownMenuItem>
                                                         <DropdownMenuSeparator />
                                                         <DropdownMenuItem className="text-destructive focus:bg-destructive/10 focus:text-destructive">Excluir Cliente</DropdownMenuItem>
@@ -124,6 +131,13 @@ export function CustomerView() {
                     customer={selectedCustomer}
                     open={isDetailsOpen}
                     onOpenChange={setIsDetailsOpen}
+                />
+            )}
+             {selectedCustomer && (
+                <EditCustomerDialog 
+                    customer={selectedCustomer}
+                    open={isEditOpen}
+                    onOpenChange={setIsEditOpen}
                 />
             )}
         </>

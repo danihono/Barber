@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
-import { useCallback } from "react"
+import { useCallback, useEffect } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -18,11 +18,12 @@ import {
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
+import { Customer } from "@/lib/data"
 
 const customerFormSchema = z.object({
   name: z.string().min(2, "O nome deve ter pelo menos 2 caracteres."),
   email: z.string().email("Por favor, insira um endereço de e-mail válido."),
-  howDidYouHear: z.string().min(1, "Por favor, selecione uma opção."),
+  howDidYouHear: z.string().min(1, "Por favor, selecione uma opção.").optional(),
   phone: z.string().min(10, "Por favor, insira um número de telefone válido."),
   birthDate: z.string().optional(), // Could be improved with a date picker and date validation
   cpf: z.string().optional(),
@@ -36,7 +37,12 @@ const customerFormSchema = z.object({
 
 type CustomerFormValues = z.infer<typeof customerFormSchema>
 
-export function NewCustomerForm() {
+type NewCustomerFormProps = {
+    customer?: Customer | null;
+    onSuccess?: () => void;
+}
+
+export function NewCustomerForm({ customer, onSuccess }: NewCustomerFormProps) {
   const { toast } = useToast()
 
   const form = useForm<CustomerFormValues>({
@@ -56,6 +62,24 @@ export function NewCustomerForm() {
       number: "",
     },
   })
+
+  useEffect(() => {
+    if (customer) {
+        form.reset({
+            name: customer.name,
+            email: customer.email,
+            phone: customer.phone,
+            birthDate: customer.birthDate,
+            cpf: customer.cpf,
+            street: customer.address?.street,
+            neighborhood: customer.address?.neighborhood,
+            city: customer.address?.city,
+            state: customer.address?.state,
+            number: customer.address?.number,
+            zipCode: "" // Assuming zipCode is not stored directly
+        })
+    }
+  }, [customer, form])
 
   const handleZipCodeBlur = useCallback(async (event: React.FocusEvent<HTMLInputElement>) => {
     const zipCode = event.target.value.replace(/\D/g, '');
@@ -98,10 +122,14 @@ export function NewCustomerForm() {
   function onSubmit(data: CustomerFormValues) {
     console.log(data)
     toast({
-      title: "Cliente Salvo!",
-      description: "As informações do novo cliente foram salvas com sucesso.",
+      title: customer ? "Cliente Atualizado!" : "Cliente Salvo!",
+      description: `As informações do cliente ${data.name} foram salvas com sucesso.`,
     })
-    form.reset()
+    if (onSuccess) {
+        onSuccess()
+    } else {
+        form.reset()
+    }
   }
 
   return (
@@ -135,30 +163,32 @@ export function NewCustomerForm() {
                         </FormItem>
                     )}
                 />
-                <FormField
-                    control={form.control}
-                    name="howDidYouHear"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>Como Conheceu</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                            <SelectTrigger>
-                                <SelectValue placeholder="Selecione como conheceu a barbearia" />
-                            </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                            <SelectItem value="indicacao">Indicação</SelectItem>
-                            <SelectItem value="instagram">Instagram</SelectItem>
-                            <SelectItem value="google">Google</SelectItem>
-                            <SelectItem value="fachada">Passou em frente</SelectItem>
-                            <SelectItem value="outro">Outro</SelectItem>
-                            </SelectContent>
-                        </Select>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                />
+                {!customer && (
+                    <FormField
+                        control={form.control}
+                        name="howDidYouHear"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Como Conheceu</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Selecione como conheceu a barbearia" />
+                                </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                <SelectItem value="indicacao">Indicação</SelectItem>
+                                <SelectItem value="instagram">Instagram</SelectItem>
+                                <SelectItem value="google">Google</SelectItem>
+                                <SelectItem value="fachada">Passou em frente</SelectItem>
+                                <SelectItem value="outro">Outro</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                )}
                  <FormField
                     control={form.control}
                     name="phone"
@@ -285,11 +315,11 @@ export function NewCustomerForm() {
             </div>
         </div>
         <div className="flex justify-end">
-          <Button type="submit" className="bg-accent hover:bg-accent/90 text-accent-foreground">Salvar Cliente</Button>
+          <Button type="submit" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+            {customer ? "Salvar Alterações" : "Salvar Cliente"}
+          </Button>
         </div>
       </form>
     </Form>
   )
 }
-
-    
