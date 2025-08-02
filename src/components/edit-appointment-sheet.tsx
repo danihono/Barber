@@ -30,7 +30,7 @@ const editAppointmentSchema = z.object({
   duration: z.coerce.number().min(10, "A duração deve ser de pelo menos 10 minutos."),
   status: z.enum(["agendado", "concluido", "cancelado", "nao_compareceu"]),
   amountPaid: z.coerce.number().optional(),
-  paymentMethod: z.enum(["dinheiro", "cartao_credito", "cartao_debito", "pix"]).optional(),
+  paymentMethod: z.enum(["dinheiro", "cartao_credito", "cartao_debito", "pix", "pendente"]).optional(),
 })
 
 export type EditAppointmentFormValues = z.infer<typeof editAppointmentSchema>
@@ -262,6 +262,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
                                                 <SelectItem value="cartao_credito">Cartão de Crédito</SelectItem>
                                                 <SelectItem value="cartao_debito">Cartão de Débito</SelectItem>
                                                 <SelectItem value="pix">PIX</SelectItem>
+                                                <SelectItem value="pendente">Pendente</SelectItem>
                                             </SelectContent>
                                         </Select>
                                         <FormMessage />

@@ -82,12 +82,12 @@ export function ScheduleView() {
     }
     
     const handleUpdateAppointment = (updatedAppointmentData: EditAppointmentFormValues) => {
-         setAppointments(prev => prev.map(app => 
-            app.id === updatedAppointmentData.id 
-            ? { ...app, ...updatedAppointmentData, date: format(updatedAppointmentData.date, 'yyyy-MM-dd') } 
-            : app
-        ));
-    }
+        setAppointments(prev => prev.map(app => 
+           app.id === updatedAppointmentData.id 
+           ? { ...app, ...updatedAppointmentData, date: format(updatedAppointmentData.date, 'yyyy-MM-dd') } 
+           : app
+       ));
+   }
     
     const handleDeleteAppointment = (appointmentId: string) => {
         setAppointments(prev => prev.filter(app => app.id !== appointmentId));
