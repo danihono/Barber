@@ -31,7 +31,7 @@ const planLegend = [
 ];
 
 const SLOT_DURATION_MIN = 10;
-const SLOT_HEIGHT_PX = 16; // Corresponde a h-4 no Tailwind
+const SLOT_HEIGHT_PX = 20; // Corresponde a h-5 no Tailwind
 
 export function ScheduleView() {
     const [appointments, setAppointments] = React.useState<Appointment[]>(initialAppointments);
@@ -194,7 +194,7 @@ export function ScheduleView() {
                                     if (!time) return null;
                                     const isHalfHour = time.endsWith('00') || time.endsWith('30');
                                     return (
-                                        <div key={time} className={cn("h-4 flex justify-center items-center border-t", isHalfHour ? "text-sm" : "text-xs opacity-70")}>
+                                        <div key={time} className={cn("h-5 flex justify-center items-center border-t", isHalfHour ? "text-sm" : "text-xs opacity-70")}>
                                             <span className="font-medium text-muted-foreground -translate-y-1/2">{isHalfHour ? time : ''}</span>
                                         </div>
                                     )
@@ -206,7 +206,7 @@ export function ScheduleView() {
                                     {timeSlots.map((time) => (
                                         <div 
                                             key={time} 
-                                            className="h-4 border-t cursor-pointer hover:bg-muted/50"
+                                            className="h-5 border-t cursor-pointer hover:bg-muted/50"
                                             onClick={() => handleSlotClick(time, barber.id)}
                                         />
                                     ))}
