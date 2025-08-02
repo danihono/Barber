@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar as CalendarIcon, CheckCircle2, UserX } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { format } from "date-fns";
+import { format, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -82,7 +82,8 @@ export function ScheduleView() {
     }
     
     const handleUpdateAppointment = (updatedAppointmentData: EditAppointmentFormValues) => {
-        setAppointments(prev => prev.map(app => app.id === updatedAppointmentData.id 
+         setAppointments(prev => prev.map(app => 
+            app.id === updatedAppointmentData.id 
             ? { ...app, ...updatedAppointmentData, date: format(updatedAppointmentData.date, 'yyyy-MM-dd') } 
             : app
         ));
@@ -176,8 +177,8 @@ export function ScheduleView() {
                     </div>
                 </CardHeader>
                 <CardContent className="flex-1 p-2 sm:p-6 min-h-0">
-                   <ScrollArea className="h-full w-full" ref={scheduleContainerRef}>
-                        <div className="relative grid grid-cols-[auto_repeat(3,1fr)] max-w-4xl mx-auto">
+                   <ScrollArea className="h-full w-full">
+                        <div className="relative grid grid-cols-[auto_repeat(3,1fr)] max-w-4xl mx-auto p-4">
                              <div className="col-start-1 row-start-1 sticky top-0 bg-background z-20">
                                 <div className="h-12 flex items-end justify-center">
                                     <span className="text-sm font-medium text-muted-foreground px-2">Hora</span>
