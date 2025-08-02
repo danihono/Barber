@@ -135,7 +135,7 @@ export function ScheduleView() {
             >
                 <p className="font-semibold text-sm leading-tight">{customer?.name}</p>
                 <p className="text-xs opacity-75 leading-tight">{service?.name}</p>
-                {customer?.plan && customer.plan !== "Nenhum" && (
+                 {customer?.plan && customer.plan !== "Nenhum" && (
                     <p className="text-xs font-bold opacity-85 mt-1 leading-tight">{customer.plan}</p>
                 )}
                 {appointment.status === 'concluido' && (
@@ -199,7 +199,7 @@ export function ScheduleView() {
                         onSuccess={handleAddAppointment}
                      />
                 </CardHeader>
-                <CardContent className="flex-grow p-0 sm:p-6">
+                <CardContent className="flex-grow p-0 sm:p-6 min-h-0">
                     <ScrollArea className="h-full w-full" ref={scheduleContainerRef}>
                         <div className="relative">
                             <Table className="min-w-max table-fixed">
