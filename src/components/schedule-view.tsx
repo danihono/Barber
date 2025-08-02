@@ -81,13 +81,20 @@ export function ScheduleView() {
         setIsNewSheetOpen(false);
     }
     
-    const handleUpdateAppointment = (updatedAppointmentData: EditAppointmentFormValues) => {
-        setAppointments(prev => prev.map(app => 
-           app.id === updatedAppointmentData.id 
-           ? { ...app, ...updatedAppointmentData, date: format(updatedAppointmentData.date, 'yyyy-MM-dd') } 
-           : app
-       ));
-   }
+    const handleUpdateAppointment = (updatedData: EditAppointmentFormValues) => {
+         setAppointments(prev => 
+            prev.map(app => 
+                app.id === updatedData.id 
+                ? { 
+                    ...app, 
+                    ...updatedData, 
+                    date: format(updatedData.date, 'yyyy-MM-dd') // Correctly format the date back to a string
+                  } 
+                : app
+            )
+        );
+        setIsEditSheetOpen(false);
+    }
     
     const handleDeleteAppointment = (appointmentId: string) => {
         setAppointments(prev => prev.filter(app => app.id !== appointmentId));
@@ -278,5 +285,3 @@ export function ScheduleView() {
         </>
     );
 }
-
-    

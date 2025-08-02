@@ -88,7 +88,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
     if (!appointment) return null;
     
     const customer = customers.find(c => c.id === appointment.customerId);
-    const service = services.find(s => s.id === appointment.serviceId);
+    const service = services.find(s => s.id === form.getValues('serviceId'));
     const barber = barbers.find(b => b.id === appointment.barberId);
 
     function onFinalize(data: EditAppointmentFormValues) {
@@ -141,8 +141,8 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
         const phoneNumber = customer.phone.replace(/\D/g, '');
         const customerName = customer.name.split(' ')[0];
         const serviceName = service.name;
-        const appointmentDate = format(new Date(appointment.date), "dd/MM/yyyy", { locale: ptBR });
-        const appointmentTime = appointment.time;
+        const appointmentDate = format(form.getValues('date'), "dd/MM/yyyy", { locale: ptBR });
+        const appointmentTime = form.getValues('time');
         const barberName = barber?.name;
 
         const message = encodeURIComponent(
