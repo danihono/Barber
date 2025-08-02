@@ -46,7 +46,7 @@ type EditAppointmentSheetProps = {
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
     appointment: Appointment | null;
-    onUpdate?: (appointment: Appointment) => void;
+    onUpdate?: (appointment: EditAppointmentFormValues) => void;
     onDelete?: (appointmentId: string) => void;
 }
 
@@ -88,7 +88,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
 
     function onFinalize(data: EditAppointmentFormValues) {
         console.log("Finalize:", data);
-        onUpdate?.({ ...data, date: format(data.date, 'yyyy-MM-dd'), status: 'concluido' });
+        onUpdate?.({ ...data, status: 'concluido' });
         toast({
             title: "Agendamento Finalizado",
             description: "O agendamento foi marcado como concluído e o pagamento foi registrado.",
@@ -98,7 +98,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
     
     function onSave(data: EditAppointmentFormValues) {
         console.log("Save:", data);
-        onUpdate?.({ ...data, date: format(data.date, 'yyyy-MM-dd') });
+        onUpdate?.(data);
         toast({
             title: "Agendamento Atualizado",
             description: "As informações do agendamento foram salvas.",
@@ -120,8 +120,8 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
     function onNoShow() {
         if (!appointment) return;
         console.log("No Show:", appointment?.id);
-        const updatedAppointment = { ...appointment, status: 'nao_compareceu' as const };
-        onUpdate?.(updatedAppointment);
+        const values = form.getValues();
+        onUpdate?.({ ...values, status: 'nao_compareceu' });
         toast({
             variant: "destructive",
             title: "Cliente Não Compareceu",

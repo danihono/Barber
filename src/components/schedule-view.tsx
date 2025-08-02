@@ -1,10 +1,9 @@
 "use client"
 import * as React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { appointments as initialAppointments, barbers, customers, services, Appointment, Customer } from "@/lib/data";
 import { NewAppointmentSheet, AppointmentFormValues } from "./new-appointment-sheet";
-import { EditAppointmentSheet } from "./edit-appointment-sheet";
+import { EditAppointmentSheet, EditAppointmentFormValues } from "./edit-appointment-sheet";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar as CalendarIcon, CheckCircle2, UserX } from "lucide-react";
@@ -82,8 +81,11 @@ export function ScheduleView() {
         setIsNewSheetOpen(false);
     }
     
-    const handleUpdateAppointment = (updatedAppointment: Appointment) => {
-        setAppointments(prev => prev.map(app => app.id === updatedAppointment.id ? updatedAppointment : app));
+    const handleUpdateAppointment = (updatedAppointmentData: EditAppointmentFormValues) => {
+        setAppointments(prev => prev.map(app => app.id === updatedAppointmentData.id 
+            ? { ...app, ...updatedAppointmentData, date: format(updatedAppointmentData.date, 'yyyy-MM-dd') } 
+            : app
+        ));
     }
     
     const handleDeleteAppointment = (appointmentId: string) => {
@@ -173,7 +175,7 @@ export function ScheduleView() {
                         </div>
                     </div>
                 </CardHeader>
-                <CardContent className="flex-1 p-0 sm:p-6 min-h-0">
+                <CardContent className="flex-1 p-2 sm:p-6 min-h-0">
                    <ScrollArea className="h-full w-full" ref={scheduleContainerRef}>
                         <div className="relative grid grid-cols-[auto_repeat(3,1fr)] max-w-4xl mx-auto">
                              <div className="col-start-1 row-start-1 sticky top-0 bg-background z-20">
