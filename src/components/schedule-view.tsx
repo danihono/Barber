@@ -30,7 +30,7 @@ const planLegend = [
     { name: 'Agendado', color: 'bg-sky-100' },
 ];
 
-const SLOT_HEIGHT_IN_REM = 1; 
+const SLOT_HEIGHT_IN_REM = 1.25; 
 const GAP_HEIGHT_IN_PX = 1;
 const SLOT_DURATION_MIN = 10;
 
@@ -178,8 +178,8 @@ export function ScheduleView() {
                                         if (!time) return null;
                                         const isHalfHour = time.endsWith('00') || time.endsWith('30');
                                         return (
-                                        <TableRow key={time} className="h-4">
-                                            <TableCell className={cn("font-medium text-muted-foreground align-top pt-3", isHalfHour ? "text-sm" : "text-xs opacity-70")}>{time}</TableCell>
+                                        <TableRow key={time} className="h-5">
+                                            <TableCell className={cn("font-medium text-muted-foreground align-top pt-1", isHalfHour ? "text-sm" : "text-xs opacity-70")}>{time}</TableCell>
                                             {barbers.map(barber => {
                                                 const appointment = selectedDate ? getAppointment(selectedDate, time, barber.id) : undefined;
                                                 const customer = appointment ? customers.find(c => c.id === appointment.customerId) : null;
@@ -199,13 +199,13 @@ export function ScheduleView() {
                                                     <TableCell key={barber.id} className={cn("p-0 m-0 align-top border-l relative", (time.endsWith('00')) && "border-b-2 border-dashed")} rowSpan={durationInSlots}>
                                                         <div 
                                                             className={cn(
-                                                                "absolute inset-0 border p-2 rounded-lg flex flex-col justify-start shadow-sm transition-shadow z-10 overflow-hidden cursor-pointer",
+                                                                "absolute m-px border p-2 rounded-lg flex flex-col justify-start shadow-sm transition-shadow z-10 overflow-hidden cursor-pointer",
                                                                 "hover:shadow-md",
                                                                 getAppointmentClasses(appointment, customer)
                                                             )}
                                                             onClick={() => handleAppointmentClick(appointment)}
                                                             style={{
-                                                                height: `calc(${durationInSlots} * ${SLOT_HEIGHT_IN_REM}rem + ${durationInSlots - 1} * ${GAP_HEIGHT_IN_PX}px)`,
+                                                                height: `calc(${durationInSlots} * ${SLOT_HEIGHT_IN_REM}rem - 2px)`,
                                                                 top: `1px`,
                                                                 left: `1px`,
                                                                 right: `1px`,
