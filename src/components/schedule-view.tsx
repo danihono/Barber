@@ -238,7 +238,7 @@ export function ScheduleView() {
                             </PopoverContent>
                         </Popover>
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1 text-xs">
                         {planLegend.map(item => (
                             <div key={item.name} className="flex items-center gap-2">
                                 <div className={cn("h-3 w-3 rounded-full", item.color)} />
@@ -253,7 +253,7 @@ export function ScheduleView() {
                         onSuccess={handleAddAppointment}
                      />
                 </CardHeader>
-                <CardContent className="flex-1 p-0 sm:p-6 min-h-0">
+                <CardContent className="flex-1 p-0 sm:p-6 min-h-[500px]">
                    <ScrollArea className="h-full w-full max-w-4xl mx-auto" ref={scheduleContainerRef}>
                         <Table className="min-w-full table-fixed border-collapse">
                             <TableHeader>
