@@ -27,6 +27,7 @@ const planLegend = [
     { name: 'Cabelo Gold', color: 'bg-plan-cabelo-gold' },
     { name: 'Barba Gold', color: 'bg-plan-barba-gold' },
     { name: 'Agendado', color: 'bg-sky-400' },
+    { name: 'Concluído', color: 'bg-gray-400' },
 ];
 
 const SLOT_DURATION_MIN = 10;
@@ -203,15 +204,20 @@ export function ScheduleView() {
                                 </div>
                             ))}
 
-                            <div className="col-start-1 row-start-2">
+                            <div className="col-start-1 row-start-2 -mt-3">
                                 {timeSlots.map(time => {
                                     if (!time) return null;
-                                    const isHalfHour = time.endsWith('00') || time.endsWith('30');
-                                    return (
-                                        <div key={time} className={cn("h-5 flex justify-center items-center border-t", isHalfHour ? "text-sm" : "text-xs opacity-70")}>
-                                            <span className="font-medium text-muted-foreground -translate-y-1/2">{isHalfHour ? time : ''}</span>
-                                        </div>
-                                    )
+                                    const isFullHour = time.endsWith('00');
+                                    const isHalfHour = time.endsWith('30');
+                                    if (isFullHour || isHalfHour) {
+                                        return (
+                                            <div key={time} className="relative h-10 flex justify-center items-center">
+                                                <span className="text-sm font-medium text-muted-foreground pr-2">{time}</span>
+                                                <div className="flex-grow border-t"></div>
+                                            </div>
+                                        )
+                                    }
+                                    return <div key={time} className="h-10"></div>
                                 })}
                             </div>
 
