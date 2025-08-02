@@ -183,25 +183,21 @@ export function ScheduleView() {
                                                 if (!appointment || !customer || !service) {
                                                     return (
                                                         <TableCell key={barber.id} className={cn("p-0 align-top border-l", (time.endsWith('00')) && "border-b-2 border-dashed")} onClick={() => handleSlotClick(time, barber.id)}>
-                                                            <div className="h-full cursor-pointer hover:bg-muted/50 rounded-lg m-px"></div>
+                                                            <div className="h-full cursor-pointer hover:bg-muted/50 rounded-sm m-px"></div>
                                                         </TableCell>
                                                     );
                                                 }
 
                                                 const durationInSlots = Math.ceil(appointment.duration / 10);
-                                                const slotHeight = 16; // Corresponds to h-4
-                                                const borderWidth = 1;
-                                                const height = durationInSlots * slotHeight + (durationInSlots - 1) * borderWidth;
                                                 
                                                 return (
                                                     <TableCell key={barber.id} className={cn("p-0 align-top border-l relative", (time.endsWith('00')) && "border-b-2 border-dashed")} rowSpan={durationInSlots}>
                                                         <div 
                                                             className={cn(
-                                                                "absolute inset-x-0 inset-y-0 border text-card-foreground p-2 rounded-lg flex flex-col justify-start shadow-sm hover:shadow-md transition-shadow cursor-pointer m-px overflow-hidden",
+                                                                "absolute inset-0 border text-card-foreground p-2 rounded-lg flex flex-col justify-start shadow-sm hover:shadow-md transition-shadow cursor-pointer overflow-hidden",
                                                                 getAppointmentClasses(appointment, customer)
                                                             )}
                                                             onClick={() => handleAppointmentClick(appointment)}
-                                                            style={{ height: `calc(${height}px - 2px)` }}
                                                         >
                                                             <p className="font-semibold text-sm leading-tight">{customer.name}</p>
                                                             <p className="text-xs opacity-75 leading-tight">{service.name}</p>
