@@ -2,7 +2,7 @@
 import * as React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { appointments as initialAppointments, barbers, customers, services, Appointment, Customer, Barber, Service } from "@/lib/data";
+import { appointments as initialAppointments, barbers, customers, services, Appointment, Customer } from "@/lib/data";
 import { NewAppointmentSheet, AppointmentFormValues } from "./new-appointment-sheet";
 import { EditAppointmentSheet } from "./edit-appointment-sheet";
 import { Badge } from "@/components/ui/badge";
@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar as CalendarIcon, CheckCircle2, UserX } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { format } from "date-fns";
+import { format, parse, addMinutes, isBefore } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -30,10 +30,7 @@ const planLegend = [
     { name: 'Agendado', color: 'bg-sky-100' },
 ];
 
-const SLOT_HEIGHT_IN_REM = 1.25; 
-const GAP_HEIGHT_IN_PX = 1;
 const SLOT_DURATION_MIN = 10;
-
 
 export function ScheduleView() {
     const [appointments, setAppointments] = React.useState<Appointment[]>(initialAppointments);
@@ -42,6 +39,7 @@ export function ScheduleView() {
     const [isEditSheetOpen, setIsEditSheetOpen] = React.useState(false);
     const [newAppointmentSlot, setNewAppointmentSlot] = React.useState<Partial<AppointmentFormValues> | null>(null);
     const [selectedAppointment, setSelectedAppointment] = React.useState<Appointment | null>(null);
+    const [hoveredSlot, setHoveredSlot] = React.useState<{time: string, barberId: string} | null>(null);
 
     React.useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -55,11 +53,19 @@ export function ScheduleView() {
         if (hour >= 20 || (hour === 19 && minute > 30)) return null;
         return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
     }).filter(Boolean) as string[];
-    
 
-    const getAppointment = (date: Date, time: string, barberId: string) => {
+    const getAppointmentForSlot = (date: Date, time: string, barberId: string): Appointment | undefined => {
         const dateString = format(date, 'yyyy-MM-dd');
-        return appointments.find(app => app.date === dateString && app.time === time && app.barberId === barberId);
+        const slotTime = parse(time, 'HH:mm', date);
+
+        return appointments.find(app => {
+            if (app.date !== dateString || app.barberId !== barberId) {
+                return false;
+            }
+            const appStartTime = parse(app.time, 'HH:mm', date);
+            const appEndTime = addMinutes(appStartTime, app.duration);
+            return !isBefore(slotTime, appStartTime) && isBefore(slotTime, appEndTime);
+        });
     };
 
     const handleSlotClick = (time: string, barberId: string) => {
@@ -162,7 +168,7 @@ export function ScheduleView() {
                 <CardContent className="flex-grow p-0 sm:p-6">
                     <ScrollArea className="h-full w-full">
                         <div className="overflow-x-auto rounded-lg border h-full">
-                            <Table className="min-w-max">
+                            <Table className="min-w-max table-fixed">
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead className="w-24 text-muted-foreground">Hora</TableHead>
@@ -181,48 +187,56 @@ export function ScheduleView() {
                                         <TableRow key={time} className="h-5">
                                             <TableCell className={cn("font-medium text-muted-foreground align-top pt-1", isHalfHour ? "text-sm" : "text-xs opacity-70")}>{time}</TableCell>
                                             {barbers.map(barber => {
-                                                const appointment = selectedDate ? getAppointment(selectedDate, time, barber.id) : undefined;
-                                                const customer = appointment ? customers.find(c => c.id === appointment.customerId) : null;
-                                                const service = appointment ? services.find(s => s.id === appointment.serviceId) : null;
-                                                
-                                                if (!appointment || !customer || !service) {
+                                                const appointment = selectedDate ? getAppointmentForSlot(selectedDate, time, barber.id) : undefined;
+
+                                                if (appointment) {
+                                                    const customer = customers.find(c => c.id === appointment.customerId);
+                                                    const service = services.find(s => s.id === appointment.serviceId);
+                                                    const isFirstSlot = appointment.time === time;
+
                                                     return (
-                                                        <TableCell key={barber.id} className={cn("p-0 align-top border-l", (time.endsWith('00')) && "border-b-2 border-dashed")} onClick={() => handleSlotClick(time, barber.id)}>
-                                                            <div className="h-full cursor-pointer hover:bg-muted/50 rounded-sm m-px"></div>
+                                                        <TableCell 
+                                                            key={barber.id} 
+                                                            className={cn(
+                                                                "p-0 align-top border-l relative overflow-hidden",
+                                                                getAppointmentClasses(appointment, customer),
+                                                                !isFirstSlot && "border-t-0",
+                                                                (time.endsWith('00')) && "border-b-2 border-dashed"
+                                                            )}
+                                                            onClick={() => handleAppointmentClick(appointment)}
+                                                        >
+                                                            {isFirstSlot && (
+                                                                <div className="p-2 flex flex-col justify-start shadow-sm transition-shadow z-10 overflow-hidden cursor-pointer h-full w-full">
+                                                                    <p className="font-semibold text-sm leading-tight">{customer?.name}</p>
+                                                                    <p className="text-xs opacity-75 leading-tight">{service?.name}</p>
+                                                                    {customer?.plan !== "Nenhum" && (
+                                                                        <p className="text-xs font-bold opacity-85 mt-1 leading-tight">{customer?.plan}</p>
+                                                                    )}
+                                                                    {appointment.status === 'concluido' && (
+                                                                        <div className="flex items-center text-xs mt-1">
+                                                                            <CheckCircle2 className="w-3 h-3 mr-1" />
+                                                                            <span>Concluído</span>
+                                                                        </div>
+                                                                    )}
+                                                                    {appointment.status === 'nao_compareceu' && (
+                                                                        <div className="flex items-center text-xs mt-1">
+                                                                            <UserX className="w-3 h-3 mr-1" />
+                                                                            <span>Não Compareceu</span>
+                                                                        </div>
+                                                                    )}
+                                                                </div>
+                                                            )}
                                                         </TableCell>
                                                     );
                                                 }
                                                 
-                                                const durationInSlots = Math.ceil(appointment.duration / SLOT_DURATION_MIN);
-                                                
                                                 return (
-                                                    <TableCell key={barber.id} className={cn("p-0 align-top border-l", (time.endsWith('00')) && "border-b-2 border-dashed")} rowSpan={durationInSlots}>
-                                                        <div 
-                                                            className={cn(
-                                                                "h-full w-full p-2 flex flex-col justify-start shadow-sm transition-shadow z-10 overflow-hidden cursor-pointer",
-                                                                "hover:shadow-md",
-                                                                getAppointmentClasses(appointment, customer)
-                                                            )}
-                                                            onClick={() => handleAppointmentClick(appointment)}
-                                                        >
-                                                            <p className="font-semibold text-sm leading-tight">{customer.name}</p>
-                                                            <p className="text-xs opacity-75 leading-tight">{service.name}</p>
-                                                            {customer.plan !== "Nenhum" && (
-                                                                <p className="text-xs font-bold opacity-85 mt-1 leading-tight">{customer.plan}</p>
-                                                            )}
-                                                            {appointment.status === 'concluido' && (
-                                                                <div className="flex items-center text-xs mt-1">
-                                                                    <CheckCircle2 className="w-3 h-3 mr-1" />
-                                                                    <span>Concluído</span>
-                                                                </div>
-                                                            )}
-                                                            {appointment.status === 'nao_compareceu' && (
-                                                                <div className="flex items-center text-xs mt-1">
-                                                                    <UserX className="w-3 h-3 mr-1" />
-                                                                    <span>Não Compareceu</span>
-                                                                </div>
-                                                            )}
-                                                        </div>
+                                                    <TableCell 
+                                                        key={barber.id} 
+                                                        className={cn("p-0 align-top border-l", (time.endsWith('00')) && "border-b-2 border-dashed")} 
+                                                        onClick={() => handleSlotClick(time, barber.id)}
+                                                    >
+                                                        <div className="h-full cursor-pointer hover:bg-muted/50 rounded-sm"></div>
                                                     </TableCell>
                                                 );
                                             })}
