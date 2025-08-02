@@ -44,12 +44,14 @@ export function ScheduleView() {
         }
     }, []);
 
-    const timeSlots = Array.from({ length: (20 - 9) * 6 - 3 }, (_, i) => {
+    const timeSlots = Array.from({ length: (20 - 9) * 6 }, (_, i) => {
         const hour = Math.floor(i / 6) + 9;
         const minute = (i % 6) * 10;
-        if (hour >= 20 || (hour === 19 && minute > 30)) return null;
+        if (hour >= 20 ) return null;
+        if (hour === 19 && minute > 30) return null;
         return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
     }).filter(Boolean) as string[];
+    
 
     const getAppointment = (date: Date, time: string, barberId: string) => {
         const dateString = format(date, 'yyyy-MM-dd');
@@ -178,39 +180,47 @@ export function ScheduleView() {
                                                 const customer = appointment ? customers.find(c => c.id === appointment.customerId) : null;
                                                 const service = appointment ? services.find(s => s.id === appointment.serviceId) : null;
                                                 
+                                                if (!appointment || !customer || !service) {
+                                                    return (
+                                                        <TableCell key={barber.id} className={cn("p-0 align-top border-l", (time.endsWith('00')) && "border-b-2 border-dashed")} onClick={() => handleSlotClick(time, barber.id)}>
+                                                            <div className="h-full cursor-pointer hover:bg-muted/50 rounded-lg m-px"></div>
+                                                        </TableCell>
+                                                    );
+                                                }
+
+                                                const durationInSlots = Math.ceil(appointment.duration / 10);
+                                                const slotHeight = 16; // Corresponds to h-4
+                                                const borderWidth = 1;
+                                                const height = durationInSlots * slotHeight + (durationInSlots - 1) * borderWidth;
+                                                
                                                 return (
-                                                    <TableCell key={barber.id} className={cn("p-0 align-top border-l", (time.endsWith('00')) && "border-b-2 border-dashed")} onClick={() => !appointment && handleSlotClick(time, barber.id)}>
-                                                        {appointment && customer && service ? (
-                                                            <div 
-                                                                className={cn(
-                                                                    "border text-card-foreground p-2 rounded-lg h-full flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow cursor-pointer m-px",
-                                                                    getAppointmentClasses(appointment, customer)
-                                                                )}
-                                                                onClick={() => handleAppointmentClick(appointment)}
-                                                                style={{ height: `${appointment.duration * 0.8}px` }}
-                                                            >
-                                                                <div>
-                                                                    <p className="font-semibold text-sm">{customer.name}</p>
-                                                                    <p className="text-xs opacity-75">{service.name}</p>
-                                                                    {customer.plan !== "Nenhum" && (
-                                                                        <p className="text-xs font-bold opacity-85 mt-1">{customer.plan}</p>
-                                                                    )}
-                                                                    {appointment.status === 'concluido' && (
-                                                                        <div className="flex items-center text-xs mt-1">
-                                                                            <CheckCircle2 className="w-3 h-3 mr-1" />
-                                                                            <span>Concluído</span>
-                                                                        </div>
-                                                                    )}
-                                                                    {appointment.status === 'nao_compareceu' && (
-                                                                        <div className="flex items-center text-xs mt-1">
-                                                                            <UserX className="w-3 h-3 mr-1" />
-                                                                            <span>Não Compareceu</span>
-                                                                        </div>
-                                                                    )}
+                                                    <TableCell key={barber.id} className={cn("p-0 align-top border-l relative", (time.endsWith('00')) && "border-b-2 border-dashed")} rowSpan={durationInSlots}>
+                                                        <div 
+                                                            className={cn(
+                                                                "absolute inset-x-0 inset-y-0 border text-card-foreground p-2 rounded-lg flex flex-col justify-start shadow-sm hover:shadow-md transition-shadow cursor-pointer m-px overflow-hidden",
+                                                                getAppointmentClasses(appointment, customer)
+                                                            )}
+                                                            onClick={() => handleAppointmentClick(appointment)}
+                                                            style={{ height: `calc(${height}px - 2px)` }}
+                                                        >
+                                                            <p className="font-semibold text-sm leading-tight">{customer.name}</p>
+                                                            <p className="text-xs opacity-75 leading-tight">{service.name}</p>
+                                                            {customer.plan !== "Nenhum" && (
+                                                                <p className="text-xs font-bold opacity-85 mt-1 leading-tight">{customer.plan}</p>
+                                                            )}
+                                                            {appointment.status === 'concluido' && (
+                                                                <div className="flex items-center text-xs mt-1">
+                                                                    <CheckCircle2 className="w-3 h-3 mr-1" />
+                                                                    <span>Concluído</span>
                                                                 </div>
-                                                                
-                                                            </div>
-                                                        ) : <div className="h-full cursor-pointer hover:bg-muted/50 rounded-lg m-px"></div>}
+                                                            )}
+                                                            {appointment.status === 'nao_compareceu' && (
+                                                                <div className="flex items-center text-xs mt-1">
+                                                                    <UserX className="w-3 h-3 mr-1" />
+                                                                    <span>Não Compareceu</span>
+                                                                </div>
+                                                            )}
+                                                        </div>
                                                     </TableCell>
                                                 );
                                             })}
