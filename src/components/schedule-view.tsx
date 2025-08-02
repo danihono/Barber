@@ -44,10 +44,10 @@ export function ScheduleView() {
         }
     }, []);
 
-    const timeSlots = Array.from({ length: (20 - 9) * 6 - 2 }, (_, i) => {
+    const timeSlots = Array.from({ length: (20 - 9) * 6 - 3 }, (_, i) => {
         const hour = Math.floor(i / 6) + 9;
         const minute = (i % 6) * 10;
-        if (hour === 19 && minute > 30) return null;
+        if (hour >= 20 || (hour === 19 && minute > 30)) return null;
         return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
     }).filter(Boolean) as string[];
 
@@ -71,7 +71,13 @@ export function ScheduleView() {
         setIsEditSheetOpen(true);
     }
     
-    const handleAddAppointment = (newAppointment: Appointment) => {
+    const handleAddAppointment = (data: AppointmentFormValues) => {
+        const newAppointment: Appointment = {
+            id: `app-${Date.now()}`,
+            ...data,
+            date: format(data.date, 'yyyy-MM-dd'),
+            status: 'agendado'
+        };
         setAppointments(prev => [...prev, newAppointment]);
     }
     
@@ -143,6 +149,7 @@ export function ScheduleView() {
                         open={isNewSheetOpen} 
                         onOpenChange={setIsNewSheetOpen} 
                         defaultValues={newAppointmentSlot}
+                        onSuccess={handleAddAppointment}
                      />
                 </CardHeader>
                 <CardContent className="flex-grow p-0 sm:p-6">
@@ -185,6 +192,9 @@ export function ScheduleView() {
                                                                 <div>
                                                                     <p className="font-semibold text-sm">{customer.name}</p>
                                                                     <p className="text-xs opacity-75">{service.name}</p>
+                                                                    {customer.plan !== "Nenhum" && (
+                                                                        <p className="text-xs font-bold opacity-85 mt-1">{customer.plan}</p>
+                                                                    )}
                                                                     {appointment.status === 'concluido' && (
                                                                         <div className="flex items-center text-xs mt-1">
                                                                             <CheckCircle2 className="w-3 h-3 mr-1" />
@@ -198,7 +208,7 @@ export function ScheduleView() {
                                                                         </div>
                                                                     )}
                                                                 </div>
-                                                                <span className="self-start text-xs capitalize font-bold">{customer.plan !== "Nenhum" ? customer.plan : appointment.status.replace('_', ' ')}</span>
+                                                                
                                                             </div>
                                                         ) : <div className="h-full cursor-pointer hover:bg-muted/50 rounded-lg m-px"></div>}
                                                     </TableCell>
@@ -221,6 +231,7 @@ export function ScheduleView() {
                     setIsNewSheetOpen(open);
                 }}
                 defaultValues={newAppointmentSlot}
+                onSuccess={handleAddAppointment}
             />
 
             {selectedAppointment && (

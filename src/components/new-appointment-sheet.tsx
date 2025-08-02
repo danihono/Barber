@@ -30,21 +30,23 @@ const appointmentSchema = z.object({
 
 export type AppointmentFormValues = z.infer<typeof appointmentSchema>
 
-const timeSlots = Array.from({ length: (20 - 9) * 6 - 2 }, (_, i) => {
+const timeSlots = Array.from({ length: (20 - 9) * 6 - 3 }, (_, i) => {
     const hour = Math.floor(i / 6) + 9;
     const minute = (i % 6) * 10;
+    if (hour >= 20 || (hour === 19 && minute > 30)) return null;
     return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-});
+}).filter(Boolean) as string[];
 
 type NewAppointmentSheetProps = {
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
     children?: React.ReactNode;
     defaultValues?: Partial<AppointmentFormValues> | null;
+    onSuccess?: (data: AppointmentFormValues) => void;
 }
 
 
-export function NewAppointmentSheet({ open, onOpenChange, children, defaultValues }: NewAppointmentSheetProps) {
+export function NewAppointmentSheet({ open, onOpenChange, children, defaultValues, onSuccess }: NewAppointmentSheetProps) {
     const { toast } = useToast()
 
     const form = useForm<AppointmentFormValues>({
@@ -85,7 +87,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
 
 
     function onSubmit(data: AppointmentFormValues) {
-        console.log(data);
+        onSuccess?.(data);
         toast({
             title: "Agendamento Criado",
             description: "O novo agendamento foi adicionado à agenda.",
