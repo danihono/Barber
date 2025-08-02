@@ -254,8 +254,8 @@ export function ScheduleView() {
                      />
                 </CardHeader>
                 <CardContent className="flex-1 p-0 sm:p-6 min-h-0">
-                   <ScrollArea className="h-[60vh] w-full" ref={scheduleContainerRef}>
-                        <Table className="min-w-max table-fixed border-collapse">
+                   <ScrollArea className="h-full w-full max-w-4xl mx-auto" ref={scheduleContainerRef}>
+                        <Table className="min-w-full table-fixed border-collapse">
                             <TableHeader>
                                 <TableRow>
                                     <TableHead className="w-24 text-center">Hora</TableHead>
