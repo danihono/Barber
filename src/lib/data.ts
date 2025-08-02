@@ -630,6 +630,16 @@ export const customers: Customer[] = [
     { id: '231', name: 'Fernando Sanino', email: 'fernandosanino@gmail.com', phone: '(19) 99441-8880', plan: 'CABELO GOLD', nextPayment: '14/05/2024', preferences: [], cpf: '151.580.898-09', birthDate: '02/06/1972', registrationDate: '20/03/2024' },
     { id: '194', name: 'Caio Bracalenti', email: 'caio_bracalenti@hotmail.com', phone: '(19) 98333-4734', plan: 'PREMIUM GOLD', nextPayment: '27/03/2024', preferences: [], cpf: '358.006.148-81', birthDate: '04/07/1993', registrationDate: '31/08/2024' },
     { id: '192', name: 'Carlos Eduardo Prestes Perez', email: 'caieperez13@gmail.com', phone: '(19) 98800-2323', plan: 'CABELO GOLD', nextPayment: '26/03/2024', preferences: [], cpf: '341.558.508-50', birthDate: '12/02/1986', registrationDate: '31/08/2024' },
+    { id: '183', name: 'Lucas Mazzotini', email: 'lucasmazzotini@gmail.com', phone: '(19) 99254-0633', plan: 'CABELO GOLD', nextPayment: '30/07/2025', preferences: [], cpf: '467.510.028-74', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '165', name: 'Caique Peçanha', email: 'caiquecp@outlook.com', phone: '(19) 99691-9333', plan: 'CABELO GOLD', nextPayment: '30/07/2025', preferences: [], cpf: '440.712.878-02', birthDate: '20/04/1995', registrationDate: '31/08/2024' },
+    { id: '162', name: 'Denis Alves Ferreira', email: 'aferreira.denis@gmail.com', phone: '(11) 97761-1786', plan: 'MEDIO GOLD', nextPayment: '24/07/2025', preferences: [], cpf: '015.755.100-81', birthDate: '21/02/1992', registrationDate: '31/08/2024' },
+    { id: '159', name: 'Lucas Renna', email: 'lucasfelixdacostarenna@gmail.com', phone: '(19) 99959-0066', plan: 'PREMIUM GOLD', nextPayment: '25/07/2025', preferences: [], cpf: '420.172.228-79', birthDate: '10/08/1993', registrationDate: '13/09/2024' },
+    { id: '141', name: 'Rodrigo Rotella', email: 'cr.rotella@uol.com.br', phone: '(19) 98126-2993', plan: 'PREMIUM GOLD', nextPayment: '25/07/2025', preferences: [], cpf: '277.448.948-20', birthDate: '28/07/1978', registrationDate: '31/08/2024' },
+    { id: '135', name: 'George nussallah', email: 'Gnussallah@gmail.com', phone: '(19) 99903-0206', plan: 'CABELO GOLD', nextPayment: '25/07/2025', preferences: [], cpf: '454.479.788-82', birthDate: '02/06/1998', registrationDate: '31/08/2024' },
+    { id: '126', name: 'Arthur Ricciotti', email: 'arthurgiardelli@gmail.com', phone: '(19) 99170-6774', plan: 'PREMIUM GOLD', nextPayment: '26/07/2025', preferences: [], cpf: '580.799.358-66', birthDate: '27/01/2003', registrationDate: '31/08/2024' },
+    { id: '111', name: 'Luis Carlos Ruiz', email: 'lucaruiz@uol.com.br', phone: '(19) 99975-8527', plan: 'CABELO GOLD', nextPayment: '26/07/2025', preferences: [], cpf: '329.704.958-80', birthDate: '01/03/1986', registrationDate: '31/08/2024' },
+    { id: '72', name: 'Marcelo de Jesus', email: 'marcelojg@gmail.com', phone: '(19) 98408-8833', plan: 'PREMIUM GOLD', nextPayment: '24/07/2025', preferences: [], cpf: '218.744.078-86', birthDate: '11/03/1980', registrationDate: '31/08/2024' },
+    { id: '65', name: 'Jorge Eduardo Barom Planet', email: 'jorgebarombplanet@hotmail.com', phone: '(19) 99798-0153', plan: 'CABELO GOLD', nextPayment: '05/05/2025', preferences: [], cpf: '220.126.068-06', birthDate: '10/10/2000', registrationDate: '03/10/2024' }
 ];
 
 export const barbers: Barber[] = [
@@ -639,11 +649,11 @@ export const barbers: Barber[] = [
 ];
 
 export const services: Service[] = [
-    { id: '1', name: 'Barba', duration: 30, price: 30 },
-    { id: '2', name: 'Corte de Cabelo', duration: 45, price: 45 },
-    { id: '3', name: 'Corte Maquina', duration: 30, price: 35 },
-    { id: '4', name: 'Depilação de Orelha', duration: 15, price: 15 },
-    { id: '5', name: 'Depilação Nariz', duration: 15, price: 15 },
+    { id: '1', name: 'Barba', duration: 30, price: 75 },
+    { id: '2', name: 'Corte de Cabelo', duration: 45, price: 75 },
+    { id: '3', name: 'Corte Maquina', duration: 30, price: 60 },
+    { id: '4', name: 'Depilação de Orelha', duration: 15, price: 35 },
+    { id: '5', name: 'Depilação Nariz', duration: 15, price: 35 },
     { id: '6', name: 'Hidratação', duration: 45, price: 50 },
     { id: '7', name: 'Limpeza de Pele Facial', duration: 60, price: 80 },
     { id: '8', name: 'Luzes', duration: 90, price: 120 },
@@ -652,7 +662,7 @@ export const services: Service[] = [
     { id: '11', name: 'Platinado', duration: 120, price: 200 },
     { id: '12', name: 'Relaxamento', duration: 60, price: 90 },
     { id: '13', name: 'Selagem', duration: 90, price: 150 },
-    { id: '14', name: 'Sobrancelha', duration: 20, price: 25 },
+    { id: '14', name: 'Sobrancelha', duration: 20, price: 18 },
     { id: '15', name: 'Tintura', duration: 60, price: 80 },
 ];
 
@@ -670,9 +680,9 @@ export const appointments: Appointment[] = [
     { id: '103', customerId: '515420', barberId: '1', serviceId: '2', date: getDay(1), time: '14:00', duration: 45, status: 'agendado' },
     { id: '104', customerId: '515421', barberId: '3', serviceId: '1', date: getDay(2), time: '09:00', duration: 30, status: 'agendado' },
     { id: '105', customerId: '515422', barberId: '2', serviceId: '3', date: getDay(2), time: '15:00', duration: 30, status: 'agendado' },
-    { id: '106', customerId: '515426', barberId: '1', serviceId: '6', date: '2024-03-25', time: '16:00', duration: 45, status: 'concluido' },
-    { id: '107', customerId: '515418', barberId: '2', serviceId: '5', date: '2024-04-10', time: '12:00', duration: 15, status: 'concluido' },
-    { id: '108', customerId: '515420', barberId: '3', serviceId: '13', date: '2024-04-12', time: '18:00', duration: 90, status: 'concluido' },
+    { id: '106', customerId: '515426', barberId: '1', serviceId: '6', date: '2024-03-25', time: '16:00', duration: 45, status: 'concluido', amountPaid: 50 },
+    { id: '107', customerId: '515418', barberId: '2', serviceId: '5', date: '2024-04-10', time: '12:00', duration: 15, status: 'concluido', amountPaid: 35 },
+    { id: '108', customerId: '515420', barberId: '3', serviceId: '13', date: '2024-04-12', time: '18:00', duration: 90, status: 'concluido', amountPaid: 150 },
 ];
 
 export const contracts: Contract[] = [
