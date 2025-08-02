@@ -260,7 +260,7 @@ export function ScheduleView() {
                                 <TableRow>
                                     <TableHead className="w-24 text-center">Hora</TableHead>
                                     {barbers.map(barber => (
-                                        <TableHead key={barber.id} className="text-center w-72">
+                                        <TableHead key={barber.id} className="text-center">
                                             {barber.name}
                                         </TableHead>
                                     ))}
