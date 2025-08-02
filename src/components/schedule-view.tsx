@@ -82,7 +82,7 @@ export function ScheduleView() {
     }
     
     const handleUpdateAppointment = (updatedData: EditAppointmentFormValues) => {
-         setAppointments(prev => 
+        setAppointments(prev => 
             prev.map(app => 
                 app.id === updatedData.id 
                 ? { 
@@ -103,7 +103,11 @@ export function ScheduleView() {
     const getAppointmentClasses = (appointment: Appointment | undefined, customer: Customer | null | undefined) => {
         if (!appointment) return 'bg-transparent';
         
-        const baseClasses = 'absolute p-1 rounded-md shadow-sm transition-all z-10 overflow-hidden text-xs text-white cursor-pointer';
+        const baseClasses = 'absolute p-2 rounded-md shadow-sm transition-all z-10 overflow-hidden text-xs text-white cursor-pointer h-full';
+        
+        if (appointment.status === 'concluido') {
+            return cn(baseClasses, "bg-gray-400 border-gray-500 opacity-80");
+        }
         
         if (customer && customer.plan && customer.plan !== 'Nenhum' && planColors[customer.plan]) {
             return cn(baseClasses, planColors[customer.plan]);
@@ -111,7 +115,6 @@ export function ScheduleView() {
 
         switch (appointment.status) {
             case 'agendado': return cn(baseClasses, "bg-sky-400 border-sky-500");
-            case 'concluido': return cn(baseClasses, "bg-green-500 border-green-600");
             case 'cancelado': return cn(baseClasses, "bg-red-400 border-red-500");
             case 'nao_compareceu': return cn(baseClasses, "bg-yellow-400 border-yellow-500");
             default: return cn(baseClasses, 'bg-gray-200');

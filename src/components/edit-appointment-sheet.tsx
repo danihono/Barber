@@ -94,7 +94,6 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
     const barber = barbers.find(b => b.id === appointment.barberId);
 
     function onFinalize(data: EditAppointmentFormValues) {
-        console.log("Finalize:", data);
         onUpdate?.({ ...data, status: 'concluido' });
         toast({
             title: "Agendamento Finalizado",
@@ -125,7 +124,6 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
 
     function onNoShow() {
         if (!appointment) return;
-        console.log("No Show:", appointment?.id);
         const values = form.getValues();
         onUpdate?.({ ...values, status: 'nao_compareceu' });
         toast({
