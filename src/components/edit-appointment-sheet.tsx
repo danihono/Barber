@@ -63,7 +63,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
         if (selectedServiceId) {
             const service = services.find(s => s.id === selectedServiceId);
             if (service) {
-                // Check if the current duration is different from the service's default before setting
+                // Only set default values if they are different
                 if (form.getValues("duration") !== service.duration) {
                      form.setValue("duration", service.duration);
                 }
@@ -76,10 +76,12 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
 
     useEffect(() => {
         if (appointment) {
+            const service = services.find(s => s.id === appointment.serviceId);
             form.reset({
                 ...appointment,
                 date: new Date(appointment.date),
-                amountPaid: appointment.amountPaid ?? services.find(s => s.id === appointment.serviceId)?.price
+                amountPaid: appointment.amountPaid ?? service?.price ?? 0,
+                duration: appointment.duration ?? service?.duration ?? 30,
             });
         }
     }, [appointment, form]);
@@ -102,7 +104,6 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
     }
     
     function onSave(data: EditAppointmentFormValues) {
-        console.log("Save:", data);
         onUpdate?.(data);
         toast({
             title: "Agendamento Atualizado",

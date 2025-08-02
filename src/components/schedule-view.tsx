@@ -30,7 +30,7 @@ const planLegend = [
 ];
 
 const SLOT_DURATION_MIN = 10;
-const SLOT_HEIGHT_PX = 20; // Corresponde a h-5 no Tailwind
+const SLOT_HEIGHT_PX = 20; 
 
 export function ScheduleView() {
     const [appointments, setAppointments] = React.useState<Appointment[]>(initialAppointments);
@@ -87,8 +87,8 @@ export function ScheduleView() {
                 app.id === updatedData.id 
                 ? { 
                     ...app, 
-                    ...updatedData, 
-                    date: format(updatedData.date, 'yyyy-MM-dd') // Correctly format the date back to a string
+                    ...updatedData,
+                    date: format(updatedData.date, 'yyyy-MM-dd')
                   } 
                 : app
             )
