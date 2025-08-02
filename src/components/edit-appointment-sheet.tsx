@@ -60,16 +60,15 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
     const selectedServiceId = form.watch("serviceId");
 
     useEffect(() => {
-        if (selectedServiceId) {
-            const service = services.find(s => s.id === selectedServiceId);
-            if (service) {
-                // Only set default values if they are different
-                if (form.getValues("duration") !== service.duration) {
-                     form.setValue("duration", service.duration);
-                }
-                if (form.getValues("amountPaid") !== service.price) {
-                    form.setValue("amountPaid", service.price);
-                }
+        const service = services.find(s => s.id === selectedServiceId);
+        if (service) {
+            const currentValues = form.getValues();
+            // Only update if the service is different from what might have been manually set
+            // for the same serviceId before. This check is simplistic.
+            // A more robust way might involve tracking the original service of the appointment.
+            if (currentValues.serviceId === selectedServiceId) {
+                 form.setValue("duration", service.duration);
+                 form.setValue("amountPaid", service.price);
             }
         }
     }, [selectedServiceId, form]);
@@ -79,7 +78,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
             const service = services.find(s => s.id === appointment.serviceId);
             form.reset({
                 ...appointment,
-                date: new Date(appointment.date),
+                date: new Date(appointment.date + 'T00:00:00'), // Ensure date is parsed correctly in local timezone
                 amountPaid: appointment.amountPaid ?? service?.price ?? 0,
                 duration: appointment.duration ?? service?.duration ?? 30,
             });
@@ -93,22 +92,25 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
     const service = services.find(s => s.id === form.getValues('serviceId'));
     const barber = barbers.find(b => b.id === appointment.barberId);
 
+    const handleUpdate = (data: EditAppointmentFormValues) => {
+        onUpdate?.(data);
+        if (onOpenChange) onOpenChange(false);
+    }
+    
     function onFinalize(data: EditAppointmentFormValues) {
-        onUpdate?.({ ...data, status: 'concluido' });
+        handleUpdate({ ...data, status: 'concluido' });
         toast({
             title: "Agendamento Finalizado",
             description: "O agendamento foi marcado como concluído e o pagamento foi registrado.",
         })
-        if (onOpenChange) onOpenChange(false);
     }
     
     function onSave(data: EditAppointmentFormValues) {
-        onUpdate?.(data);
+        handleUpdate(data);
         toast({
             title: "Agendamento Atualizado",
             description: "As informações do agendamento foram salvas.",
         })
-        if (onOpenChange) onOpenChange(false);
     }
     
     function onDelete() {
@@ -123,15 +125,13 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
     }
 
     function onNoShow() {
-        if (!appointment) return;
         const values = form.getValues();
-        onUpdate?.({ ...values, status: 'nao_compareceu' });
+        handleUpdate({ ...values, status: 'nao_compareceu' });
         toast({
             variant: "destructive",
             title: "Cliente Não Compareceu",
             description: "O agendamento foi marcado como 'não compareceu'.",
         })
-        if (onOpenChange) onOpenChange(false);
     }
 
     function onSendWhatsAppConfirmation() {

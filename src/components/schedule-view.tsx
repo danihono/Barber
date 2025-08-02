@@ -82,13 +82,14 @@ export function ScheduleView() {
     }
     
     const handleUpdateAppointment = (updatedData: EditAppointmentFormValues) => {
+        const formattedDate = format(updatedData.date, 'yyyy-MM-dd');
         setAppointments(prev => 
             prev.map(app => 
                 app.id === updatedData.id 
                 ? { 
                     ...app, 
                     ...updatedData,
-                    date: format(updatedData.date, 'yyyy-MM-dd')
+                    date: formattedDate,
                   } 
                 : app
             )
