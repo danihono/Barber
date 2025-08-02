@@ -53,7 +53,7 @@ export function ScheduleView() {
     const timeSlots = Array.from({ length: (20 - 9) * 6 }, (_, i) => {
         const hour = Math.floor(i / 6) + 9;
         const minute = (i % 6) * 10;
-        if (hour >= 20) return null;
+        if (hour > 19 || (hour === 19 && minute > 30)) return null;
         return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
     }).filter(Boolean) as string[];
     
@@ -74,6 +74,7 @@ export function ScheduleView() {
     };
 
     const handleAppointmentClick = (appointment: Appointment) => {
+        if (draggingAppointment) return;
         setSelectedAppointment(appointment);
         setIsEditSheetOpen(true);
     }
@@ -86,6 +87,7 @@ export function ScheduleView() {
             status: 'agendado'
         };
         setAppointments(prev => [...prev, newAppointment]);
+        setIsNewSheetOpen(false);
     }
     
     const handleUpdateAppointment = (updatedAppointment: Appointment) => {
@@ -102,10 +104,11 @@ export function ScheduleView() {
     const [isResizing, setIsResizing] = React.useState(false);
     const [initialMouseY, setInitialMouseY] = React.useState(0);
     const [slotHeight, setSlotHeight] = React.useState(0);
+    const [originalAppointment, setOriginalAppointment] = React.useState<Appointment | null>(null);
+
 
     React.useEffect(() => {
         if (scheduleGridRef.current) {
-            // h-4 is 1rem, which is usually 16px.
             const remInPx = parseFloat(getComputedStyle(document.documentElement).fontSize);
             setSlotHeight(SLOT_HEIGHT_IN_REM * remInPx + GAP_HEIGHT_IN_PX);
         }
@@ -114,6 +117,7 @@ export function ScheduleView() {
 
     const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>, appointment: Appointment) => {
         e.preventDefault();
+        setOriginalAppointment(appointment);
         setDraggingAppointment(appointment);
         setInitialMouseY(e.clientY);
     };
@@ -121,6 +125,7 @@ export function ScheduleView() {
     const handleResizeMouseDown = (e: React.MouseEvent<HTMLDivElement>, appointment: Appointment) => {
         e.stopPropagation(); // Prevent drag from starting
         e.preventDefault();
+        setOriginalAppointment(appointment);
         setDraggingAppointment(appointment);
         setIsResizing(true);
         setInitialMouseY(e.clientY);
@@ -134,22 +139,23 @@ export function ScheduleView() {
         const slotsMoved = Math.round(deltaY / slotHeight);
 
         if (isResizing) {
-            const initialDurationSlots = draggingAppointment.duration / SLOT_DURATION_MIN;
+            if (!originalAppointment) return;
+            const initialDurationSlots = originalAppointment.duration / SLOT_DURATION_MIN;
             const newDurationSlots = initialDurationSlots + slotsMoved;
-            const newDuration = Math.max(1, newDurationSlots) * SLOT_DURATION_MIN; // Min duration 10 mins
+            const newDuration = Math.max(1, newDurationSlots) * SLOT_DURATION_MIN;
 
             setAppointments(prev => prev.map(app => 
                 app.id === draggingAppointment.id ? { ...app, duration: newDuration } : app
             ));
 
         } else {
-             const [startHour, startMinute] = draggingAppointment.time.split(':').map(Number);
+             if (!originalAppointment) return;
+             const [startHour, startMinute] = originalAppointment.time.split(':').map(Number);
              const newStartTime = addMinutes(setHours(setMinutes(new Date(), startMinute), startHour), slotsMoved * SLOT_DURATION_MIN);
              
-             // Check for new barber
              const gridRect = scheduleGridRef.current.getBoundingClientRect();
              const xInGrid = e.clientX - gridRect.left;
-             const barberColWidth = (gridRect.width - 100) / barbers.length; // Approximate width, 100px for time col
+             const barberColWidth = (gridRect.width - 100) / barbers.length;
              const barberIndex = Math.min(barbers.length - 1, Math.max(0, Math.floor((xInGrid - 100) / barberColWidth)));
              const newBarberId = barbers[barberIndex].id;
 
@@ -159,20 +165,18 @@ export function ScheduleView() {
                  : app
              ));
         }
-    }, [draggingAppointment, initialMouseY, slotHeight, isResizing]);
+    }, [draggingAppointment, initialMouseY, slotHeight, isResizing, originalAppointment]);
 
     const handleMouseUp = React.useCallback(() => {
-        if(draggingAppointment){
-             // To finalize the update, we can re-fetch or just accept the local state change
-        }
         setDraggingAppointment(null);
+        setOriginalAppointment(null);
         setIsResizing(false);
-    }, [draggingAppointment]);
+    }, []);
 
     React.useEffect(() => {
         if (draggingAppointment) {
-            window.addEventListener('mousemove', handleMouseMove);
-            window.addEventListener('mouseup', handleMouseUp);
+            document.addEventListener('mousemove', handleMouseMove);
+            document.addEventListener('mouseup', handleMouseUp, { once: true });
         } else {
             window.removeEventListener('mousemove', handleMouseMove);
             window.removeEventListener('mouseup', handleMouseUp);
@@ -287,7 +291,7 @@ export function ScheduleView() {
                                                     <TableCell key={barber.id} className={cn("p-0 m-0 align-top border-l relative", (time.endsWith('00')) && "border-b-2 border-dashed")} rowSpan={durationInSlots}>
                                                         <div 
                                                             className={cn(
-                                                                "absolute inset-0 border text-card-foreground p-2 rounded-lg flex flex-col justify-start shadow-sm transition-shadow z-10",
+                                                                "absolute inset-0 border text-card-foreground p-2 rounded-lg flex flex-col justify-start shadow-sm transition-shadow z-10 overflow-hidden",
                                                                 "hover:shadow-md",
                                                                 draggingAppointment?.id === appointment.id ? "cursor-grabbing shadow-xl" : "cursor-grab",
                                                                 getAppointmentClasses(appointment, customer)
@@ -319,11 +323,9 @@ export function ScheduleView() {
                                                                 </div>
                                                             )}
                                                              <div
-                                                                className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-2 rounded-t-sm bg-background/50 cursor-ns-resize"
+                                                                className="absolute bottom-0 left-0 w-full h-2 cursor-ns-resize"
                                                                 onMouseDown={(e) => handleResizeMouseDown(e, appointment)}
-                                                             >
-                                                                <GripVertical className="w-3 h-3 mx-auto text-muted-foreground" />
-                                                             </div>
+                                                             />
                                                         </div>
                                                     </TableCell>
                                                 );
