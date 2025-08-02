@@ -196,20 +196,14 @@ export function ScheduleView() {
                                                 const durationInSlots = Math.ceil(appointment.duration / SLOT_DURATION_MIN);
                                                 
                                                 return (
-                                                    <TableCell key={barber.id} className={cn("p-0 m-0 align-top border-l relative", (time.endsWith('00')) && "border-b-2 border-dashed")} rowSpan={durationInSlots}>
+                                                    <TableCell key={barber.id} className={cn("p-0 align-top border-l", (time.endsWith('00')) && "border-b-2 border-dashed")} rowSpan={durationInSlots}>
                                                         <div 
                                                             className={cn(
-                                                                "absolute m-px border p-2 rounded-lg flex flex-col justify-start shadow-sm transition-shadow z-10 overflow-hidden cursor-pointer",
+                                                                "h-full w-full p-2 flex flex-col justify-start shadow-sm transition-shadow z-10 overflow-hidden cursor-pointer",
                                                                 "hover:shadow-md",
                                                                 getAppointmentClasses(appointment, customer)
                                                             )}
                                                             onClick={() => handleAppointmentClick(appointment)}
-                                                            style={{
-                                                                height: `calc(${durationInSlots} * ${SLOT_HEIGHT_IN_REM}rem - 2px)`,
-                                                                top: `1px`,
-                                                                left: `1px`,
-                                                                right: `1px`,
-                                                            }}
                                                         >
                                                             <p className="font-semibold text-sm leading-tight">{customer.name}</p>
                                                             <p className="text-xs opacity-75 leading-tight">{service.name}</p>
