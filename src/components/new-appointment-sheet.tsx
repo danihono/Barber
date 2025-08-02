@@ -30,7 +30,7 @@ const appointmentSchema = z.object({
 
 export type AppointmentFormValues = z.infer<typeof appointmentSchema>
 
-const timeSlots = Array.from({ length: (21 - 9) * 6 }, (_, i) => {
+const timeSlots = Array.from({ length: (20 - 9) * 6 - 2 }, (_, i) => {
     const hour = Math.floor(i / 6) + 9;
     const minute = (i % 6) * 10;
     return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
