@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
@@ -15,9 +15,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Calendar } from "@/components/ui/calendar"
 import { useToast } from "@/hooks/use-toast"
-import { customers, barbers, services } from "@/lib/data"
+import { customers, barbers, services, Customer } from "@/lib/data"
 import { cn } from "@/lib/utils"
 import { Input } from "./ui/input"
+import { Badge } from "./ui/badge"
 
 const appointmentSchema = z.object({
   customerId: z.string().min(1, "Por favor, selecione um cliente."),
@@ -48,6 +49,7 @@ type NewAppointmentSheetProps = {
 
 export function NewAppointmentSheet({ open, onOpenChange, children, defaultValues, onSuccess }: NewAppointmentSheetProps) {
     const { toast } = useToast()
+    const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
 
     const form = useForm<AppointmentFormValues>({
         resolver: zodResolver(appointmentSchema),
@@ -62,6 +64,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
     })
     
     const selectedServiceId = form.watch("serviceId");
+    const selectedCustomerId = form.watch("customerId");
 
     useEffect(() => {
         if (selectedServiceId) {
@@ -73,8 +76,18 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
     }, [selectedServiceId, form]);
 
     useEffect(() => {
+        if(selectedCustomerId) {
+            const customer = customers.find(c => c.id === selectedCustomerId);
+            setSelectedCustomer(customer || null);
+        } else {
+            setSelectedCustomer(null);
+        }
+    }, [selectedCustomerId]);
+
+    useEffect(() => {
         if (defaultValues) {
             const service = defaultValues.serviceId ? services.find(s => s.id === defaultValues.serviceId) : undefined;
+            const customer = defaultValues.customerId ? customers.find(c => c.id === defaultValues.customerId) : undefined;
             form.reset({
                 customerId: "",
                 serviceId: "",
@@ -82,6 +95,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                 duration: service?.duration || 30,
                 ...defaultValues
             });
+            setSelectedCustomer(customer || null);
         }
     }, [defaultValues, form]);
 
@@ -133,6 +147,11 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                                             ))}
                                         </SelectContent>
                                     </Select>
+                                    {selectedCustomer && selectedCustomer.plan !== 'Nenhum' && (
+                                        <div className="pt-2">
+                                            <Badge variant="secondary">Plano: {selectedCustomer.plan}</Badge>
+                                        </div>
+                                    )}
                                     <FormMessage />
                                 </FormItem>
                             )}

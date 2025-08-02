@@ -162,7 +162,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
                     <SheetTitle>Editar Agendamento</SheetTitle>
                     <SheetDescription>
                        Cliente: <span className="font-semibold">{customer?.name}</span>
-                       {customer?.plan !== 'Nenhum' && ` | Plano: ${customer?.plan}`}
+                       {customer?.plan !== 'Nenhum' && <span className="font-semibold text-primary"> | Plano: {customer?.plan}</span>}
                     </SheetDescription>
                 </SheetHeader>
                 <Form {...form}>
