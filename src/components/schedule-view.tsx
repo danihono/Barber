@@ -238,22 +238,24 @@ export function ScheduleView() {
                             </PopoverContent>
                         </Popover>
                     </div>
-                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1 text-xs">
-                        {planLegend.map(item => (
-                            <div key={item.name} className="flex items-center gap-2">
-                                <div className={cn("h-3 w-3 rounded-full", item.color)} />
-                                <span>{item.name}</span>
-                            </div>
-                        ))}
+                     <div className="flex flex-col items-end gap-2">
+                        <NewAppointmentSheet 
+                            open={isNewSheetOpen} 
+                            onOpenChange={setIsNewSheetOpen} 
+                            defaultValues={newAppointmentSlot}
+                            onSuccess={handleAddAppointment}
+                        />
+                        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-xs mt-2">
+                            {planLegend.map(item => (
+                                <div key={item.name} className="flex items-center gap-2">
+                                    <div className={cn("h-3 w-3 rounded-full", item.color)} />
+                                    <span>{item.name}</span>
+                                </div>
+                            ))}
+                        </div>
                     </div>
-                     <NewAppointmentSheet 
-                        open={isNewSheetOpen} 
-                        onOpenChange={setIsNewSheetOpen} 
-                        defaultValues={newAppointmentSlot}
-                        onSuccess={handleAddAppointment}
-                     />
                 </CardHeader>
-                <CardContent className="flex-1 p-0 sm:p-6 min-h-[500px]">
+                <CardContent className="flex-1 p-0 sm:p-6 min-h-[400px]">
                    <ScrollArea className="h-full w-full max-w-4xl mx-auto" ref={scheduleContainerRef}>
                         <Table className="min-w-full table-fixed border-collapse">
                             <TableHeader>
