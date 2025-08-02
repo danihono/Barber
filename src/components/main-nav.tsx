@@ -1,7 +1,7 @@
 "use client"
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User, List, UserPlus, UserCog, Repeat, Scale, ArrowDown, ArrowUp, Edit, Settings, FilePlus, Banknote, Building, Tag, LayoutDashboard } from 'lucide-react';
+import { Calendar, Users, BarChart2, DollarSign, CreditCard, ChevronDown, UserCheck, UserX, CalendarOff, FileText, Package, Briefcase, Award, History, ShoppingCart, TrendingUp, Landmark, FileSignature, UserMinus, PlusCircle, Scissors, User, List, UserPlus, UserCog, Repeat, Scale, ArrowDown, ArrowUp, Edit, Settings, FilePlus, Banknote, Building, Tag, LayoutDashboard, Link2 } from 'lucide-react';
 import { SidebarMenuItem, SidebarMenuButton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import React from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -137,6 +137,15 @@ const links = [
             { href: '/ticket-medio/por-profissional', label: 'Por profissional', icon: User, tooltip: "Por profissional" },
             { href: '/ticket-medio/por-cliente', label: 'Por cliente', icon: Users, tooltip: "Por cliente" },
             { href: '/ticket-medio/por-atendimento', label: 'Por atendimento', icon: FileText, tooltip: "Por atendimento" },
+        ]
+    },
+     {
+        label: 'Links Externos',
+        icon: Link2,
+        tooltip: "Links Externos",
+        subLinks: [
+            { href: '/agendar', label: 'Agendamento (Cliente)', icon: Calendar, tooltip: "Agendamento (Cliente)" },
+            { href: '/portal-do-barbeiro', label: 'Portal (Barbeiro)', icon: User, tooltip: "Portal (Barbeiro)" },
         ]
     },
     {
