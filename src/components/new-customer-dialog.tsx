@@ -17,7 +17,7 @@ const customerSchema = z.object({
   name: z.string().min(2, "O nome deve ter pelo menos 2 caracteres."),
   email: z.string().email("Por favor, insira um endereço de e-mail válido."),
   phone: z.string().min(10, "Por favor, insira um número de telefone válido."),
-  plan: z.enum(["Nenhum", "PLANO BARBA GOLD", "CABELO GOLD", "MEDIO GOLD", "PREMIUM GOLD"]),
+  howDidYouHear: z.string().min(1, "Por favor, selecione uma opção."),
 })
 
 type CustomerFormValues = z.infer<typeof customerSchema>
@@ -32,11 +32,12 @@ export function NewCustomerDialog() {
             name: "",
             email: "",
             phone: "",
-            plan: "Nenhum",
+            howDidYouHear: "",
         },
     })
 
     function onSubmit(data: CustomerFormValues) {
+        console.log(data)
         toast({
             title: "Cliente Adicionado",
             description: `${data.name} foi adicionado ao banco de dados de clientes.`,
@@ -103,22 +104,22 @@ export function NewCustomerDialog() {
                         />
                          <FormField
                             control={form.control}
-                            name="plan"
+                            name="howDidYouHear"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Plano de Assinatura</FormLabel>
+                                    <FormLabel>Como Conheceu</FormLabel>
                                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                                         <FormControl>
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Selecione um plano" />
+                                                <SelectValue placeholder="Selecione uma opção" />
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
-                                            <SelectItem value="Nenhum">Nenhum</SelectItem>
-                                            <SelectItem value="PLANO BARBA GOLD">PLANO BARBA GOLD</SelectItem>
-                                            <SelectItem value="CABELO GOLD">CABELO GOLD</SelectItem>
-                                            <SelectItem value="MEDIO GOLD">MEDIO GOLD</SelectItem>
-                                            <SelectItem value="PREMIUM GOLD">PREMIUM GOLD</SelectItem>
+                                            <SelectItem value="indicacao">Indicação</SelectItem>
+                                            <SelectItem value="instagram">Instagram</SelectItem>
+                                            <SelectItem value="google">Google</SelectItem>
+                                            <SelectItem value="fachada">Passou em frente</SelectItem>
+                                            <SelectItem value="outro">Outro</SelectItem>
                                         </SelectContent>
                                     </Select>
                                     <FormMessage />
