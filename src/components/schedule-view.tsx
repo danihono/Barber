@@ -44,11 +44,10 @@ export function ScheduleView() {
         }
     }, []);
 
-    const timeSlots = Array.from({ length: (20 - 9) * 6 }, (_, i) => {
+    const timeSlots = Array.from({ length: (20 - 9) * 6 - 3 }, (_, i) => {
         const hour = Math.floor(i / 6) + 9;
         const minute = (i % 6) * 10;
-        if (hour >= 20 ) return null;
-        if (hour === 19 && minute > 30) return null;
+        if (hour >= 20 || (hour === 19 && minute > 30)) return null;
         return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
     }).filter(Boolean) as string[];
     
@@ -198,6 +197,9 @@ export function ScheduleView() {
                                                                 getAppointmentClasses(appointment, customer)
                                                             )}
                                                             onClick={() => handleAppointmentClick(appointment)}
+                                                            style={{
+                                                                height: `calc(${durationInSlots} * (1rem + 1px) + ${durationInSlots -1}*1px)` // 1rem = h-4, 1px for border
+                                                            }}
                                                         >
                                                             <p className="font-semibold text-sm leading-tight">{customer.name}</p>
                                                             <p className="text-xs opacity-75 leading-tight">{service.name}</p>
@@ -257,3 +259,5 @@ export function ScheduleView() {
         </>
     );
 }
+
+    
