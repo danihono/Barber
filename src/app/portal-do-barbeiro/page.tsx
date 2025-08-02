@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { BarChart, Block, Calendar } from "lucide-react";
+import { BarChart, Ban, Calendar } from "lucide-react";
 
 export default function PortalDoBarbeiroPage() {
     return (
@@ -24,7 +24,7 @@ export default function PortalDoBarbeiroPage() {
                  <Card className="hover:shadow-lg transition-shadow">
                     <CardHeader className="flex flex-row items-center justify-between">
                         <CardTitle>Bloquear Horários</CardTitle>
-                        <Block className="w-6 h-6 text-destructive" />
+                        <Ban className="w-6 h-6 text-destructive" />
                     </CardHeader>
                     <CardContent>
                         <p>Marque seus intervalos ou horários indisponíveis.</p>
