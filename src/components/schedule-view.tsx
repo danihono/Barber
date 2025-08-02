@@ -7,7 +7,7 @@ import { NewAppointmentSheet, AppointmentFormValues } from "./new-appointment-sh
 import { EditAppointmentSheet } from "./edit-appointment-sheet";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Calendar as CalendarIcon, CheckCircle2, UserX, GripVertical } from "lucide-react";
+import { Calendar as CalendarIcon, CheckCircle2, UserX } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { format, parse, addMinutes, isBefore, setHours, setMinutes } from "date-fns";
@@ -91,7 +91,7 @@ export function ScheduleView() {
 
     const getAppointmentClasses = (appointment: Appointment | undefined, customer: Customer | null | undefined) => {
         if (!appointment) return '';
-        if (customer && customer.plan && planColors[customer.plan]) {
+        if (customer && customer.plan && customer.plan !== 'Nenhum' && planColors[customer.plan]) {
             return planColors[customer.plan];
         }
 
@@ -103,13 +103,56 @@ export function ScheduleView() {
             default: return '';
         }
     };
-
-    const getAppointmentsForBarber = (date: Date, barberId: string) => {
+    
+    const getAppointmentsForBarberAndDate = (barberId: string, date: Date | undefined) => {
+        if (!date) return [];
         const dateString = format(date, 'yyyy-MM-dd');
-        return appointments
-            .filter(app => app.date === dateString && app.barberId === barberId)
-            .sort((a, b) => a.time.localeCompare(b.time));
-    };
+        return appointments.filter(app => app.barberId === barberId && app.date === dateString);
+    }
+
+    const renderAppointment = (appointment: Appointment) => {
+        const customer = customers.find(c => c.id === appointment.customerId);
+        const service = services.find(s => s.id === appointment.serviceId);
+        const [startHour, startMinute] = appointment.time.split(':').map(Number);
+        
+        const topPosition = ((startHour - 9) * 60 + startMinute) / SLOT_DURATION_MIN * SLOT_HEIGHT_REM;
+        const height = (appointment.duration / SLOT_DURATION_MIN) * SLOT_HEIGHT_REM;
+
+        return (
+            <div
+                key={appointment.id}
+                className={cn(
+                    "absolute w-full p-2 flex flex-col rounded-lg shadow-sm transition-all z-10 overflow-hidden cursor-pointer",
+                    getAppointmentClasses(appointment, customer)
+                )}
+                style={{
+                    top: `${topPosition}rem`,
+                    height: `${height}rem`,
+                    left: '1px',
+                    right: '1px'
+                }}
+                onClick={() => handleAppointmentClick(appointment)}
+            >
+                <p className="font-semibold text-sm leading-tight">{customer?.name}</p>
+                <p className="text-xs opacity-75 leading-tight">{service?.name}</p>
+                {customer?.plan && customer.plan !== "Nenhum" && (
+                    <p className="text-xs font-bold opacity-85 mt-1 leading-tight">{customer.plan}</p>
+                )}
+                {appointment.status === 'concluido' && (
+                    <div className="flex items-center text-xs mt-1">
+                        <CheckCircle2 className="w-3 h-3 mr-1" />
+                        <span>Concluído</span>
+                    </div>
+                )}
+                {appointment.status === 'nao_compareceu' && (
+                    <div className="flex items-center text-xs mt-1">
+                        <UserX className="w-3 h-3 mr-1" />
+                        <span>Não Compareceu</span>
+                    </div>
+                )}
+            </div>
+        )
+    }
 
     return (
         <>
@@ -194,51 +237,10 @@ export function ScheduleView() {
                                 <div className="grid grid-cols-[6rem_1fr_1fr_1fr] h-full">
                                     <div/>
                                     {barbers.map(barber => {
-                                        if (!selectedDate) return <div key={barber.id} />
-                                        const barberAppointments = getAppointmentsForBarber(selectedDate, barber.id);
+                                        const barberAppointments = getAppointmentsForBarberAndDate(barber.id, selectedDate);
                                         return (
                                             <div key={barber.id} className="relative border-l">
-                                                {barberAppointments.map(appointment => {
-                                                    const customer = customers.find(c => c.id === appointment.customerId);
-                                                    const service = services.find(s => s.id === appointment.serviceId);
-                                                    const [startHour, startMinute] = appointment.time.split(':').map(Number);
-                                                    const topPosition = ((startHour - 9) * 60 + startMinute) / SLOT_DURATION_MIN * SLOT_HEIGHT_REM;
-                                                    const height = (appointment.duration / SLOT_DURATION_MIN) * SLOT_HEIGHT_REM;
-                                                    return(
-                                                        <div
-                                                            key={appointment.id}
-                                                            className={cn(
-                                                                "absolute w-full p-2 flex flex-col rounded-lg shadow-sm transition-all z-10 overflow-hidden cursor-pointer pointer-events-auto",
-                                                                getAppointmentClasses(appointment, customer)
-                                                            )}
-                                                            style={{
-                                                                top: `${topPosition}rem`,
-                                                                height: `${height}rem`,
-                                                                left: '1px',
-                                                                right: '1px'
-                                                            }}
-                                                            onClick={() => handleAppointmentClick(appointment)}
-                                                        >
-                                                           <p className="font-semibold text-sm leading-tight">{customer?.name}</p>
-                                                           <p className="text-xs opacity-75 leading-tight">{service?.name}</p>
-                                                           {customer?.plan && customer.plan !== "Nenhum" && (
-                                                               <p className="text-xs font-bold opacity-85 mt-1 leading-tight">{customer.plan}</p>
-                                                           )}
-                                                           {appointment.status === 'concluido' && (
-                                                               <div className="flex items-center text-xs mt-1">
-                                                                   <CheckCircle2 className="w-3 h-3 mr-1" />
-                                                                   <span>Concluído</span>
-                                                               </div>
-                                                           )}
-                                                           {appointment.status === 'nao_compareceu' && (
-                                                               <div className="flex items-center text-xs mt-1">
-                                                                   <UserX className="w-3 h-3 mr-1" />
-                                                                   <span>Não Compareceu</span>
-                                                               </div>
-                                                           )}
-                                                        </div>
-                                                    )
-                                                })}
+                                                {barberAppointments.map(appointment => renderAppointment(appointment))}
                                             </div>
                                         )
                                     })}
