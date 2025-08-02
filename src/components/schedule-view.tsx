@@ -150,11 +150,11 @@ export function ScheduleView() {
                             return (
                                 <TableCell 
                                     key={barber.id} 
-                                    className="p-0 align-top border" 
+                                    className="p-0 align-top border relative" 
                                     rowSpan={rowSpan}
                                     onClick={() => handleAppointmentClick(appointmentOnSlot)}
                                 >
-                                    <div className={cn("h-full w-full cursor-pointer", getAppointmentClasses(appointmentOnSlot, customer))}>
+                                    <div className={cn("h-full w-full cursor-pointer p-1", getAppointmentClasses(appointmentOnSlot, customer))}>
                                         <div className="font-semibold leading-tight">{customer?.name}</div>
                                         <div className="opacity-80 leading-tight">{service?.name}</div>
                                          {customer?.plan && customer.plan !== "Nenhum" && (
