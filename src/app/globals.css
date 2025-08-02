@@ -28,6 +28,10 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
+    --plan-premium-gold: 48 96% 58%;
+    --plan-medio-gold: 217 91% 60%;
+    --plan-cabelo-gold: 142 71% 45%;
+    --plan-barba-gold: 262 82% 68%;
     --radius: 0.5rem;
     --sidebar-background: 222.2 47.4% 11.2%; /* Cor azul escuro para a barra lateral */
     --sidebar-foreground: 210 40% 98%;
@@ -64,6 +68,10 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
+    --plan-premium-gold: 48 96% 58%;
+    --plan-medio-gold: 217 91% 60%;
+    --plan-cabelo-gold: 142 71% 45%;
+    --plan-barba-gold: 262 82% 68%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 0 0% 98%;

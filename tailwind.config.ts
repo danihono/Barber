@@ -55,6 +55,22 @@ export default {
           '4': 'hsl(var(--chart-4))',
           '5': 'hsl(var(--chart-5))',
         },
+        'plan-premium-gold': {
+          DEFAULT: 'hsl(var(--plan-premium-gold))',
+          foreground: 'hsl(48 96% 10%)',
+        },
+        'plan-medio-gold': {
+            DEFAULT: 'hsl(var(--plan-medio-gold))',
+            foreground: 'hsl(217 91% 95%)',
+        },
+        'plan-cabelo-gold': {
+            DEFAULT: 'hsl(var(--plan-cabelo-gold))',
+            foreground: 'hsl(142 71% 95%)',
+        },
+        'plan-barba-gold': {
+            DEFAULT: 'hsl(var(--plan-barba-gold))',
+            foreground: 'hsl(262 82% 95%)',
+        },
         sidebar: {
           DEFAULT: 'hsl(var(--sidebar-background))',
           foreground: 'hsl(var(--sidebar-foreground))',

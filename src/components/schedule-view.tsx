@@ -2,7 +2,7 @@
 import * as React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { appointments as initialAppointments, barbers, customers, services, Appointment } from "@/lib/data";
+import { appointments as initialAppointments, barbers, customers, services, Appointment, Customer } from "@/lib/data";
 import { NewAppointmentSheet, AppointmentFormValues } from "./new-appointment-sheet";
 import { EditAppointmentSheet } from "./edit-appointment-sheet";
 import { Badge } from "@/components/ui/badge";
@@ -15,6 +15,21 @@ import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
+const planColors: Record<string, string> = {
+    'PREMIUM GOLD': 'bg-plan-premium-gold/80 border-plan-premium-gold text-plan-premium-gold-foreground',
+    'MEDIO GOLD': 'bg-plan-medio-gold/80 border-plan-medio-gold text-plan-medio-gold-foreground',
+    'CABELO GOLD': 'bg-plan-cabelo-gold/80 border-plan-cabelo-gold text-plan-cabelo-gold-foreground',
+    'PLANO BARBA GOLD': 'bg-plan-barba-gold/80 border-plan-barba-gold text-plan-barba-gold-foreground',
+};
+
+const planLegend = [
+    { name: 'Premium Gold', color: 'bg-plan-premium-gold' },
+    { name: 'Medio Gold', color: 'bg-plan-medio-gold' },
+    { name: 'Cabelo Gold', color: 'bg-plan-cabelo-gold' },
+    { name: 'Barba Gold', color: 'bg-plan-barba-gold' },
+    { name: 'Agendado', color: 'bg-sky-100' },
+];
+
 export function ScheduleView() {
     const [appointments, setAppointments] = React.useState<Appointment[]>(initialAppointments);
     const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(undefined);
@@ -24,14 +39,17 @@ export function ScheduleView() {
     const [selectedAppointment, setSelectedAppointment] = React.useState<Appointment | null>(null);
 
     React.useEffect(() => {
-        setSelectedDate(new Date());
+        if (typeof window !== 'undefined') {
+            setSelectedDate(new Date());
+        }
     }, []);
 
     const timeSlots = Array.from({ length: (20 - 9) * 6 - 2 }, (_, i) => {
         const hour = Math.floor(i / 6) + 9;
         const minute = (i % 6) * 10;
+        if (hour === 19 && minute > 30) return null;
         return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-    });
+    }).filter(Boolean) as string[];
 
     const getAppointment = (date: Date, time: string, barberId: string) => {
         const dateString = format(date, 'yyyy-MM-dd');
@@ -65,16 +83,22 @@ export function ScheduleView() {
         setAppointments(prev => prev.filter(app => app.id !== appointmentId));
     }
 
-    const getAppointmentStatusBadge = (status: Appointment['status']) => {
-        switch (status) {
-            case 'concluido': return 'default';
-            case 'cancelado': return 'destructive';
-            case 'nao_compareceu': return 'destructive';
-            case 'agendado':
-            default:
-                return 'secondary';
+    const getAppointmentClasses = (appointment: Appointment | undefined, customer: Customer | null | undefined) => {
+        if (!appointment || !customer) return '';
+        
+        const planClass = planColors[customer.plan];
+        if (planClass) {
+            return planClass;
         }
-    }
+
+        switch (appointment.status) {
+            case 'agendado': return "bg-sky-100 border-sky-200 text-sky-900";
+            case 'concluido': return "bg-green-100 border-green-200 text-green-900";
+            case 'cancelado': return "bg-red-100 border-red-200 text-red-900";
+            case 'nao_compareceu': return "bg-yellow-100 border-yellow-200 text-yellow-900";
+            default: return '';
+        }
+    };
 
 
     return (
@@ -107,6 +131,14 @@ export function ScheduleView() {
                             </PopoverContent>
                         </Popover>
                     </div>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+                        {planLegend.map(item => (
+                            <div key={item.name} className="flex items-center gap-2">
+                                <div className={cn("h-3 w-3 rounded-full", item.color)} />
+                                <span>{item.name}</span>
+                            </div>
+                        ))}
+                    </div>
                      <NewAppointmentSheet 
                         open={isNewSheetOpen} 
                         onOpenChange={setIsNewSheetOpen} 
@@ -129,6 +161,7 @@ export function ScheduleView() {
                                 </TableHeader>
                                 <TableBody>
                                     {timeSlots.map(time => {
+                                        if (!time) return null;
                                         const isHalfHour = time.endsWith('00') || time.endsWith('30');
                                         return (
                                         <TableRow key={time} className="h-4">
@@ -144,12 +177,7 @@ export function ScheduleView() {
                                                             <div 
                                                                 className={cn(
                                                                     "border text-card-foreground p-2 rounded-lg h-full flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow cursor-pointer m-px",
-                                                                    {
-                                                                        "bg-sky-100 border-sky-200 text-sky-900": appointment.status === 'agendado',
-                                                                        "bg-green-100 border-green-200 text-green-900": appointment.status === 'concluido',
-                                                                        "bg-red-100 border-red-200 text-red-900": appointment.status === 'cancelado',
-                                                                        "bg-yellow-100 border-yellow-200 text-yellow-900": appointment.status === 'nao_compareceu',
-                                                                    }
+                                                                    getAppointmentClasses(appointment, customer)
                                                                 )}
                                                                 onClick={() => handleAppointmentClick(appointment)}
                                                                 style={{ height: `${appointment.duration * 0.8}px` }}
@@ -170,7 +198,7 @@ export function ScheduleView() {
                                                                         </div>
                                                                     )}
                                                                 </div>
-                                                                <Badge variant={getAppointmentStatusBadge(appointment.status)} className="self-start text-xs capitalize">{appointment.status.replace('_', ' ')}</Badge>
+                                                                <span className="self-start text-xs capitalize font-bold">{customer.plan !== "Nenhum" ? customer.plan : appointment.status.replace('_', ' ')}</span>
                                                             </div>
                                                         ) : <div className="h-full cursor-pointer hover:bg-muted/50 rounded-lg m-px"></div>}
                                                     </TableCell>
