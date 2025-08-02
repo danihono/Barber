@@ -27,7 +27,7 @@ const planLegend = [
     { name: 'Medio Gold', color: 'bg-plan-medio-gold' },
     { name: 'Cabelo Gold', color: 'bg-plan-cabelo-gold' },
     { name: 'Barba Gold', color: 'bg-plan-barba-gold' },
-    { name: 'Agendado', color: 'bg-sky-100' },
+    { name: 'Agendado', color: 'bg-sky-400' },
 ];
 
 const SLOT_DURATION_MIN = 10;
@@ -54,8 +54,8 @@ export function ScheduleView() {
         return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
     }).filter(Boolean) as string[];
 
-    const handleSlotClick = (time: string, barberId: string, cell: HTMLTableCellElement | null) => {
-        if (!selectedDate || !cell) return;
+    const handleSlotClick = (time: string, barberId: string) => {
+        if (!selectedDate) return;
 
         const appointmentsOnSlot = getAppointmentsForBarberAndDate(barberId, selectedDate).filter(app => {
             const [appHour, appMinute] = app.time.split(':').map(Number);
@@ -195,7 +195,7 @@ export function ScheduleView() {
                              <TableCell 
                                 key={barber.id}
                                 className="p-0 border hover:bg-muted/50"
-                                onClick={(e) => handleSlotClick(time, barber.id, e.currentTarget)}
+                                onClick={() => handleSlotClick(time, barber.id)}
                             >
                                 <div className="h-4 w-full cursor-pointer"></div>
                              </TableCell>
@@ -255,7 +255,7 @@ export function ScheduleView() {
                         </div>
                     </div>
                 </CardHeader>
-                <CardContent className="flex-1 p-0 sm:p-6 min-h-[400px]">
+                <CardContent className="flex-1 p-0 sm:p-6 min-h-0">
                    <ScrollArea className="h-full w-full max-w-4xl mx-auto" ref={scheduleContainerRef}>
                         <Table className="min-w-full table-fixed border-collapse">
                             <TableHeader>
