@@ -63,8 +63,13 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
         if (selectedServiceId) {
             const service = services.find(s => s.id === selectedServiceId);
             if (service) {
-                form.setValue("duration", service.duration);
-                form.setValue("amountPaid", service.price);
+                // Check if the current duration is different from the service's default before setting
+                if (form.getValues("duration") !== service.duration) {
+                     form.setValue("duration", service.duration);
+                }
+                if (form.getValues("amountPaid") !== service.price) {
+                    form.setValue("amountPaid", service.price);
+                }
             }
         }
     }, [selectedServiceId, form]);
