@@ -31,7 +31,6 @@ const planLegend = [
 ];
 
 const SLOT_DURATION_MIN = 10;
-const SLOT_HEIGHT_REM = 1.25; // h-5 in tailwind
 
 export function ScheduleView() {
     const [appointments, setAppointments] = React.useState<Appointment[]>(initialAppointments);
@@ -55,8 +54,23 @@ export function ScheduleView() {
         return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
     }).filter(Boolean) as string[];
 
-    const handleSlotClick = (time: string, barberId: string) => {
-        if (!selectedDate) return;
+    const handleSlotClick = (time: string, barberId: string, cell: HTMLTableCellElement | null) => {
+        if (!selectedDate || !cell) return;
+
+        const appointmentsOnSlot = getAppointmentsForBarberAndDate(barberId, selectedDate).filter(app => {
+            const [appHour, appMinute] = app.time.split(':').map(Number);
+            const [slotHour, slotMinute] = time.split(':').map(Number);
+            const appStart = appHour * 60 + appMinute;
+            const appEnd = appStart + app.duration;
+            const slotStart = slotHour * 60 + slotMinute;
+            return slotStart >= appStart && slotStart < appEnd;
+        });
+
+        if (appointmentsOnSlot.length > 0) {
+            handleAppointmentClick(appointmentsOnSlot[0]);
+            return;
+        }
+
         setNewAppointmentSlot({
             date: selectedDate,
             time,
@@ -90,17 +104,20 @@ export function ScheduleView() {
     }
 
     const getAppointmentClasses = (appointment: Appointment | undefined, customer: Customer | null | undefined) => {
-        if (!appointment) return '';
+        if (!appointment) return 'bg-transparent';
+        
+        const baseClasses = 'p-1 rounded-md shadow-sm transition-all z-10 overflow-hidden text-xs text-white'
+        
         if (customer && customer.plan && customer.plan !== 'Nenhum' && planColors[customer.plan]) {
-            return planColors[customer.plan];
+            return cn(baseClasses, planColors[customer.plan]);
         }
 
         switch (appointment.status) {
-            case 'agendado': return "bg-sky-100 border-sky-200 text-sky-900";
-            case 'concluido': return "bg-green-100 border-green-200 text-green-900";
-            case 'cancelado': return "bg-red-100 border-red-200 text-red-900";
-            case 'nao_compareceu': return "bg-yellow-100 border-yellow-200 text-yellow-900";
-            default: return '';
+            case 'agendado': return cn(baseClasses, "bg-sky-400 border-sky-500");
+            case 'concluido': return cn(baseClasses, "bg-green-500 border-green-600");
+            case 'cancelado': return cn(baseClasses, "bg-red-400 border-red-500");
+            case 'nao_compareceu': return cn(baseClasses, "bg-yellow-400 border-yellow-500");
+            default: return cn(baseClasses, 'bg-gray-200');
         }
     };
     
@@ -110,53 +127,90 @@ export function ScheduleView() {
         return appointments.filter(app => app.barberId === barberId && app.date === dateString);
     }
 
-    const renderAppointment = (appointment: Appointment) => {
-        const customer = customers.find(c => c.id === appointment.customerId);
-        const service = services.find(s => s.id === appointment.serviceId);
-        const [startHour, startMinute] = appointment.time.split(':').map(Number);
-        
-        const topPosition = ((startHour - 9) * 60 + startMinute) / SLOT_DURATION_MIN * SLOT_HEIGHT_REM;
-        const height = (appointment.duration / SLOT_DURATION_MIN) * SLOT_HEIGHT_REM;
+    const renderTimeSlots = () => {
+        const renderedSlots: JSX.Element[] = [];
+        const processedAppointments = new Set<string>();
 
-        return (
-            <div
-                key={appointment.id}
-                className={cn(
-                    "absolute w-full p-2 flex flex-col rounded-lg shadow-sm transition-all z-10 overflow-hidden cursor-pointer",
-                    getAppointmentClasses(appointment, customer)
-                )}
-                style={{
-                    top: `${topPosition}rem`,
-                    height: `${height}rem`,
-                    left: '1px',
-                    right: '1px'
-                }}
-                onClick={() => handleAppointmentClick(appointment)}
-            >
-                <p className="font-semibold text-sm leading-tight">{customer?.name}</p>
-                <p className="text-xs opacity-75 leading-tight">{service?.name}</p>
-                 {customer?.plan && customer.plan !== "Nenhum" && (
-                    <p className="text-xs font-bold opacity-85 mt-1 leading-tight">{customer.plan}</p>
-                )}
-                {appointment.status === 'concluido' && (
-                    <div className="flex items-center text-xs mt-1">
-                        <CheckCircle2 className="w-3 h-3 mr-1" />
-                        <span>Concluído</span>
-                    </div>
-                )}
-                {appointment.status === 'nao_compareceu' && (
-                    <div className="flex items-center text-xs mt-1">
-                        <UserX className="w-3 h-3 mr-1" />
-                        <span>Não Compareceu</span>
-                    </div>
-                )}
-            </div>
-        )
-    }
+        for (const time of timeSlots) {
+            if (!time) continue;
+            const isHalfHour = time.endsWith('00') || time.endsWith('30');
+            renderedSlots.push(
+                <TableRow key={time}>
+                    <TableCell className={cn("font-medium text-muted-foreground text-center", isHalfHour ? "text-sm" : "text-xs opacity-70")}>{time}</TableCell>
+                    {barbers.map(barber => {
+                        const barberAppointments = getAppointmentsForBarberAndDate(barber.id, selectedDate);
+                        const appointmentOnSlot = barberAppointments.find(app => app.time === time);
+
+                        if (appointmentOnSlot && !processedAppointments.has(appointmentOnSlot.id)) {
+                            processedAppointments.add(appointmentOnSlot.id);
+                            const customer = customers.find(c => c.id === appointmentOnSlot.customerId);
+                            const service = services.find(s => s.id === appointmentOnSlot.serviceId);
+                            const rowSpan = Math.ceil(appointmentOnSlot.duration / SLOT_DURATION_MIN);
+
+                            return (
+                                <TableCell 
+                                    key={barber.id} 
+                                    className="p-0 align-top border" 
+                                    rowSpan={rowSpan}
+                                    onClick={() => handleAppointmentClick(appointmentOnSlot)}
+                                >
+                                    <div className={cn("h-full w-full cursor-pointer", getAppointmentClasses(appointmentOnSlot, customer))}>
+                                        <div className="font-semibold leading-tight">{customer?.name}</div>
+                                        <div className="opacity-80 leading-tight">{service?.name}</div>
+                                         {customer?.plan && customer.plan !== "Nenhum" && (
+                                            <div className="font-bold opacity-85 mt-1 leading-tight">{customer.plan}</div>
+                                        )}
+                                        {appointmentOnSlot.status === 'concluido' && (
+                                            <div className="flex items-center mt-1">
+                                                <CheckCircle2 className="w-3 h-3 mr-1" />
+                                                <span>Concluído</span>
+                                            </div>
+                                        )}
+                                        {appointmentOnSlot.status === 'nao_compareceu' && (
+                                            <div className="flex items-center mt-1">
+                                                <UserX className="w-3 h-3 mr-1" />
+                                                <span>Faltou</span>
+                                            </div>
+                                        )}
+                                    </div>
+                                </TableCell>
+                            );
+                        }
+
+                        // Check if current slot is within another appointment
+                        const isSlotCovered = barberAppointments.some(app => {
+                            const [startHour, startMinute] = app.time.split(':').map(Number);
+                            const [currentHour, currentMinute] = time.split(':').map(Number);
+                            const appStartTime = startHour * 60 + startMinute;
+                            const appEndTime = appStartTime + app.duration;
+                            const currentTime = currentHour * 60 + currentMinute;
+                            return currentTime > appStartTime && currentTime < appEndTime;
+                        });
+
+                        if (isSlotCovered) {
+                            return null; // Don't render a cell, it's covered by rowSpan
+                        }
+
+                        return (
+                             <TableCell 
+                                key={barber.id}
+                                className="p-0 border hover:bg-muted/50"
+                                onClick={(e) => handleSlotClick(time, barber.id, e.currentTarget)}
+                            >
+                                <div className="h-4 w-full cursor-pointer"></div>
+                             </TableCell>
+                        );
+                    })}
+                </TableRow>
+            );
+        }
+        return renderedSlots;
+    };
+
 
     return (
         <>
-            <Card className="shadow-lg h-full flex flex-col">
+            <Card className="h-full flex flex-col">
                 <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center sm:justify-between gap-4">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                         <CardTitle className="font-headline">Agenda do Dia</CardTitle>
@@ -199,54 +253,23 @@ export function ScheduleView() {
                         onSuccess={handleAddAppointment}
                      />
                 </CardHeader>
-                <CardContent className="flex-grow p-0 sm:p-6 min-h-0">
-                    <ScrollArea className="h-full w-full" ref={scheduleContainerRef}>
-                        <div className="relative">
-                            <Table className="min-w-max table-fixed">
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-24 text-muted-foreground">Hora</TableHead>
-                                        {barbers.map(barber => (
-                                            <TableHead key={barber.id} className="text-center w-72">
-                                                {barber.name}
-                                            </TableHead>
-                                        ))}
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {timeSlots.map(time => {
-                                        if (!time) return null;
-                                        const isHalfHour = time.endsWith('00') || time.endsWith('30');
-                                        return (
-                                        <TableRow key={time} className="h-5">
-                                            <TableCell className={cn("font-medium text-muted-foreground align-top pt-1", isHalfHour ? "text-sm" : "text-xs opacity-70")}>{time}</TableCell>
-                                            {barbers.map(barber => (
-                                                <TableCell 
-                                                    key={barber.id} 
-                                                    className={cn("p-0 align-top border-l relative", (time.endsWith('00')) && "border-b-2 border-dashed")} 
-                                                    onClick={() => handleSlotClick(time, barber.id)}
-                                                >
-                                                    <div className="h-full cursor-pointer hover:bg-muted/50 rounded-sm"></div>
-                                                </TableCell>
-                                            ))}
-                                        </TableRow>
-                                    )})}
-                                </TableBody>
-                            </Table>
-                             <div className="absolute top-[3.0rem] left-0 right-0 bottom-0 pointer-events-none">
-                                <div className="grid grid-cols-[6rem_1fr_1fr_1fr] h-full">
-                                    <div/>
-                                    {barbers.map(barber => {
-                                        const barberAppointments = getAppointmentsForBarberAndDate(barber.id, selectedDate);
-                                        return (
-                                            <div key={barber.id} className="relative border-l">
-                                                {barberAppointments.map(appointment => renderAppointment(appointment))}
-                                            </div>
-                                        )
-                                    })}
-                                </div>
-                            </div>
-                        </div>
+                <CardContent className="flex-1 p-0 sm:p-6 min-h-0">
+                   <ScrollArea className="h-[70vh] w-full" ref={scheduleContainerRef}>
+                        <Table className="min-w-max table-fixed border-collapse">
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-24 text-center">Hora</TableHead>
+                                    {barbers.map(barber => (
+                                        <TableHead key={barber.id} className="text-center w-72">
+                                            {barber.name}
+                                        </TableHead>
+                                    ))}
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {renderTimeSlots()}
+                            </TableBody>
+                        </Table>
                     </ScrollArea>
                 </CardContent>
             </Card>
