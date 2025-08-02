@@ -4,8 +4,9 @@ import { DollarSign, Users, CreditCard, Calendar, BarChart, Gift, UserCheck, Rep
 import { DashboardStatCard } from "@/components/dashboard-stat-card";
 import { DashboardListCard, DashboardListItem } from "@/components/dashboard-list-card";
 import { DashboardChartCard } from "@/components/dashboard-chart-card";
-import { customers, appointments, services } from "@/lib/data";
-import { subDays, isBefore, parse } from 'date-fns';
+import { customers, appointments, services, barbers, contracts } from "@/lib/data";
+import { subDays, isBefore, parse, startOfWeek, endOfWeek, isWithinInterval, format, getMonth, getYear, addMonths, differenceInDays } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 
 const originData = [
   { name: 'App', value: 450, fill: 'hsl(var(--chart-1))' },
@@ -13,44 +14,84 @@ const originData = [
   { name: 'Outros', value: 100, fill: 'hsl(var(--chart-3))' },
 ];
 
-const revenueData = [
-  { month: 'Jan', revenue: 4200 },
-  { month: 'Fev', revenue: 4800 },
-  { month: 'Mar', revenue: 5500 },
-  { month: 'Abr', revenue: 5300 },
-  { month: 'Mai', revenue: 6200 },
-  { month: 'Jun', revenue: 7100 },
-];
-
-
 export default function DashboardPage() {
-    const topCustomers: DashboardListItem[] = [
-        { id: "1", primary: "Bruno Mascia", secondary: "R$ 1,250.00" },
-        { id: "2", primary: "Caio Graciolli", secondary: "R$ 1,180.00" },
-        { id: "3", primary: "Cláudio Botelho", secondary: "R$ 950.00" },
-        { id: "4", primary: "Daniel Terra", secondary: "R$ 870.00" },
-        { id: "5", primary: "Davi Panicati", secondary: "R$ 820.00" },
-    ];
-    
-    const birthdays: DashboardListItem[] = [
-        { id: "1", primary: "Fernando Sanino", secondary: "2 de Junho" },
-        { id: "2", primary: "Arthur Dias", secondary: "5 de Junho" },
-        { id: "3", primary: "Ana Vendimiatti", secondary: "7 de Junho" },
-    ];
+    // --- DYNAMIC CALCULATIONS ---
 
-    const incompletePayments: DashboardListItem[] = [
-        { id: "1", primary: "Eduardo Diniz", secondary: "R$ 45.00 pendente" },
-        { id: "2", primary: "Gabriel Leal", secondary: "R$ 30.00 pendente" },
-    ];
+    // OPERATIONAL TAB
+    const activeProfessionals = barbers.length.toString();
+    const openComandas = appointments.filter(a => a.status === 'agendado').length.toString();
+    const activeCustomersCount = customers.filter(c => c.plan !== 'Nenhum' || (c.lastVisit && differenceInDays(new Date(), parse(c.lastVisit, 'yyyy-MM-dd', new Date())) <= 90)).length.toString();
+    const expiringContracts = contracts.filter(c => {
+        try {
+            const transactionDate = parse(c.transactionDate, "yyyy-MM-dd", new Date());
+            const expirationDate = addMonths(transactionDate, 12); // Assuming yearly contracts for now
+            return differenceInDays(expirationDate, new Date()) <= 30 && differenceInDays(expirationDate, new Date()) > 0;
+        } catch (e) { return false; }
+    }).length.toString();
+
+    // DYNAMIC LISTS
+    const customerSpending = customers.map(customer => {
+        const servicesTotal = appointments
+            .filter(a => a.customerId === customer.id && a.status === 'concluido' && a.amountPaid)
+            .reduce((sum, a) => sum + (a.amountPaid ?? 0), 0);
+        const contractsTotal = contracts
+            .filter(c => c.customerId === customer.id && c.status === 'Ativa')
+            .reduce((sum, c) => sum + c.price, 0); // Assuming monthly price for simplicity
+        return {
+            id: customer.id,
+            name: customer.name,
+            total: servicesTotal + contractsTotal,
+        };
+    }).sort((a, b) => b.total - a.total);
+
+    const topCustomers: DashboardListItem[] = customerSpending.slice(0, 5).map(c => ({
+        id: c.id,
+        primary: c.name,
+        secondary: new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(c.total)
+    }));
+
+    const today = new Date();
+    const startOfThisWeek = startOfWeek(today, { locale: ptBR });
+    const endOfThisWeek = endOfWeek(today, { locale: ptBR });
     
+    const weeklyBirthdays: DashboardListItem[] = customers
+        .filter(c => {
+            if (!c.birthDate) return false;
+            try {
+                const birthDate = parse(c.birthDate, 'dd/MM/yyyy', new Date());
+                birthDate.setFullYear(today.getFullYear()); // Set to current year to compare
+                return isWithinInterval(birthDate, { start: startOfThisWeek, end: endOfThisWeek });
+            } catch {
+                return false;
+            }
+        })
+        .map(c => ({
+            id: c.id,
+            primary: c.name,
+            secondary: c.birthDate ? format(parse(c.birthDate, 'dd/MM/yyyy', new Date()), "d 'de' MMMM", { locale: ptBR }) : ''
+        })).slice(0, 5);
+        
+    const incompletePayments: DashboardListItem[] = appointments
+        .filter(a => a.status === 'concluido' && !a.amountPaid)
+        .map(a => {
+            const customer = customers.find(c => c.id === a.customerId);
+            const service = services.find(s => s.id === a.serviceId);
+            return {
+                id: a.id,
+                primary: customer?.name || 'Cliente desconhecido',
+                secondary: `R$ ${service?.price.toFixed(2) ?? '0.00'} pendente`
+            }
+        }).slice(0, 5);
+
     const twentyDaysAgo = subDays(new Date(), 20);
-
     const repurchaseCustomers = customers.filter(customer => {
         if (customer.plan !== "Nenhum" || !customer.lastVisit) {
             return false;
         }
-        const lastVisitDate = parse(customer.lastVisit, 'yyyy-MM-dd', new Date());
-        return isBefore(lastVisitDate, twentyDaysAgo);
+        try {
+            const lastVisitDate = parse(customer.lastVisit, 'yyyy-MM-dd', new Date());
+            return isBefore(lastVisitDate, twentyDaysAgo);
+        } catch { return false; }
     });
 
     const repurchaseItems: DashboardListItem[] = repurchaseCustomers.map(customer => {
@@ -64,8 +105,70 @@ export default function DashboardPage() {
             primary: customer.name,
             secondary: `Último serviço: ${lastService?.name || 'Não informado'}. Convidar para voltar!`
         };
+    }).slice(0, 5);
+    
+    // STRATEGIC TAB
+    const activePlans = contracts.filter(c => c.status === 'Ativa').length.toString();
+    
+    const now = new Date();
+    const currentMonth = getMonth(now);
+    const currentYear = getYear(now);
+    const lastMonth = getMonth(addMonths(now, -1));
+    const lastMonthYear = getYear(addMonths(now, -1));
+
+    const salesThisMonth = contracts.filter(c => {
+      try {
+        const date = parse(c.transactionDate, 'yyyy-MM-dd', new Date());
+        return getMonth(date) === currentMonth && getYear(date) === currentYear;
+      } catch { return false; }
+    }).length;
+
+    const salesLastMonth = contracts.filter(c => {
+      try {
+        const date = parse(c.transactionDate, 'yyyy-MM-dd', new Date());
+        return getMonth(date) === lastMonth && getYear(date) === lastMonthYear;
+      } catch { return false; }
+    }).length;
+
+    const salesPercentageChange = salesLastMonth > 0 ? (((salesThisMonth - salesLastMonth) / salesLastMonth) * 100).toFixed(1) : (salesThisMonth > 0 ? 100 : 0);
+    const salesDescription = `${salesPercentageChange >= 0 ? '+' : ''}${salesPercentageChange}% vs. mês anterior`;
+
+    const monthlyRevenue = contracts
+        .filter(c => c.status === 'Ativa')
+        .reduce((sum, c) => sum + c.price, 0);
+
+    const revenueData = Array.from({ length: 6 }).map((_, i) => {
+        const date = addMonths(now, -5 + i);
+        const month = getMonth(date);
+        const year = getYear(date);
+        
+        const revenue = contracts.filter(c => {
+            try {
+                const tDate = parse(c.transactionDate, 'yyyy-MM-dd', new Date());
+                // This logic assumes contract is active and contributes to revenue every month after start
+                // A more complex logic would be needed for real-world scenarios
+                return tDate <= date;
+            } catch { return false; }
+        }).reduce((sum, c) => sum + c.price, 0);
+
+        return {
+            month: format(date, 'MMM', { locale: ptBR }),
+            revenue: revenue,
+        };
     });
 
+    const yearlyRevenue = contracts.reduce((sum, c) => {
+      try {
+        const date = parse(c.transactionDate, 'yyyy-MM-dd', new Date());
+        if (getYear(date) === currentYear) {
+          // This is a simplification. Real calculation would depend on contract duration and start date.
+          return sum + (c.price * (12 - getMonth(date)));
+        }
+        return sum;
+      } catch { return sum; }
+    }, 0);
+    
+    const totalRevenue = contracts.reduce((sum, contract) => sum + contract.price, 0); // Highly simplified
 
     return (
         <div className="p-4 sm:p-6 lg:p-8">
@@ -81,25 +184,25 @@ export default function DashboardPage() {
                     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                          <DashboardStatCard
                             title="Profissionais Ativos"
-                            value="3"
+                            value={activeProfessionals}
                             icon={Briefcase}
                             description="Profissionais na equipe"
                         />
                          <DashboardStatCard
                             title="Comandas Abertas"
-                            value="8"
+                            value={openComandas}
                             icon={ShoppingCart}
-                            description="+3 nas últimas 24h"
+                            description="Agendamentos pendentes"
                         />
                          <DashboardStatCard
                             title="Clientes Ativos"
-                            value="23"
+                            value={activeCustomersCount}
                             icon={Users2}
-                            description="+5 esta semana"
+                            description="Com plano ou visita recente"
                         />
                         <DashboardStatCard
                             title="Contratos a Vencer"
-                            value="4"
+                            value={expiringContracts}
                             icon={AlertTriangle}
                             description="Próximos 30 dias"
                         />
@@ -107,7 +210,7 @@ export default function DashboardPage() {
                      <div className="grid gap-6 mt-6 md:grid-cols-2 lg:grid-cols-3">
                         <DashboardChartCard title="Origem de Agendamentos" chartType="pie" chartData={originData} />
                         <DashboardListCard title="Clientes que Mais Compram" items={topCustomers} icon={UserCheck} />
-                        <DashboardListCard title="Aniversariantes da Semana" items={birthdays} icon={Gift} />
+                        <DashboardListCard title="Aniversariantes da Semana" items={weeklyBirthdays} icon={Gift} />
                         <DashboardListCard title="Clientes com Pagamento Incompleto" items={incompletePayments} icon={DollarSign} />
                         <DashboardListCard title="Clientes para Recompra" items={repurchaseItems} icon={Repeat} />
                         <Card>
@@ -125,27 +228,27 @@ export default function DashboardPage() {
                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                         <DashboardStatCard
                             title="Planos Ativos"
-                            value="87"
+                            value={activePlans}
                             icon={Package}
                             description="Total de assinantes"
                         />
                         <DashboardStatCard
                             title="Vendas no Mês"
-                            value="12"
+                            value={salesThisMonth.toString()}
                             icon={TrendingUp}
-                            description="+5.2% vs. mês anterior"
+                            description={salesDescription}
                         />
                         <DashboardStatCard
                             title="Cancelados no Mês"
-                            value="3"
+                            value="0" // Placeholder
                             icon={TrendingDown}
-                            description="-1.8% vs. mês anterior"
+                            description="Nenhum cancelamento este mês"
                         />
                          <DashboardStatCard
                             title="Faturamento Mensal"
-                            value="R$ 7.100,00"
+                            value={new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(monthlyRevenue)}
                             icon={DollarSign}
-                            description="Mês atual"
+                            description="Receita recorrente"
                         />
                    </div>
                    <div className="grid gap-6 mt-6 md:grid-cols-2 lg:grid-cols-3">
@@ -165,8 +268,8 @@ export default function DashboardPage() {
                                 </CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="text-3xl font-bold">R$ 58.450,00</p>
-                                <p className="text-xs text-muted-foreground">+18% vs. ano anterior</p>
+                                <p className="text-3xl font-bold">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(yearlyRevenue)}</p>
+                                <p className="text-xs text-muted-foreground">Ano corrente (simplificado)</p>
                             </CardContent>
                         </Card>
                          <Card>
@@ -177,8 +280,8 @@ export default function DashboardPage() {
                                 </CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="text-3xl font-bold">R$ 234.980,00</p>
-                                <p className="text-xs text-muted-foreground">Desde o início</p>
+                                <p className="text-3xl font-bold">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(totalRevenue)}</p>
+                                <p className="text-xs text-muted-foreground">Desde o início (simplificado)</p>
                             </CardContent>
                         </Card>
                    </div>
