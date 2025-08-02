@@ -199,7 +199,7 @@ export function ScheduleView() {
                                                     <TableCell key={barber.id} className={cn("p-0 m-0 align-top border-l relative", (time.endsWith('00')) && "border-b-2 border-dashed")} rowSpan={durationInSlots}>
                                                         <div 
                                                             className={cn(
-                                                                "absolute inset-0 border text-card-foreground p-2 rounded-lg flex flex-col justify-start shadow-sm transition-shadow z-10 overflow-hidden cursor-pointer",
+                                                                "absolute inset-0 border p-2 rounded-lg flex flex-col justify-start shadow-sm transition-shadow z-10 overflow-hidden cursor-pointer",
                                                                 "hover:shadow-md",
                                                                 getAppointmentClasses(appointment, customer)
                                                             )}
