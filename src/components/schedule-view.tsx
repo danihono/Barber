@@ -7,7 +7,7 @@ import { NewAppointmentSheet, AppointmentFormValues } from "./new-appointment-sh
 import { EditAppointmentSheet } from "./edit-appointment-sheet";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Calendar as CalendarIcon, CheckCircle2, UserX, GripVertical } from "lucide-react";
+import { Calendar as CalendarIcon, CheckCircle2, UserX } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { format, addMinutes, setHours, setMinutes } from "date-fns";
@@ -53,7 +53,7 @@ export function ScheduleView() {
     const timeSlots = Array.from({ length: (20 - 9) * 6 }, (_, i) => {
         const hour = Math.floor(i / 6) + 9;
         const minute = (i % 6) * 10;
-        if (hour > 19 || (hour === 19 && minute > 30)) return null;
+        if (hour >= 20 || (hour === 19 && minute > 30)) return null;
         return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
     }).filter(Boolean) as string[];
     
@@ -323,7 +323,7 @@ export function ScheduleView() {
                                                                 </div>
                                                             )}
                                                              <div
-                                                                className="absolute bottom-0 left-0 w-full h-2 cursor-ns-resize"
+                                                                className="absolute bottom-0 left-0 w-full h-full cursor-ns-resize"
                                                                 onMouseDown={(e) => handleResizeMouseDown(e, appointment)}
                                                              />
                                                         </div>
