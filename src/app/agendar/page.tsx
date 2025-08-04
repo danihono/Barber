@@ -2,7 +2,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { barbers, services } from "@/lib/data";
+import { barbers, services, customers, Customer } from "@/lib/data";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -13,6 +13,7 @@ import { CalendarIcon, User, Scissors, Clock } from "lucide-react";
 export default function AgendarPage() {
     const [cpf, setCpf] = React.useState("");
     const [isAuthenticated, setIsAuthenticated] = React.useState(false);
+    const [authenticatedCustomer, setAuthenticatedCustomer] = React.useState<Customer | null>(null);
     const [selectedBarber, setSelectedBarber] = React.useState<string | null>(null);
     const [selectedService, setSelectedService] = React.useState<string | null>(null);
     const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(new Date());
@@ -20,6 +21,14 @@ export default function AgendarPage() {
 
     const handleLogin = () => {
         if (cpf) {
+            // In a real application, you would fetch the customer data from your backend.
+            // For this prototype, we'll find the customer in our mock data.
+            // We are finding the first customer with a matching CPF.
+            // If no CPF matches, we can fallback to a generic login for demo purposes.
+            const customer = customers.find(c => c.cpf === cpf) || customers.find(c => !!c.cpf); // Fallback for demo
+            if (customer) {
+                setAuthenticatedCustomer(customer);
+            }
             setIsAuthenticated(true);
         }
     }
@@ -64,7 +73,11 @@ export default function AgendarPage() {
                 ) : (
                     <>
                         <CardHeader className="text-center">
-                            <CardTitle className="text-3xl font-bold">Faça seu Agendamento</CardTitle>
+                             {authenticatedCustomer ? (
+                                <CardTitle className="text-3xl font-bold">Bem-vindo, {authenticatedCustomer.name.split(' ')[0]}!</CardTitle>
+                            ) : (
+                                <CardTitle className="text-3xl font-bold">Faça seu Agendamento</CardTitle>
+                            )}
                             <CardDescription>Siga os passos abaixo para garantir seu horário conosco.</CardDescription>
                         </CardHeader>
                         <CardContent className="p-8 space-y-8">
