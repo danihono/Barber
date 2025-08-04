@@ -23,9 +23,9 @@ export default function AgendarPage() {
 
     const handleLogin = () => {
         if (cpf) {
-            // In a real application, you would fetch the customer data from your backend.
-            // For this prototype, we'll find the customer in our mock data.
-            const customer = customers.find(c => c.cpf === cpf);
+            const cleanInputCpf = cpf.replace(/\D/g, '');
+            const customer = customers.find(c => c.cpf && c.cpf.replace(/\D/g, '') === cleanInputCpf);
+            
             if (customer) {
                 setAuthenticatedCustomer(customer);
                 setIsAuthenticated(true);
