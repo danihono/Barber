@@ -8,9 +8,11 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 import { CalendarIcon, User, Scissors, Clock } from "lucide-react";
 
 export default function AgendarPage() {
+    const { toast } = useToast();
     const [cpf, setCpf] = React.useState("");
     const [isAuthenticated, setIsAuthenticated] = React.useState(false);
     const [authenticatedCustomer, setAuthenticatedCustomer] = React.useState<Customer | null>(null);
@@ -23,13 +25,17 @@ export default function AgendarPage() {
         if (cpf) {
             // In a real application, you would fetch the customer data from your backend.
             // For this prototype, we'll find the customer in our mock data.
-            // We are finding the first customer with a matching CPF.
-            // If no CPF matches, we can fallback to a generic login for demo purposes.
-            const customer = customers.find(c => c.cpf === cpf) || customers.find(c => !!c.cpf); // Fallback for demo
+            const customer = customers.find(c => c.cpf === cpf);
             if (customer) {
                 setAuthenticatedCustomer(customer);
+                setIsAuthenticated(true);
+            } else {
+                toast({
+                    variant: "destructive",
+                    title: "CPF não encontrado",
+                    description: "Não encontramos um cliente com o CPF fornecido. Verifique o número e tente novamente.",
+                })
             }
-            setIsAuthenticated(true);
         }
     }
 
