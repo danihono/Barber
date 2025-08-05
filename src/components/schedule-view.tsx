@@ -1,7 +1,7 @@
 "use client"
 import * as React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { appointments as initialAppointments, barbers, customers, services, Appointment, Customer } from "@/lib/data";
+import { appointments as initialAppointments, barbers, customers, services, Appointment, Customer, addAppointment } from "@/lib/data";
 import { NewAppointmentSheet, AppointmentFormValues } from "./new-appointment-sheet";
 import { EditAppointmentSheet, EditAppointmentFormValues } from "./edit-appointment-sheet";
 import { BlockTimeSheet, BlockTimeFormValues } from "./block-time-sheet"; // Import BlockTimeSheet
@@ -102,7 +102,8 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
             serviceId: isBlock ? 'blocked' : data.serviceId,
         };
         
-        setAppointments(prev => [...prev, newAppointment]);
+        addAppointment(newAppointment);
+        setAppointments(prev => [...prev, newAppointment]); // Also update local state for immediate feedback
         setIsNewSheetOpen(false);
         setIsBlockSheetOpen(false);
     }
@@ -347,5 +348,3 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         </>
     );
 }
-
-    
