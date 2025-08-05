@@ -89,15 +89,19 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
     }
     
     const handleAddAppointment = (data: AppointmentFormValues | BlockTimeFormValues) => {
+        const isBlock = 'status' in data && data.status === 'bloqueado';
+    
         const newAppointment: Appointment = {
             id: `app-${Date.now()}`,
-            ...data,
             date: format(data.date, 'yyyy-MM-dd'),
-            status: 'status' in data ? data.status : 'agendado', // Type guard
-            // Handle optional fields for blocked appointments
-            customerId: 'customerId' in data ? data.customerId : 'blocked', 
-            serviceId: 'serviceId' in data ? data.serviceId : 'blocked',
+            time: data.time,
+            barberId: data.barberId,
+            duration: data.duration,
+            status: isBlock ? 'bloqueado' : 'agendado',
+            customerId: isBlock ? 'blocked' : data.customerId,
+            serviceId: isBlock ? 'blocked' : data.serviceId,
         };
+        
         setAppointments(prev => [...prev, newAppointment]);
         setIsNewSheetOpen(false);
         setIsBlockSheetOpen(false);
@@ -343,3 +347,5 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         </>
     );
 }
+
+    
