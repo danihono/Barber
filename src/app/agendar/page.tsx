@@ -55,6 +55,9 @@ export default function AgendarPage() {
         if (name === 'Raimundo') {
             return "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_ck9y31pk7/users/user_ckh4u8p0j/ca389c8a-ec8d-4a1e-841f-1335a1219b13.png";
         }
+        if (name === 'Eduardo') {
+            return "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_ck9y31pk7/users/user_ckh4u8p0j/d6302568-15aa-4921-b0e6-12a86566d8b2.png";
+        }
         return `https://placehold.co/100x100.png`;
     }
 
