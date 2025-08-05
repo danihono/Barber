@@ -50,13 +50,13 @@ export default function AgendarPage() {
 
     const getBarberImage = (name: string) => {
         if (name === 'Everton') {
-            return "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_ck9y31pk7/users/user_ckh4u8p0j/29a39acb-07b9-4f7f-8561-125032a3922f.png";
+            return "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_cltjq1n5u/users/user_cltjq1n63/1f313afc-8438-4b55-827c-411a7ef32095.png";
         }
         if (name === 'Raimundo') {
-            return "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_ck9y31pk7/users/user_ckh4u8p0j/ca389c8a-ec8d-4a1e-841f-1335a1219b13.png";
+            return "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_cltjq1n5u/users/user_cltjq1n63/f5b2484a-c0b7-4148-9366-e8581a646549.png";
         }
         if (name === 'Eduardo') {
-            return "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_ck9y31pk7/users/user_ckh4u8p0j/d6302568-15aa-4921-b0e6-12a86566d8b2.png";
+            return "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_cltjq1n5u/users/user_cltjq1n63/058e5e54-533a-442a-99e7-56e3de325797.png";
         }
         return `https://placehold.co/100x100.png`;
     }
