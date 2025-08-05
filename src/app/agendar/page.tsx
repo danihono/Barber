@@ -49,14 +49,15 @@ export default function AgendarPage() {
     const isBookingComplete = selectedService && selectedDate && selectedBarber && selectedTime;
 
     const getBarberImage = (name: string) => {
+        // Using placehold.co for reliable placeholders
         if (name === 'Everton') {
-            return "/barbers/everton.png";
+            return "https://placehold.co/100x100.png";
         }
         if (name === 'Raimundo') {
-            return "/barbers/raimundo.png";
+            return "https://placehold.co/100x100.png";
         }
         if (name === 'Eduardo') {
-            return "/barbers/eduardo.png";
+            return "https://placehold.co/100x100.png";
         }
         return `https://placehold.co/100x100.png`;
     }
