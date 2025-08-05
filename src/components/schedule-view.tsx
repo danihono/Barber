@@ -4,9 +4,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { appointments as initialAppointments, barbers, customers, services, Appointment, Customer } from "@/lib/data";
 import { NewAppointmentSheet, AppointmentFormValues } from "./new-appointment-sheet";
 import { EditAppointmentSheet, EditAppointmentFormValues } from "./edit-appointment-sheet";
+import { BlockTimeSheet, BlockTimeFormValues } from "./block-time-sheet"; // Import BlockTimeSheet
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Calendar as CalendarIcon, CheckCircle2, UserX } from "lucide-react";
+import { Calendar as CalendarIcon, CheckCircle2, UserX, Lock } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { format, parseISO } from "date-fns";
@@ -28,20 +29,27 @@ const planLegend = [
     { name: 'Barba Gold', color: 'bg-plan-barba-gold' },
     { name: 'Agendado', color: 'bg-sky-400' },
     { name: 'Concluído', color: 'bg-gray-400' },
+    { name: 'Bloqueado', color: 'bg-destructive' },
 ];
 
 const SLOT_DURATION_MIN = 10;
-const SLOT_HEIGHT_PX = 20; 
+const SLOT_HEIGHT_PX = 20;
 
-export function ScheduleView() {
+type ScheduleViewProps = {
+    viewMode?: 'admin' | 'barber';
+    barberId?: string | null;
+}
+
+export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleViewProps) {
     const [appointments, setAppointments] = React.useState<Appointment[]>(initialAppointments);
     const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(undefined);
     const [isNewSheetOpen, setIsNewSheetOpen] = React.useState(false);
     const [isEditSheetOpen, setIsEditSheetOpen] = React.useState(false);
+    const [isBlockSheetOpen, setIsBlockSheetOpen] = React.useState(false);
     const [newAppointmentSlot, setNewAppointmentSlot] = React.useState<Partial<AppointmentFormValues> | null>(null);
+    const [blockTimeSlot, setBlockTimeSlot] = React.useState<Partial<BlockTimeFormValues> | null>(null);
     const [selectedAppointment, setSelectedAppointment] = React.useState<Appointment | null>(null);
-    const scheduleContainerRef = React.useRef<HTMLDivElement>(null);
-
+    
     React.useEffect(() => {
         if (typeof window !== 'undefined') {
             setSelectedDate(new Date());
@@ -55,15 +63,24 @@ export function ScheduleView() {
         return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
     }).filter(Boolean) as string[];
 
-    const handleSlotClick = (time: string, barberId: string) => {
+    const handleSlotClick = (time: string, clickedBarberId: string) => {
         if (!selectedDate) return;
 
-        setNewAppointmentSlot({
-            date: selectedDate,
-            time,
-            barberId,
-        });
-        setIsNewSheetOpen(true);
+        if (viewMode === 'barber') {
+             setBlockTimeSlot({
+                date: selectedDate,
+                time: time,
+                barberId: clickedBarberId,
+             });
+             setIsBlockSheetOpen(true);
+        } else {
+            setNewAppointmentSlot({
+                date: selectedDate,
+                time,
+                barberId: clickedBarberId,
+            });
+            setIsNewSheetOpen(true);
+        }
     };
 
     const handleAppointmentClick = (appointment: Appointment) => {
@@ -71,15 +88,19 @@ export function ScheduleView() {
         setIsEditSheetOpen(true);
     }
     
-    const handleAddAppointment = (data: AppointmentFormValues) => {
+    const handleAddAppointment = (data: AppointmentFormValues | BlockTimeFormValues) => {
         const newAppointment: Appointment = {
             id: `app-${Date.now()}`,
             ...data,
             date: format(data.date, 'yyyy-MM-dd'),
-            status: 'agendado'
+            status: 'status' in data ? data.status : 'agendado', // Type guard
+            // Handle optional fields for blocked appointments
+            customerId: 'customerId' in data ? data.customerId : 'blocked', 
+            serviceId: 'serviceId' in data ? data.serviceId : 'blocked',
         };
         setAppointments(prev => [...prev, newAppointment]);
         setIsNewSheetOpen(false);
+        setIsBlockSheetOpen(false);
     }
     
     const handleUpdateAppointment = (updatedData: EditAppointmentFormValues) => {
@@ -106,6 +127,10 @@ export function ScheduleView() {
         if (!appointment) return 'bg-transparent';
         
         const baseClasses = 'absolute p-2 rounded-md shadow-sm transition-all z-10 overflow-hidden text-xs text-white cursor-pointer h-full';
+        
+        if (appointment.status === 'bloqueado') {
+             return cn(baseClasses, "bg-destructive border-destructive/80");
+        }
         
         if (appointment.status === 'concluido') {
             return cn(baseClasses, "bg-gray-400 border-gray-500 opacity-80");
@@ -141,12 +166,14 @@ export function ScheduleView() {
         };
     };
 
+    const displayBarbers = viewMode === 'barber' && barberId ? barbers.filter(b => b.id === barberId) : barbers;
+
     return (
         <>
             <Card className="h-full flex flex-col">
                 <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center sm:justify-between gap-4">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                        <CardTitle className="font-headline">Agenda do Dia</CardTitle>
+                         {viewMode === 'admin' && <CardTitle className="font-headline">Agenda do Dia</CardTitle>}
                         <Popover>
                             <PopoverTrigger asChild>
                                 <Button
@@ -172,12 +199,14 @@ export function ScheduleView() {
                         </Popover>
                     </div>
                      <div className="flex flex-col items-end gap-2">
-                        <NewAppointmentSheet 
-                            open={isNewSheetOpen} 
-                            onOpenChange={setIsNewSheetOpen} 
-                            defaultValues={newAppointmentSlot}
-                            onSuccess={handleAddAppointment}
-                        />
+                        {viewMode === 'admin' && (
+                             <NewAppointmentSheet 
+                                open={isNewSheetOpen} 
+                                onOpenChange={setIsNewSheetOpen} 
+                                defaultValues={newAppointmentSlot}
+                                onSuccess={handleAddAppointment}
+                            />
+                        )}
                          <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-xs mt-2">
                             {planLegend.map(item => (
                                 <div key={item.name} className="flex items-center gap-2">
@@ -190,13 +219,13 @@ export function ScheduleView() {
                 </CardHeader>
                 <CardContent className="flex-1 p-2 sm:p-6 min-h-0">
                    <ScrollArea className="h-full w-full">
-                        <div className="relative grid grid-cols-[auto_repeat(3,1fr)] max-w-4xl mx-auto p-4">
+                        <div className={`relative grid grid-cols-[auto_repeat(${displayBarbers.length},1fr)] max-w-4xl mx-auto p-4`}>
                              <div className="col-start-1 row-start-1 sticky top-0 bg-background z-20">
                                 <div className="h-12 flex items-end justify-center">
                                     <span className="text-sm font-medium text-muted-foreground px-2">Hora</span>
                                 </div>
                             </div>
-                            {barbers.map((barber, index) => (
+                            {displayBarbers.map((barber, index) => (
                                 <div key={barber.id} className={`col-start-${index + 2} row-start-1 sticky top-0 bg-background z-20`}>
                                      <div className="h-12 flex items-end justify-center border-l">
                                         <span className="p-2 text-sm font-medium text-center">{barber.name}</span>
@@ -221,7 +250,7 @@ export function ScheduleView() {
                                 })}
                             </div>
 
-                            {barbers.map((barber, index) => (
+                            {displayBarbers.map((barber, index) => (
                                 <div key={barber.id} className={`col-start-${index + 2} row-start-2 relative border-l`}>
                                     {timeSlots.map((time) => (
                                         <div 
@@ -240,23 +269,30 @@ export function ScheduleView() {
                                                 style={calculateAppointmentStyle(app)}
                                                 onClick={() => handleAppointmentClick(app)}
                                             >
-                                                <div className="font-semibold leading-tight">{customer?.name}</div>
-                                                <div className="opacity-80 leading-tight">{service?.name}</div>
-                                                {customer?.plan && customer.plan !== "Nenhum" && (
-                                                    <div className="font-bold opacity-85 mt-1 leading-tight">{customer.plan}</div>
+                                                {app.status === 'bloqueado' ? (
+                                                    <div className="font-semibold leading-tight flex items-center gap-1"><Lock className="w-3 h-3"/> Bloqueado</div>
+                                                ) : (
+                                                    <>
+                                                        <div className="font-semibold leading-tight">{customer?.name}</div>
+                                                        <div className="opacity-80 leading-tight">{service?.name}</div>
+                                                        {customer?.plan && customer.plan !== "Nenhum" && (
+                                                            <div className="font-bold opacity-85 mt-1 leading-tight">{customer.plan}</div>
+                                                        )}
+                                                        {app.status === 'concluido' && (
+                                                            <div className="flex items-center mt-1">
+                                                                <CheckCircle2 className="w-3 h-3 mr-1" />
+                                                                <span>Concluído</span>
+                                                            </div>
+                                                        )}
+                                                        {app.status === 'nao_compareceu' && (
+                                                            <div className="flex items-center mt-1">
+                                                                <UserX className="w-3 h-3 mr-1" />
+                                                                <span>Faltou</span>
+                                                            </div>
+                                                        )}
+                                                    </>
                                                 )}
-                                                {app.status === 'concluido' && (
-                                                    <div className="flex items-center mt-1">
-                                                        <CheckCircle2 className="w-3 h-3 mr-1" />
-                                                        <span>Concluído</span>
-                                                    </div>
-                                                )}
-                                                {app.status === 'nao_compareceu' && (
-                                                    <div className="flex items-center mt-1">
-                                                        <UserX className="w-3 h-3 mr-1" />
-                                                        <span>Faltou</span>
-                                                    </div>
-                                                )}
+
                                             </div>
                                         )
                                     })}
@@ -275,6 +311,18 @@ export function ScheduleView() {
                     setIsNewSheetOpen(open);
                 }}
                 defaultValues={newAppointmentSlot}
+                onSuccess={handleAddAppointment}
+            />
+
+             <BlockTimeSheet
+                open={isBlockSheetOpen}
+                onOpenChange={(open) => {
+                    if (!open) {
+                        setBlockTimeSlot(null);
+                    }
+                    setIsBlockSheetOpen(open);
+                }}
+                defaultValues={blockTimeSlot}
                 onSuccess={handleAddAppointment}
             />
 

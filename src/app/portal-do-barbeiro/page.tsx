@@ -10,12 +10,18 @@ import { barbers } from "@/lib/data";
 export default function PortalDoBarbeiroPage() {
     const router = useRouter();
     const [barberName, setBarberName] = React.useState<string | null>(null);
+    const [barberId, setBarberId] = React.useState<string | null>(null);
 
     React.useEffect(() => {
         const storedName = localStorage.getItem("barber_name");
         if (storedName) {
             const barber = barbers.find(b => b.name.toLowerCase() === storedName.toLowerCase());
-            setBarberName(barber?.name ?? "Barbeiro");
+            if (barber) {
+                setBarberName(barber.name);
+                setBarberId(barber.id);
+            } else {
+                router.push('/portal-do-barbeiro/login');
+            }
         } else {
             // Redirect to login if no barber is "logged in"
              router.push('/portal-do-barbeiro/login');
@@ -27,7 +33,7 @@ export default function PortalDoBarbeiroPage() {
         router.push('/portal-do-barbeiro/login');
     };
 
-    if (!barberName) {
+    if (!barberName || !barberId) {
         return (
              <div className="flex min-h-screen items-center justify-center">
                 <p>Redirecionando para o login...</p>
@@ -59,8 +65,7 @@ export default function PortalDoBarbeiroPage() {
                         <Ban className="w-6 h-6 text-destructive" />
                     </CardHeader>
                     <CardContent>
-                        <p>Marque seus intervalos ou horários indisponíveis.</p>
-                         <Button className="mt-4 w-full" variant="secondary">Bloquear</Button>
+                        <p>Clique em um horário vago na agenda para bloquear.</p>
                     </CardContent>
                 </Card>
                 <Card className="hover:shadow-lg transition-shadow">
@@ -77,8 +82,7 @@ export default function PortalDoBarbeiroPage() {
 
             <div>
                 <h2 className="text-2xl font-bold mb-4 flex items-center gap-2"><Calendar/> Minha Agenda</h2>
-                {/* We'll pass the logged in barber's ID to a modified ScheduleView later */}
-                <ScheduleView />
+                <ScheduleView viewMode="barber" barberId={barberId} />
             </div>
         </div>
     );

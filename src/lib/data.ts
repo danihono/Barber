@@ -40,7 +40,7 @@ export type Appointment = {
     date: string; // YYYY-MM-DD
     time: string; // HH:mm
     duration: number; // in minutes
-    status: 'agendado' | 'concluido' | 'cancelado' | 'nao_compareceu';
+    status: 'agendado' | 'concluido' | 'cancelado' | 'nao_compareceu' | 'bloqueado';
     amountPaid?: number;
     paymentMethod?: 'dinheiro' | 'cartao_credito' | 'cartao_debito' | 'pix';
 };
@@ -691,3 +691,4 @@ export function addAppointment(appointment: Appointment) {
     
 
     
+
