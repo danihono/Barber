@@ -145,7 +145,7 @@ const links = [
         tooltip: "Links Externos",
         subLinks: [
             { href: '/agendar', label: 'Agendamento (Cliente)', icon: Calendar, tooltip: "Agendamento (Cliente)" },
-            { href: '/portal-do-barbeiro', label: 'Portal (Barbeiro)', icon: User, tooltip: "Portal (Barbeiro)" },
+            { href: '/portal-do-barbeiro/login', label: 'Portal (Barbeiro)', icon: User, tooltip: "Portal (Barbeiro)" },
         ]
     },
     {
@@ -181,6 +181,9 @@ function checkActive(pathname: string, link: any): boolean {
         }
         if (link.href === '/dashboard'){
             return pathname === '/dashboard'
+        }
+        if (link.href === '/portal-do-barbeiro/login'){
+            return pathname.startsWith('/portal-do-barbeiro');
         }
         return true;
     }
@@ -224,7 +227,7 @@ export function MainNav() {
             }
             
             if (isSubmenu) {
-                return (
+                 return (
                      <SidebarMenuSubItem key={uniqueKey}>
                         <SidebarMenuSubButton asChild isActive={pathname === link.href}>
                            <Link href={link.href!}>{link.label}</Link>
