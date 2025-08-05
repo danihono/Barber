@@ -130,7 +130,7 @@ export default function AgendarPage() {
                                                 className="h-auto p-4 flex flex-col gap-2 transition-transform transform hover:scale-105"
                                                 onClick={() => setSelectedBarber(barber.id)}
                                             >
-                                                <Image src={`https://placehold.co/100x100.png`} alt={barber.name} width={80} height={80} className="rounded-full border-2 border-primary" data-ai-hint="man portrait" />
+                                                <Image src={barber.name === 'Everton' ? "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_ck9y31pk7/users/user_ckh4u8p0j/29a39acb-07b9-4f7f-8561-125032a3922f.png" : `https://placehold.co/100x100.png`} alt={barber.name} width={80} height={80} className="rounded-full border-2 border-primary object-cover" data-ai-hint="man portrait" />
                                                 <span className="font-bold text-lg">{barber.name}</span>
                                             </Button>
                                         ))}
