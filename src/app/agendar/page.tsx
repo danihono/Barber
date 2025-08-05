@@ -14,7 +14,7 @@ import { format } from "date-fns";
 
 export default function AgendarPage() {
     const { toast } = useToast();
-    const [cpf, setCpf] = React.useState("");
+    const [loginInput, setLoginInput] = React.useState("");
     const [isAuthenticated, setIsAuthenticated] = React.useState(false);
     const [authenticatedCustomer, setAuthenticatedCustomer] = React.useState<Customer | null>(null);
     const [selectedBarber, setSelectedBarber] = React.useState<string | null>(null);
@@ -23,9 +23,15 @@ export default function AgendarPage() {
     const [selectedTime, setSelectedTime] = React.useState<string | null>(null);
 
     const handleLogin = () => {
-        if (cpf) {
-            const cleanInputCpf = cpf.replace(/\D/g, '');
-            const customer = customers.find(c => c.cpf && c.cpf.replace(/\D/g, '') === cleanInputCpf);
+        if (loginInput) {
+            const cleanInputCpf = loginInput.replace(/\D/g, '');
+            let customer: Customer | undefined;
+            
+            if (cleanInputCpf.length > 0 && !isNaN(Number(cleanInputCpf))) {
+                 customer = customers.find(c => c.cpf && c.cpf.replace(/\D/g, '') === cleanInputCpf);
+            } else {
+                 customer = customers.find(c => c.name.toLowerCase() === loginInput.toLowerCase());
+            }
             
             if (customer) {
                 setAuthenticatedCustomer(customer);
@@ -33,8 +39,8 @@ export default function AgendarPage() {
             } else {
                 toast({
                     variant: "destructive",
-                    title: "CPF não encontrado",
-                    description: "Não encontramos um cliente com o CPF fornecido. Verifique o número e tente novamente.",
+                    title: "Cliente não encontrado",
+                    description: "Não encontramos um cliente com o CPF ou nome fornecido. Verifique os dados e tente novamente.",
                 })
             }
         }
@@ -112,20 +118,20 @@ export default function AgendarPage() {
                     <>
                         <CardHeader className="text-center">
                             <CardTitle className="text-3xl font-bold">Bem-vindo!</CardTitle>
-                            <CardDescription>Para começar, digite seu CPF para identificarmos seu cadastro.</CardDescription>
+                            <CardDescription>Para começar, digite seu CPF ou Nome para identificarmos seu cadastro.</CardDescription>
                         </CardHeader>
                         <CardContent className="flex flex-col items-center gap-4 p-8">
                             <div className="w-full max-w-sm">
-                                <Label htmlFor="cpf" className="sr-only">CPF</Label>
+                                <Label htmlFor="login" className="sr-only">CPF ou Nome</Label>
                                 <Input 
-                                    id="cpf" 
-                                    placeholder="Digite seu CPF" 
-                                    value={cpf} 
-                                    onChange={(e) => setCpf(e.target.value)} 
+                                    id="login" 
+                                    placeholder="Digite seu CPF ou Nome" 
+                                    value={loginInput} 
+                                    onChange={(e) => setLoginInput(e.target.value)} 
                                     className="text-center text-lg"
                                 />
                             </div>
-                            <Button size="lg" onClick={handleLogin} disabled={!cpf}>Entrar e Agendar</Button>
+                            <Button size="lg" onClick={handleLogin} disabled={!loginInput}>Entrar e Agendar</Button>
                         </CardContent>
                     </>
                 ) : (
