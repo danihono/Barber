@@ -2,7 +2,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { barbers, services, customers, Customer } from "@/lib/data";
+import { barbers, services, customers, Customer, addAppointment } from "@/lib/data";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { CalendarIcon, User, Scissors, Clock } from "lucide-react";
+import { format } from "date-fns";
 
 export default function AgendarPage() {
     const { toast } = useToast();
@@ -38,6 +39,44 @@ export default function AgendarPage() {
             }
         }
     }
+
+    const handleBooking = () => {
+        if (isBookingComplete && authenticatedCustomer) {
+            const service = services.find(s => s.id === selectedService);
+            if (!service) return;
+
+            const newAppointment = {
+                id: `app-${Date.now()}`,
+                customerId: authenticatedCustomer.id,
+                barberId: selectedBarber!,
+                serviceId: selectedService!,
+                date: format(selectedDate!, 'yyyy-MM-dd'),
+                time: selectedTime!,
+                duration: service.duration,
+                status: 'agendado' as const,
+            };
+
+            addAppointment(newAppointment);
+
+            toast({
+                title: "Agendamento Confirmado!",
+                description: `Seu horário foi marcado com sucesso para ${format(selectedDate!, 'dd/MM/yyyy')} às ${selectedTime}.`,
+            });
+            
+            // Reset state after booking
+            setSelectedBarber(null);
+            setSelectedService(null);
+            setSelectedDate(new Date());
+            setSelectedTime(null);
+        } else {
+             toast({
+                variant: "destructive",
+                title: "Erro no Agendamento",
+                description: "Por favor, preencha todos os campos para continuar.",
+            })
+        }
+    };
+
 
     const timeSlots = Array.from({ length: (20 - 9) * 2 }, (_, i) => {
         const hour = Math.floor(i / 2) + 9;
@@ -107,7 +146,7 @@ export default function AgendarPage() {
                                     <div className="flex flex-col gap-4">
                                          <div className="space-y-2">
                                             <Label className="font-semibold flex items-center gap-2"><Scissors className="w-4 h-4"/> Selecione o Serviço</Label>
-                                            <Select onValueChange={setSelectedService}>
+                                            <Select onValueChange={setSelectedService} value={selectedService ?? ''}>
                                                 <SelectTrigger className="w-full text-base py-6">
                                                     <SelectValue placeholder="Clique para ver os serviços" />
                                                 </SelectTrigger>
@@ -170,7 +209,7 @@ export default function AgendarPage() {
                             )}
 
                              <div className="mt-8 flex justify-end">
-                                <Button size="lg" disabled={!isBookingComplete}>Confirmar Agendamento</Button>
+                                <Button size="lg" disabled={!isBookingComplete} onClick={handleBooking}>Confirmar Agendamento</Button>
                             </div>
                         </CardContent>
                     </>
@@ -179,3 +218,4 @@ export default function AgendarPage() {
         </div>
     );
 }
+    

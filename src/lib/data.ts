@@ -1,5 +1,4 @@
 
-
 export type Customer = {
     id: string;
     name: string;
@@ -591,7 +590,7 @@ export const customers: Customer[] = [
     { id: '2017753', name: 'Leonardo Moda', email: 'leonardomoda@outlook.com', phone: '(19) 99892-1084', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '20/02/2000', registrationDate: '10/07/2025' },
     { id: '2020924', name: 'Eduardo Paraske', email: 'eduparaske@gmail.com', phone: '(11) 94351-8561', plan: 'Nenhum', nextPayment: '12/07/2025', preferences: [], cpf: 'N/A', birthDate: '01/01/1993', registrationDate: '11/07/2025' },
     { id: '2022882', name: 'Éder Luiz Lima de Sousa', email: 'eder.sousa87@hotmail.com', phone: '(19) 99900-1987', plan: 'CABELO GOLD', nextPayment: '12/07/2025', preferences: [], cpf: '347.197.598-58', address: { street: 'Avenida Dermival Bernardes Siqueira', neighborhood: 'Swiss Park', number: '0', state: 'SP', city: 'Campinas' }, birthDate: '09/01/1987', registrationDate: '11/07/2025' },
-    { id: '2028501', name: 'Igor Fragoso', email: 'igorbarbosafragoso@icloud.com', phone: '(12) 99626-1606', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: '433.862.998-30', address: { street: '', neighborhood: '', number: '', state: 'AC', city: '' }, birthDate: '16/06/2008', registrationDate: '12/07/2025' },
+    { id: '2028501', name: 'Igor Fragoso', email: 'igorbarbosafragoso@icloud.com', phone: '(12) 99626-1606', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: '433.862.998-30', address: { street: '', neighborhood: '', number: '', state: '', city: '' }, birthDate: '16/06/2008', registrationDate: '12/07/2025' },
     { id: '2029899', name: 'Diogenes Ferreira dos Santos Filho', email: 'diogenesfilho131100@gmail.com', phone: '(19) 97152-7276', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: 'N/A', birthDate: '13/11/2010', registrationDate: '13/07/2025' },
     { id: '2035083', name: 'Matheus Pacheco', email: 'Pachecofifa24@gmail.com', phone: '(19) 99264-2683', plan: 'Nenhum', nextPayment: '19/07/2025', preferences: [], cpf: 'N/A', birthDate: '09/01/1995', registrationDate: '15/07/2025' },
     { id: '2035216', name: 'Guiederson Cauduro', email: 'gui.cauduro@yahoo.com.br', phone: '(21) 99560-0845', plan: 'Nenhum', nextPayment: '15/07/2025', preferences: [], cpf: 'N/A', birthDate: '01/01/1989', registrationDate: '15/07/2025' },
@@ -615,31 +614,31 @@ export const customers: Customer[] = [
     { id: '335', name: 'Rafael Gaudenci', email: 'Rafael.gaudenci@gmail.com', phone: '(19) 99188-3624', plan: 'PREMIUM GOLD', nextPayment: '25/02/2025', preferences: [], cpf: '338.150.528-90', birthDate: '21/01/1986', registrationDate: '31/08/2024' },
     { id: '326', name: 'Marlu Felipe Bertan Costa', email: 'Marlucosta@gmail.com', phone: '(19) 99863-8330', plan: 'MEDIO GOLD', nextPayment: '05/02/2025', preferences: [], cpf: '349.666.408-81', birthDate: '28/02/1983', registrationDate: '29/01/2025' },
     { id: '321', name: 'Andre Savioli', email: 'andreluiz.savioli@gmail.com', phone: '(11) 99689-4929', plan: 'MEDIO GOLD', nextPayment: '31/01/2025', preferences: [], cpf: '221.878.158-11', birthDate: '28/07/1981', registrationDate: '31/08/2024' },
-    { id: '318', name: 'Luis Eduardo Marchette Ruiz', email: 'luiseduardo.ruiz@adv.oabsp.org.br', phone: '(11) 99720-7626', plan: 'PREMIUM GOLD', nextPayment: '15/02/2025', preferences: [], cpf: '382.582.068-85', birthDate: '01/05/1989', registrationDate: '31/08/2024' },
-    { id: '317', name: 'Adiel Algusto Vieira', email: 'adiel@adigus.com.br', phone: '(19) 99228-4235', plan: 'PREMIUM GOLD', nextPayment: '22/01/2025', preferences: [], cpf: '383.905.978-02', birthDate: '17/03/1989', registrationDate: '31/08/2024' },
-    { id: '305', name: 'Caio Azzolin', email: 'caioazzolin57@gmail.com', phone: '(19) 99630-4099', plan: 'CABELO GOLD', nextPayment: '20/11/2024', preferences: [], cpf: '497.062.998-66', birthDate: '05/11/2004', registrationDate: '27/11/2024' },
-    { id: '299', name: 'Luis Adriano Silva', email: 'luisadriano.72@gmail.com', phone: '(19) 99105-1789', plan: 'PREMIUM GOLD', nextPayment: '02/11/2024', preferences: [], cpf: '120.617.298-35', address: { street: 'Alameda Niagara', neighborhood: 'Pinheirinho', number: '247', state: 'SP', city: 'Vinhedo' }, birthDate: '10/09/1972', registrationDate: '31/08/2024' },
-    { id: '281', name: 'Raphael Guerra', email: 'RLguerra@vorne.com.br', phone: '(11) 97988-2287', plan: 'PREMIUM GOLD', nextPayment: '17/10/2024', preferences: [], cpf: '316.641.368-51', birthDate: '13/05/1983', registrationDate: '31/08/2024' },
-    { id: '276', name: 'Paulo Victor Gallo', email: 'paulovictorgallo@gmail.com', phone: '(19) 99949-1120', plan: 'PREMIUM GOLD', nextPayment: '20/11/2024', preferences: [], cpf: '121.820.736-12', birthDate: '17/02/1998', registrationDate: '31/08/2024' },
-    { id: '270', name: 'Rafael Assis', email: 'rfassis@icloud.com', phone: '(11) 97500-0353', plan: 'PREMIUM GOLD', nextPayment: '14/09/2024', preferences: [], cpf: '331.349.948-10', birthDate: '03/10/2000', registrationDate: '03/10/2024' },
-    { id: '265', name: 'Romario Regorao Leandro', email: 'romario_negreti@hotmail.com', phone: '(19) 99149-6875', plan: 'PREMIUM GOLD', nextPayment: '14/08/2024', preferences: [], cpf: '378.001.078-09', birthDate: '03/10/2000', registrationDate: '03/10/2024' },
-    { id: '257', name: 'Danilo Galvão', email: 'danilogalvao@me.com', phone: '(19) 99800-7422', plan: 'PLANO BARBA GOLD', nextPayment: '05/07/2024', preferences: [], cpf: '295.141.278-97', birthDate: '12/02/2000', registrationDate: '03/10/2024' },
-    { id: '256', name: 'Joabson de Oliveira Ferreira', email: 'joabsono@gmail.com', phone: '(19) 99228-4492', plan: 'PREMIUM GOLD', nextPayment: '29/06/2024', preferences: [], cpf: '040.027.555-41', birthDate: '02/06/1990', registrationDate: '31/08/2024' },
-    { id: '252', name: 'Joao Guilherme Fetter', email: 'joao.fa01@gmail.com', phone: '(19) 98382-0229', plan: 'PREMIUM GOLD', nextPayment: '13/06/2024', preferences: [], cpf: '443.821.278-23', birthDate: '06/09/2001', registrationDate: '31/08/2024' },
-    { id: '247', name: 'Felipe Lima Alves do Santos', email: 'fe_ads_93@hotmail.com', phone: '(11) 99617-4730', plan: 'PREMIUM GOLD', nextPayment: '06/06/2024', preferences: [], cpf: '397.103.118-83', birthDate: '03/09/1993', registrationDate: '31/08/2024' },
-    { id: '231', name: 'Fernando Sanino', email: 'fernandosanino@gmail.com', phone: '(19) 99441-8880', plan: 'CABELO GOLD', nextPayment: '14/05/2024', preferences: [], cpf: '151.580.898-09', birthDate: '02/06/1972', registrationDate: '20/03/2024' },
-    { id: '194', name: 'Caio Bracalenti', email: 'caio_bracalenti@hotmail.com', phone: '(19) 98333-4734', plan: 'PREMIUM GOLD', nextPayment: '27/03/2024', preferences: [], cpf: '358.006.148-81', birthDate: '04/07/1993', registrationDate: '31/08/2024' },
-    { id: '192', name: 'Carlos Eduardo Prestes Perez', email: 'caieperez13@gmail.com', phone: '(19) 98800-2323', plan: 'CABELO GOLD', nextPayment: '26/03/2024', preferences: [], cpf: '341.558.508-50', birthDate: '12/02/1986', registrationDate: '31/08/2024' },
-    { id: '183', name: 'Lucas Mazzotini', email: 'lucasmazzotini@gmail.com', phone: '(19) 99254-0633', plan: 'CABELO GOLD', nextPayment: '30/07/2025', preferences: [], cpf: '467.510.028-74', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
-    { id: '165', name: 'Caique Peçanha', email: 'caiquecp@outlook.com', phone: '(19) 99691-9333', plan: 'CABELO GOLD', nextPayment: '30/07/2025', preferences: [], cpf: '440.712.878-02', birthDate: '20/04/1995', registrationDate: '31/08/2024' },
-    { id: '162', name: 'Denis Alves Ferreira', email: 'aferreira.denis@gmail.com', phone: '(11) 97761-1786', plan: 'MEDIO GOLD', nextPayment: '24/07/2025', preferences: [], cpf: '015.755.100-81', birthDate: '21/02/1992', registrationDate: '31/08/2024' },
-    { id: '159', name: 'Lucas Renna', email: 'lucasfelixdacostarenna@gmail.com', phone: '(19) 99959-0066', plan: 'PREMIUM GOLD', nextPayment: '25/07/2025', preferences: [], cpf: '420.172.228-79', birthDate: '10/08/1993', registrationDate: '13/09/2024' },
-    { id: '141', name: 'Rodrigo Rotella', email: 'cr.rotella@uol.com.br', phone: '(19) 98126-2993', plan: 'PREMIUM GOLD', nextPayment: '25/07/2025', preferences: [], cpf: '277.448.948-20', birthDate: '28/07/1978', registrationDate: '31/08/2024' },
-    { id: '135', name: 'George nussallah', email: 'Gnussallah@gmail.com', phone: '(19) 99903-0206', plan: 'CABELO GOLD', nextPayment: '25/07/2025', preferences: [], cpf: '454.479.788-82', birthDate: '02/06/1998', registrationDate: '31/08/2024' },
-    { id: '126', name: 'Arthur Ricciotti', email: 'arthurgiardelli@gmail.com', phone: '(19) 99170-6774', plan: 'PREMIUM GOLD', nextPayment: '26/07/2025', preferences: [], cpf: '580.799.358-66', birthDate: '27/01/2003', registrationDate: '31/08/2024' },
-    { id: '111', name: 'Luis Carlos Ruiz', email: 'lucaruiz@uol.com.br', phone: '(19) 99975-8527', plan: 'CABELO GOLD', nextPayment: '26/07/2025', preferences: [], cpf: '329.704.958-80', birthDate: '01/03/1986', registrationDate: '31/08/2024' },
-    { id: '72', name: 'Marcelo de Jesus', email: 'marcelojg@gmail.com', phone: '(19) 98408-8833', plan: 'PREMIUM GOLD', nextPayment: '24/07/2025', preferences: [], cpf: '218.744.078-86', birthDate: '11/03/1980', registrationDate: '31/08/2024' },
-    { id: '65', name: 'Jorge Eduardo Barom Planet', email: 'jorgebarombplanet@hotmail.com', phone: '(19) 99798-0153', plan: 'CABELO GOLD', nextPayment: '05/05/2025', preferences: [], cpf: '220.126.068-06', birthDate: '10/10/2000', registrationDate: '03/10/2024' }
+    { id: '318', name: 'Luis Eduardo Marchette Ruiz', email: 'luiseduardo.ruiz@adv.oabsp.org.br', phone: '(11) 99720-7626', plan: 'PREMIUM GOLD', nextPayment: '2025-02-15', preferences: [], cpf: '382.582.068-85', birthDate: '01/05/1989', registrationDate: '31/08/2024' },
+    { id: '317', name: 'Adiel Algusto Vieira', email: 'adiel@adigus.com.br', phone: '(19) 99228-4235', plan: 'PREMIUM GOLD', nextPayment: '2025-01-22', preferences: [], cpf: '383.905.978-02', birthDate: '17/03/1989', registrationDate: '31/08/2024' },
+    { id: '305', name: 'Caio Azzolin', email: 'caioazzolin57@gmail.com', phone: '(19) 99630-4099', plan: 'CABELO GOLD', nextPayment: '2024-11-20', preferences: [], cpf: '497.062.998-66', birthDate: '05/11/2004', registrationDate: '27/11/2024' },
+    { id: '299', name: 'Luis Adriano Silva', email: 'luisadriano.72@gmail.com', phone: '(19) 99105-1789', plan: 'PREMIUM GOLD', nextPayment: '2024-11-02', preferences: [], cpf: '120.617.298-35', address: { street: 'Alameda Niagara', neighborhood: 'Pinheirinho', number: '247', state: 'SP', city: 'Vinhedo' }, birthDate: '10/09/1972', registrationDate: '31/08/2024' },
+    { id: '281', name: 'Raphael Guerra', email: 'RLguerra@vorne.com.br', phone: '(11) 97988-2287', plan: 'PREMIUM GOLD', nextPayment: '2024-10-17', preferences: [], cpf: '316.641.368-51', birthDate: '13/05/1983', registrationDate: '31/08/2024' },
+    { id: '276', name: 'Paulo Victor Gallo', email: 'paulovictorgallo@gmail.com', phone: '(19) 99949-1120', plan: 'PREMIUM GOLD', nextPayment: '2024-11-20', preferences: [], cpf: '121.820.736-12', birthDate: '17/02/1998', registrationDate: '31/08/2024' },
+    { id: '270', name: 'Rafael Assis', email: 'rfassis@icloud.com', phone: '(11) 97500-0353', plan: 'PREMIUM GOLD', nextPayment: '2024-09-14', preferences: [], cpf: '331.349.948-10', birthDate: '03/10/2000', registrationDate: '03/10/2024' },
+    { id: '265', name: 'Romario Regorao Leandro', email: 'romario_negreti@hotmail.com', phone: '(19) 99149-6875', plan: 'PREMIUM GOLD', nextPayment: '2024-08-14', preferences: [], cpf: '378.001.078-09', birthDate: '03/10/2000', registrationDate: '03/10/2024' },
+    { id: '257', name: 'Danilo Galvão', email: 'danilogalvao@me.com', phone: '(19) 99800-7422', plan: 'PLANO BARBA GOLD', nextPayment: '2024-07-05', preferences: [], cpf: '295.141.278-97', birthDate: '12/02/2000', registrationDate: '03/10/2024' },
+    { id: '256', name: 'Joabson de Oliveira Ferreira', email: 'joabsono@gmail.com', phone: '(19) 99228-4492', plan: 'PREMIUM GOLD', nextPayment: '2024-06-29', preferences: [], cpf: '040.027.555-41', birthDate: '02/06/1990', registrationDate: '31/08/2024' },
+    { id: '252', name: 'Joao Guilherme Fetter', email: 'joao.fa01@gmail.com', phone: '(19) 98382-0229', plan: 'PREMIUM GOLD', nextPayment: '2024-06-13', preferences: [], cpf: '443.821.278-23', birthDate: '06/09/2001', registrationDate: '31/08/2024' },
+    { id: '247', name: 'Felipe Lima Alves do Santos', email: 'fe_ads_93@hotmail.com', phone: '(11) 99617-4730', plan: 'PREMIUM GOLD', nextPayment: '2024-06-06', preferences: [], cpf: '397.103.118-83', birthDate: '03/09/1993', registrationDate: '31/08/2024' },
+    { id: '231', name: 'Fernando Sanino', email: 'fernandosanino@gmail.com', phone: '(19) 99441-8880', plan: 'CABELO GOLD', nextPayment: '2024-05-14', preferences: [], cpf: '151.580.898-09', birthDate: '02/06/1972', registrationDate: '20/03/2024' },
+    { id: '194', name: 'Caio Bracalenti', email: 'caio_bracalenti@hotmail.com', phone: '(19) 98333-4734', plan: 'PREMIUM GOLD', nextPayment: '2024-03-27', preferences: [], cpf: '358.006.148-81', birthDate: '04/07/1993', registrationDate: '31/08/2024' },
+    { id: '192', name: 'Carlos Eduardo Prestes Perez', email: 'caieperez13@gmail.com', phone: '(19) 98800-2323', plan: 'CABELO GOLD', nextPayment: '2024-03-26', preferences: [], cpf: '341.558.508-50', birthDate: '12/02/1986', registrationDate: '31/08/2024' },
+    { id: '183', name: 'Lucas Mazzotini', email: 'lucasmazzotini@gmail.com', phone: '(19) 99254-0633', plan: 'CABELO GOLD', nextPayment: '2025-07-30', preferences: [], cpf: '467.510.028-74', birthDate: '01/01/2000', registrationDate: '20/03/2024' },
+    { id: '165', name: 'Caique Peçanha', email: 'caiquecp@outlook.com', phone: '(19) 99691-9333', plan: 'CABELO GOLD', nextPayment: '2025-07-30', preferences: [], cpf: '440.712.878-02', birthDate: '20/04/1995', registrationDate: '31/08/2024' },
+    { id: '162', name: 'Denis Alves Ferreira', email: 'aferreira.denis@gmail.com', phone: '(11) 97761-1786', plan: 'MEDIO GOLD', nextPayment: '2025-07-24', preferences: [], cpf: '015.755.100-81', birthDate: '21/02/1992', registrationDate: '31/08/2024' },
+    { id: '159', name: 'Lucas Renna', email: 'lucasfelixdacostarenna@gmail.com', phone: '(19) 99959-0066', plan: 'PREMIUM GOLD', nextPayment: '2025-07-25', preferences: [], cpf: '420.172.228-79', birthDate: '10/08/1993', registrationDate: '13/09/2024' },
+    { id: '141', name: 'Rodrigo Rotella', email: 'cr.rotella@uol.com.br', phone: '(19) 98126-2993', plan: 'PREMIUM GOLD', nextPayment: '2025-07-25', preferences: [], cpf: '277.448.948-20', birthDate: '28/07/1978', registrationDate: '31/08/2024' },
+    { id: '135', name: 'George nussallah', email: 'Gnussallah@gmail.com', phone: '(19) 99903-0206', plan: 'CABELO GOLD', nextPayment: '2025-07-25', preferences: [], cpf: '454.479.788-82', birthDate: '02/06/1998', registrationDate: '31/08/2024' },
+    { id: '126', name: 'Arthur Ricciotti', email: 'arthurgiardelli@gmail.com', phone: '(19) 99170-6774', plan: 'PREMIUM GOLD', nextPayment: '2025-07-26', preferences: [], cpf: '580.799.358-66', birthDate: '27/01/2003', registrationDate: '31/08/2024' },
+    { id: '111', name: 'Luis Carlos Ruiz', email: 'lucaruiz@uol.com.br', phone: '(19) 99975-8527', plan: 'CABELO GOLD', nextPayment: '2025-07-26', preferences: [], cpf: '329.704.958-80', birthDate: '01/03/1986', registrationDate: '31/08/2024' },
+    { id: '72', name: 'Marcelo de Jesus', email: 'marcelojg@gmail.com', phone: '(19) 98408-8833', plan: 'PREMIUM GOLD', nextPayment: '2025-07-24', preferences: [], cpf: '218.744.078-86', birthDate: '11/03/1980', registrationDate: '31/08/2024' },
+    { id: '65', name: 'Jorge Eduardo Barom Planet', email: 'jorgebarombplanet@hotmail.com', phone: '(19) 99798-0153', plan: 'CABELO GOLD', nextPayment: '2025-05-05', preferences: [], cpf: '220.126.068-06', birthDate: '10/10/2000', registrationDate: '03/10/2024' }
 ];
 
 export const barbers: Barber[] = [
@@ -777,5 +776,11 @@ export const contracts: Contract[] = [
     { id: '72', customerId: '900484', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2023-06-06', status: 'Ativa' },
     { id: '65', customerId: '1000076', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2023-05-11', status: 'Ativa' }
 ];
+
+export function addAppointment(appointment: Appointment) {
+    appointments.push(appointment);
+}
     
+    
+
     
