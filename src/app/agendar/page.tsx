@@ -50,13 +50,13 @@ export default function AgendarPage() {
 
     const getBarberImage = (name: string) => {
         if (name === 'Everton') {
-            return "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_cltjq1n5u/users/user_cltjq1n63/1f313afc-8438-4b55-827c-411a7ef32095.png";
+            return "/barbers/everton.png";
         }
         if (name === 'Raimundo') {
-            return "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_cltjq1n5u/users/user_cltjq1n63/f5b2484a-c0b7-4148-9366-e8581a646549.png";
+            return "/barbers/raimundo.png";
         }
         if (name === 'Eduardo') {
-            return "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_cltjq1n5u/users/user_cltjq1n63/058e5e54-533a-442a-99e7-56e3de325797.png";
+            return "/barbers/eduardo.png";
         }
         return `https://placehold.co/100x100.png`;
     }
