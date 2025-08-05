@@ -50,13 +50,13 @@ export default function AgendarPage() {
 
     const getBarberImage = (name: string) => {
         if (name === 'Everton') {
-            return "/barbers/everton.png";
+            return "https://i.postimg.cc/F7dVdH4F/kling-20250805-Image-Reference-An-ultra-r-2070-0.png";
         }
         if (name === 'Raimundo') {
-            return "/barbers/raimundo.png";
+            return "https://i.postimg.cc/bdvTPRVt/kling-20250805-Image-Reference-An-ultra-r-2072-0.png";
         }
         if (name === 'Eduardo') {
-            return "/barbers/eduardo.png";
+            return "https://i.postimg.cc/RqbTZn2b/kling-20250805-Image-Reference-An-ultra-2024-0.png";
         }
         return `https://placehold.co/100x100.png`;
     }
