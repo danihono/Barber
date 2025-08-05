@@ -48,6 +48,16 @@ export default function AgendarPage() {
 
     const isBookingComplete = selectedService && selectedDate && selectedBarber && selectedTime;
 
+    const getBarberImage = (name: string) => {
+        if (name === 'Everton') {
+            return "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_ck9y31pk7/users/user_ckh4u8p0j/29a39acb-07b9-4f7f-8561-125032a3922f.png";
+        }
+        if (name === 'Raimundo') {
+            return "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_ck9y31pk7/users/user_ckh4u8p0j/ca389c8a-ec8d-4a1e-841f-1335a1219b13.png";
+        }
+        return `https://placehold.co/100x100.png`;
+    }
+
     return (
         <div className="min-h-screen bg-muted/40 flex flex-col items-center justify-center p-4 antialiased">
             <div className="text-center mb-8">
@@ -130,7 +140,7 @@ export default function AgendarPage() {
                                                 className="h-auto p-4 flex flex-col gap-2 transition-transform transform hover:scale-105"
                                                 onClick={() => setSelectedBarber(barber.id)}
                                             >
-                                                <Image src={barber.name === 'Everton' ? "https://storage.googleapis.com/aip-dev-sec-sandbox-2436f5.appspot.com/public/project_ck9y31pk7/users/user_ckh4u8p0j/29a39acb-07b9-4f7f-8561-125032a3922f.png" : `https://placehold.co/100x100.png`} alt={barber.name} width={80} height={80} className="rounded-full border-2 border-primary object-cover" data-ai-hint="man portrait" />
+                                                <Image src={getBarberImage(barber.name)} alt={barber.name} width={80} height={80} className="rounded-full border-2 border-primary object-cover" data-ai-hint="man portrait" />
                                                 <span className="font-bold text-lg">{barber.name}</span>
                                             </Button>
                                         ))}
