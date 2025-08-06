@@ -1,4 +1,5 @@
 
+
 export type Customer = {
     id: string;
     name: string;
@@ -36,7 +37,7 @@ export type Appointment = {
     id: string;
     customerId: string;
     barberId: string;
-    serviceId: string;
+    serviceIds: string[];
     date: string; // YYYY-MM-DD
     time: string; // HH:mm
     duration: number; // in minutes
@@ -674,14 +675,14 @@ const getDay = (dayOffset: number) => {
 }
 
 export let appointments: Appointment[] = [
-    { id: '101', customerId: '515418', barberId: '1', serviceId: '2', date: getDay(0), time: '09:00', duration: 60, status: 'agendado' },
-    { id: '102', customerId: '515419', barberId: '2', serviceId: '1', date: getDay(0), time: '09:00', duration: 60, status: 'agendado' },
-    { id: '103', customerId: '515420', barberId: '1', serviceId: '2', date: getDay(1), time: '14:00', duration: 45, status: 'agendado' },
-    { id: '104', customerId: '515421', barberId: '3', serviceId: '1', date: getDay(0), time: '10:00', duration: 45, status: 'agendado' },
-    { id: '105', customerId: '515422', barberId: '2', serviceId: '3', date: getDay(0), time: '11:30', duration: 45, status: 'agendado' },
-    { id: '106', customerId: '515426', barberId: '1', serviceId: '6', date: '2024-03-25', time: '16:00', duration: 45, status: 'concluido', amountPaid: 50 },
-    { id: '107', customerId: '515418', barberId: '2', serviceId: '5', date: '2024-04-10', time: '12:00', duration: 15, status: 'concluido', amountPaid: 35 },
-    { id: '108', customerId: '515420', barberId: '3', serviceId: '13', date: '2024-04-12', time: '18:00', duration: 90, status: 'concluido', amountPaid: 150 },
+    { id: '101', customerId: '515418', barberId: '1', serviceIds: ['2'], date: getDay(0), time: '09:00', duration: 60, status: 'agendado' },
+    { id: '102', customerId: '515419', barberId: '2', serviceIds: ['1'], date: getDay(0), time: '09:00', duration: 60, status: 'agendado' },
+    { id: '103', customerId: '515420', barberId: '1', serviceIds: ['2'], date: getDay(1), time: '14:00', duration: 45, status: 'agendado' },
+    { id: '104', customerId: '515421', barberId: '3', serviceIds: ['1'], date: getDay(0), time: '10:00', duration: 45, status: 'agendado' },
+    { id: '105', customerId: '515422', barberId: '2', serviceIds: ['3'], date: getDay(0), time: '11:30', duration: 45, status: 'agendado' },
+    { id: '106', customerId: '515426', barberId: '1', serviceIds: ['6'], date: '2024-03-25', time: '16:00', duration: 45, status: 'concluido', amountPaid: 50 },
+    { id: '107', customerId: '515418', barberId: '2', serviceIds: ['5'], date: '2024-04-10', time: '12:00', duration: 15, status: 'concluido', amountPaid: 35 },
+    { id: '108', customerId: '515420', barberId: '3', serviceIds: ['13'], date: '2024-04-12', time: '18:00', duration: 90, status: 'concluido', amountPaid: 150 },
 ];
 
 export const contracts: Contract[] = [
@@ -764,10 +765,16 @@ export const contracts: Contract[] = [
 ];
 
 
-export function addAppointment(appointment: Omit<Appointment, 'id'>) {
+export function addAppointment(appointment: Omit<Appointment, 'id' | 'duration' | 'amountPaid'> & { serviceIds: string[] }) {
+    const servicesDetails = appointment.serviceIds.map(id => services.find(s => s.id === id)).filter(Boolean) as Service[];
+    const duration = servicesDetails.reduce((acc, service) => acc + service.duration, 0);
+    const amountPaid = servicesDetails.reduce((acc, service) => acc + service.price, 0);
+
     const newAppointment: Appointment = {
         id: `app-${Date.now()}-${Math.random()}`,
         ...appointment,
+        duration,
+        amountPaid
     };
     appointments.push(newAppointment);
     return newAppointment;
@@ -776,6 +783,7 @@ export function addAppointment(appointment: Omit<Appointment, 'id'>) {
     
 
     
+
 
 
 
