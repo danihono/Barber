@@ -103,6 +103,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         };
         
         addAppointment(newAppointment);
+        // Force re-render by creating a new array
         setAppointments(prev => [...prev, newAppointment]);
         setIsNewSheetOpen(false);
         setIsBlockSheetOpen(false);
@@ -239,11 +240,11 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                             ))}
 
                             <div className="col-start-1 row-start-2 -mt-3">
-                                {timeSlots.map((time, index) => {
+                                {timeSlots.map((time) => {
                                     if (!time) return null;
                                     const isHalfHour = time.endsWith('00') || time.endsWith('30');
                                     
-                                    if (isHalfHour && index % 3 === 0) {
+                                    if (isHalfHour) {
                                         return (
                                             <div key={time} className="relative flex justify-end items-start" style={{ height: `${SLOT_HEIGHT_PX * 3}px`}}>
                                                 <span className="text-xs font-medium text-muted-foreground pr-2 -mt-2">{time}</span>
