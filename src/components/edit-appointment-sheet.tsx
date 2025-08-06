@@ -27,7 +27,7 @@ const editAppointmentSchema = z.object({
   time: z.string().min(1, "Por favor, selecione um horário."),
   duration: z.coerce.number().min(10, "A duração deve ser de pelo menos 10 minutos."),
   status: z.enum(["agendado", "concluido", "cancelado", "nao_compareceu", "bloqueado"]),
-  amountPaid: z.coerce.number().optional(),
+  amountPaid: z.coerce.number().optional().default(0),
   paymentMethod: z.enum(["dinheiro", "cartao_credito", "cartao_debito", "pix", "pendente"]).optional(),
 })
 
@@ -75,6 +75,8 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
             form.reset({
                 ...appointment,
                 date: new Date(appointment.date + 'T00:00:00'), // Ensure date is parsed correctly in local timezone
+                amountPaid: appointment.amountPaid ?? 0,
+                paymentMethod: appointment.paymentMethod ?? undefined,
             });
         }
     }, [appointment, form]);
@@ -228,7 +230,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
                                         <FormControl>
                                             <div className="relative">
                                                 <DollarSign className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                                                <Input type="number" placeholder="0.00" className="pl-8" {...field} />
+                                                <Input type="number" placeholder="0.00" className="pl-8" {...field} value={field.value ?? ''} />
                                             </div>
                                         </FormControl>
                                         <FormMessage />
@@ -241,7 +243,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
                                 render={({ field }) => (
                                     <FormItem>
                                         <FormLabel>Forma de Pagamento</FormLabel>
-                                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                        <Select onValueChange={field.onChange} value={field.value}>
                                             <FormControl>
                                                 <SelectTrigger><SelectValue placeholder="Selecione..." /></SelectTrigger>
                                             </FormControl>
