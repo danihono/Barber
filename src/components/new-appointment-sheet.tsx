@@ -4,26 +4,23 @@ import { useEffect, useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
-import { CalendarIcon, PlusCircle } from "lucide-react"
+import { PlusCircle } from "lucide-react"
 import { format } from "date-fns"
-import { ptBR } from "date-fns/locale"
 
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger, SheetFooter, SheetClose } from "@/components/ui/sheet"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Calendar } from "@/components/ui/calendar"
 import { useToast } from "@/hooks/use-toast"
 import { customers, barbers, services, Customer, addAppointment } from "@/lib/data"
-import { cn } from "@/lib/utils"
 import { Input } from "./ui/input"
 import { Badge } from "./ui/badge"
+import { MultiSelect, Option } from "./ui/multi-select"
 
 const appointmentSchema = z.object({
   customerId: z.string().min(1, "Por favor, selecione um cliente."),
   barberId: z.string().min(1, "Por favor, selecione um barbeiro."),
-  serviceId: z.string().min(1, "Por favor, selecione um serviço."),
+  serviceIds: z.array(z.string()).min(1, "Por favor, selecione pelo menos um serviço."),
   date: z.date({ required_error: "A data é obrigatória." }),
   time: z.string().min(1, "Por favor, selecione um horário."),
   duration: z.coerce.number().min(10, "A duração deve ser de pelo menos 10 minutos."),
@@ -31,19 +28,17 @@ const appointmentSchema = z.object({
 
 export type AppointmentFormValues = z.infer<typeof appointmentSchema>
 
-const timeSlots = Array.from({ length: (20 - 9) * 6 - 3 }, (_, i) => {
-    const hour = Math.floor(i / 6) + 9;
-    const minute = (i % 6) * 10;
-    if (hour >= 20 || (hour === 19 && minute > 30)) return null;
-    return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-}).filter(Boolean) as string[];
+const serviceOptions: Option[] = services.map(service => ({
+    value: service.id,
+    label: service.name
+}));
 
 type NewAppointmentSheetProps = {
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
     children?: React.ReactNode;
-    defaultValues?: Partial<AppointmentFormValues> | null;
-    onSuccess?: (data: AppointmentFormValues) => void;
+    defaultValues?: Partial<AppointmentFormValues> & { date: Date, time: string, barberId: string };
+    onSuccess?: (data: Appointment) => void;
 }
 
 
@@ -56,24 +51,27 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
         defaultValues: {
             customerId: "",
             barberId: "",
-            serviceId: "",
+            serviceIds: [],
             time: "",
             duration: 30,
             ...defaultValues,
         },
     })
     
-    const selectedServiceId = form.watch("serviceId");
+    const selectedServiceIds = form.watch("serviceIds");
     const selectedCustomerId = form.watch("customerId");
 
     useEffect(() => {
-        if (selectedServiceId) {
-            const service = services.find(s => s.id === selectedServiceId);
-            if (service) {
-                form.setValue("duration", service.duration);
-            }
+        if (selectedServiceIds && selectedServiceIds.length > 0) {
+            const totalDuration = selectedServiceIds.reduce((acc, serviceId) => {
+                const service = services.find(s => s.id === serviceId);
+                return acc + (service?.duration || 0);
+            }, 0);
+            form.setValue("duration", totalDuration);
+        } else {
+            form.setValue("duration", 30);
         }
-    }, [selectedServiceId, form]);
+    }, [selectedServiceIds, form]);
 
     useEffect(() => {
         if(selectedCustomerId) {
@@ -86,38 +84,42 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
 
     useEffect(() => {
         if (defaultValues) {
-            const service = defaultValues.serviceId ? services.find(s => s.id === defaultValues.serviceId) : undefined;
-            const customer = defaultValues.customerId ? customers.find(c => c.id === defaultValues.customerId) : undefined;
             form.reset({
-                customerId: "",
-                serviceId: "",
-                barberId: "",
                 ...defaultValues,
-                duration: service?.duration || defaultValues.duration || 30,
+                serviceIds: defaultValues.serviceIds || [],
+                duration: defaultValues.duration || 30,
             });
-            setSelectedCustomer(customer || null);
+            if (defaultValues.customerId) {
+                const customer = customers.find(c => c.id === defaultValues.customerId);
+                setSelectedCustomer(customer || null);
+            }
         }
     }, [defaultValues, form]);
 
 
     function onSubmit(data: AppointmentFormValues) {
-        addAppointment({
-            id: `app-${Date.now()}-${Math.random()}`,
+        const newAppointment = addAppointment({
             customerId: data.customerId,
             barberId: data.barberId,
-            serviceId: data.serviceId,
+            serviceIds: data.serviceIds,
             date: format(data.date, 'yyyy-MM-dd'),
             time: data.time,
-            duration: data.duration,
             status: 'agendado',
         });
         toast({
             title: "Agendamento Criado",
             description: "O novo agendamento foi adicionado à agenda.",
         })
-        form.reset()
+        form.reset({
+             ...defaultValues,
+             customerId: "",
+             serviceIds: [],
+        })
         if (onOpenChange) {
             onOpenChange(false)
+        }
+        if (onSuccess) {
+            onSuccess(newAppointment);
         }
     }
 
@@ -187,20 +189,16 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                         />
                          <FormField
                             control={form.control}
-                            name="serviceId"
+                            name="serviceIds"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Serviço</FormLabel>
-                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl>
-                                            <SelectTrigger><SelectValue placeholder="Selecione um serviço" /></SelectTrigger>
-                                        </FormControl>
-                                        <SelectContent>
-                                            {services.map(service => (
-                                                <SelectItem key={service.id} value={service.id}>{service.name}</SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
+                                    <FormLabel>Serviços</FormLabel>
+                                     <MultiSelect
+                                        options={serviceOptions}
+                                        selected={field.value}
+                                        onChange={field.onChange}
+                                        placeholder="Selecione os serviços"
+                                    />
                                     <FormMessage />
                                 </FormItem>
                             )}
@@ -212,7 +210,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                                 <FormItem>
                                     <FormLabel>Duração (minutos)</FormLabel>
                                     <FormControl>
-                                        <Input type="number" placeholder="30" {...field} />
+                                        <Input type="number" placeholder="30" {...field} readOnly />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -223,21 +221,9 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                                 control={form.control}
                                 name="date"
                                 render={({ field }) => (
-                                    <FormItem className="flex flex-col pt-2">
+                                     <FormItem className="flex flex-col pt-2">
                                         <FormLabel>Data</FormLabel>
-                                        <Popover>
-                                            <PopoverTrigger asChild>
-                                                <FormControl>
-                                                    <Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
-                                                        {field.value ? (format(field.value, "PPP", { locale: ptBR })) : (<span>Escolha uma data</span>)}
-                                                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                                                    </Button>
-                                                </FormControl>
-                                            </PopoverTrigger>
-                                            <PopoverContent className="w-auto p-0" align="start">
-                                                <Calendar locale={ptBR} mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date < new Date(new Date().setHours(0,0,0,0))} initialFocus />
-                                            </PopoverContent>
-                                        </Popover>
+                                        <Input type="date" {...field} value={field.value ? format(field.value, 'yyyy-MM-dd') : ''} onChange={(e) => field.onChange(e.target.valueAsDate)} />
                                         <FormMessage />
                                     </FormItem>
                                 )}
@@ -253,7 +239,12 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                                                 <SelectTrigger><SelectValue placeholder="Selecione a hora" /></SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
-                                                {timeSlots.map(time => (
+                                                {Array.from({ length: (20 - 9) * 4 }, (_, i) => {
+                                                    const hour = Math.floor(i / 4) + 9;
+                                                    const minute = (i % 4) * 15;
+                                                    if (hour >= 20) return null;
+                                                    return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+                                                }).filter(Boolean).map(time => (
                                                     <SelectItem key={time} value={time}>{time}</SelectItem>
                                                 ))}
                                             </SelectContent>

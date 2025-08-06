@@ -43,7 +43,7 @@ export type Appointment = {
     duration: number; // in minutes
     status: 'agendado' | 'concluido' | 'cancelado' | 'nao_compareceu' | 'bloqueado';
     amountPaid?: number;
-    paymentMethod?: 'dinheiro' | 'cartao_credito' | 'cartao_debito' | 'pix';
+    paymentMethod?: 'dinheiro' | 'cartao_credito' | 'cartao_debito' | 'pix' | 'pendente';
 };
 
 export type Contract = {
@@ -692,16 +692,16 @@ export const contracts: Contract[] = [
     {id: '4', customerId: '900456', planName: 'PLANO BARBA GOLD', price: 176.00, periodicity: 'Mensal', transactionDate: '2024-07-11', status: 'Ativa'},
     {id: '5', customerId: '515477', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-12', status: 'Ativa'},
     {id: '6', customerId: '555088', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-26', status: 'Cancelado'},
-    {id: '7', customerId: '900392', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-22', status: 'Ativa'},
-    {id: '8', customerId: '900396', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativa'},
+    {id: '7', customerId: '900392', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-22', status: 'Ativo'},
+    {id: '8', customerId: '900396', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativo'},
     {id: '9', customerId: '900402', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-25', status: 'Ativo'},
     {id: '10', customerId: '900406', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-26', status: 'Ativa'},
     {id: '11', customerId: '900409', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativa'},
     {id: '12', customerId: '900410', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-16', status: 'Ativa'},
     {id: '13', customerId: '900411', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativa'},
-    {id: '14', customerId: '900419', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-24', status: 'Ativa'},
+    {id: '14', customerId: '900419', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-24', status: 'Ativo'},
     {id: '15', customerId: '900423', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-19', status: 'Ativa'},
-    {id: '16', customerId: '900425', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-22', status: 'Ativa'},
+    {id: '16', customerId: '900425', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-22', status: 'Ativo'},
     {id: '17', customerId: '900429', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-25', status: 'Ativa'},
     {id: '18', customerId: '900430', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-17', status: 'Ativa'},
     {id: '19', customerId: '900431', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-24', status: 'Ativa'},
@@ -766,7 +766,7 @@ export const contracts: Contract[] = [
 
 
 export function addAppointment(appointment: Omit<Appointment, 'id' | 'duration' | 'amountPaid'> & { serviceIds: string[] }) {
-    const servicesDetails = appointment.serviceIds.map(id => services.find(s => s.id === id)).filter(Boolean) as Service[];
+    const servicesDetails = (appointment.serviceIds || []).map(id => services.find(s => s.id === id)).filter(Boolean) as Service[];
     const duration = servicesDetails.reduce((acc, service) => acc + service.duration, 0);
     const amountPaid = servicesDetails.reduce((acc, service) => acc + service.price, 0);
 
@@ -783,6 +783,7 @@ export function addAppointment(appointment: Omit<Appointment, 'id' | 'duration' 
     
 
     
+
 
 
 

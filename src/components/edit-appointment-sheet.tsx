@@ -4,7 +4,7 @@ import { useEffect } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
-import { CalendarIcon, DollarSign, Trash2, UserX, MessageCircle } from "lucide-react"
+import { DollarSign, Trash2, UserX, MessageCircle } from "lucide-react"
 import { format } from "date-fns"
 import { ptBR } from "date-fns/locale"
 
@@ -12,35 +12,31 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetFooter, SheetClose } from "@/components/ui/sheet"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Calendar } from "@/components/ui/calendar"
 import { useToast } from "@/hooks/use-toast"
 import { customers, barbers, services, Appointment } from "@/lib/data"
-import { cn } from "@/lib/utils"
 import { Input } from "./ui/input"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger, } from "@/components/ui/alert-dialog"
+import { MultiSelect, Option } from "./ui/multi-select"
 
 const editAppointmentSchema = z.object({
   id: z.string(),
   customerId: z.string().min(1, "Por favor, selecione um cliente."),
   barberId: z.string().min(1, "Por favor, selecione um barbeiro."),
-  serviceId: z.string().min(1, "Por favor, selecione um serviço."),
+  serviceIds: z.array(z.string()).min(1, "Por favor, selecione pelo menos um serviço."),
   date: z.date({ required_error: "A data é obrigatória." }),
   time: z.string().min(1, "Por favor, selecione um horário."),
   duration: z.coerce.number().min(10, "A duração deve ser de pelo menos 10 minutos."),
-  status: z.enum(["agendado", "concluido", "cancelado", "nao_compareceu"]),
+  status: z.enum(["agendado", "concluido", "cancelado", "nao_compareceu", "bloqueado"]),
   amountPaid: z.coerce.number().optional(),
   paymentMethod: z.enum(["dinheiro", "cartao_credito", "cartao_debito", "pix", "pendente"]).optional(),
 })
 
 export type EditAppointmentFormValues = z.infer<typeof editAppointmentSchema>
 
-const timeSlots = Array.from({ length: (20 - 9) * 6 - 3 }, (_, i) => {
-    const hour = Math.floor(i / 6) + 9;
-    const minute = (i % 6) * 10;
-    if (hour >= 20 || (hour === 19 && minute > 30)) return null;
-    return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-}).filter(Boolean) as string[];
+const serviceOptions: Option[] = services.map(service => ({
+    value: service.id,
+    label: service.name
+}));
 
 type EditAppointmentSheetProps = {
     open?: boolean;
@@ -57,30 +53,28 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
         resolver: zodResolver(editAppointmentSchema),
     })
 
-    const selectedServiceId = form.watch("serviceId");
+    const selectedServiceIds = form.watch("serviceIds");
 
     useEffect(() => {
-        const service = services.find(s => s.id === selectedServiceId);
-        if (service) {
-            const currentValues = form.getValues();
-            // Only update if the service is different from what might have been manually set
-            // for the same serviceId before. This check is simplistic.
-            // A more robust way might involve tracking the original service of the appointment.
-            if (currentValues.serviceId === selectedServiceId) {
-                 form.setValue("duration", service.duration);
-                 form.setValue("amountPaid", service.price);
-            }
+        if (selectedServiceIds) {
+            const totalDuration = selectedServiceIds.reduce((acc, serviceId) => {
+                const service = services.find(s => s.id === serviceId);
+                return acc + (service?.duration || 0);
+            }, 0);
+            const totalPrice = selectedServiceIds.reduce((acc, serviceId) => {
+                const service = services.find(s => s.id === serviceId);
+                return acc + (service?.price || 0);
+            }, 0);
+            form.setValue("duration", totalDuration);
+            form.setValue("amountPaid", totalPrice);
         }
-    }, [selectedServiceId, form]);
+    }, [selectedServiceIds, form]);
 
     useEffect(() => {
         if (appointment) {
-            const service = services.find(s => s.id === appointment.serviceId);
             form.reset({
                 ...appointment,
                 date: new Date(appointment.date + 'T00:00:00'), // Ensure date is parsed correctly in local timezone
-                amountPaid: appointment.amountPaid ?? service?.price ?? 0,
-                duration: appointment.duration ?? service?.duration ?? 30,
             });
         }
     }, [appointment, form]);
@@ -89,7 +83,6 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
     if (!appointment) return null;
     
     const customer = customers.find(c => c.id === appointment.customerId);
-    const service = services.find(s => s.id === form.getValues('serviceId'));
     const barber = barbers.find(b => b.id === appointment.barberId);
 
     const handleUpdate = (data: EditAppointmentFormValues) => {
@@ -135,17 +128,17 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
     }
 
     function onSendWhatsAppConfirmation() {
-        if (!customer || !service || !appointment) return;
+        if (!customer || !appointment) return;
 
+        const serviceNames = appointment.serviceIds.map(id => services.find(s => s.id === id)?.name).filter(Boolean).join(', ');
         const phoneNumber = customer.phone.replace(/\D/g, '');
         const customerName = customer.name.split(' ')[0];
-        const serviceName = service.name;
         const appointmentDate = format(form.getValues('date'), "dd/MM/yyyy", { locale: ptBR });
         const appointmentTime = form.getValues('time');
         const barberName = barber?.name;
 
         const message = encodeURIComponent(
-            `Olá, ${customerName}! Gostaríamos de confirmar seu agendamento para o serviço de *${serviceName}* com *${barberName}* no dia *${appointmentDate}* às *${appointmentTime}h*. Por favor, responda com "SIM" para confirmar. Obrigado!`
+            `Olá, ${customerName}! Gostaríamos de confirmar seu agendamento para o(s) serviço(s) de *${serviceNames}* com *${barberName}* no dia *${appointmentDate}* às *${appointmentTime}h*. Por favor, responda com "SIM" para confirmar. Obrigado!`
         );
         
         const whatsappUrl = `https://wa.me/55${phoneNumber}?text=${message}`;
@@ -200,7 +193,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
                                     <FormItem>
                                         <FormLabel>Duração (minutos)</FormLabel>
                                         <FormControl>
-                                            <Input type="number" placeholder="30" {...field} />
+                                            <Input type="number" placeholder="30" {...field} readOnly />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -210,20 +203,16 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
 
                          <FormField
                             control={form.control}
-                            name="serviceId"
+                            name="serviceIds"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Serviço</FormLabel>
-                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl>
-                                            <SelectTrigger><SelectValue placeholder="Selecione um serviço" /></SelectTrigger>
-                                        </FormControl>
-                                        <SelectContent>
-                                            {services.map(service => (
-                                                <SelectItem key={service.id} value={service.id}>{service.name}</SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
+                                    <FormLabel>Serviços</FormLabel>
+                                    <MultiSelect
+                                        options={serviceOptions}
+                                        selected={field.value}
+                                        onChange={field.onChange}
+                                        placeholder="Selecione os serviços"
+                                    />
                                     <FormMessage />
                                 </FormItem>
                             )}
