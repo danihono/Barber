@@ -225,11 +225,11 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                    <ScrollArea className="h-full w-full">
                         <div className={`relative grid grid-cols-[auto_repeat(${displayBarbers.length},1fr)]`}>
                              <div className="col-start-1 row-start-1 sticky top-0 bg-background z-20 pr-4">
-                                <div className="h-24 flex items-end justify-center">&nbsp;</div>
+                                <div className="h-28 flex items-end justify-center">&nbsp;</div>
                             </div>
                             {displayBarbers.map((barber, index) => (
                                 <div key={barber.id} className={`col-start-${index + 2} row-start-1 sticky top-0 bg-background z-20`}>
-                                     <div className="h-24 flex flex-col items-center justify-end border-l pb-2">
+                                     <div className="h-28 flex flex-col items-center justify-end border-l pb-2">
                                         <Image src={getBarberImage(barber.name)} alt={barber.name} width={40} height={40} className="rounded-full border-2 border-primary object-cover mb-2" data-ai-hint="man portrait"/>
                                         <span className="p-2 text-sm font-medium text-center">{barber.name}</span>
                                     </div>
@@ -238,15 +238,12 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
 
                             <div className="col-start-1 row-start-2">
                                 {timeSlots.map((time) => {
-                                    if (!time || !time.endsWith('00')) return null;
-                                    const hour = parseInt(time.split(':')[0], 10);
-                                    const ampm = hour < 12 ? 'am' : 'pm';
-                                    const displayHour = hour > 12 ? hour - 12 : hour;
+                                    if (!time || (!time.endsWith('00') && !time.endsWith('30'))) return null;
+                                    const height = time.endsWith('00') ? SLOT_HEIGHT_PX * 6 : SLOT_HEIGHT_PX * 3;
                                     return (
-                                        <div key={time} className="relative text-right pr-4" style={{ height: `${SLOT_HEIGHT_PX * 6}px`}}>
-                                            <div className="absolute -top-3 w-full">
-                                                <span className="text-sm font-semibold text-foreground">{displayHour}:00</span>
-                                                <span className="text-xs text-muted-foreground ml-1">{ampm}</span>
+                                        <div key={time} className="relative text-right pr-4" style={{ height: `${height}px`}}>
+                                            <div className="absolute -top-2.5 w-full">
+                                                 <span className="text-sm text-muted-foreground">{time}</span>
                                             </div>
                                         </div>
                                     )
@@ -348,4 +345,5 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
 function addMinutes(date: Date, minutes: number): Date {
     return new Date(date.getTime() + minutes * 60000);
 }
+
 
