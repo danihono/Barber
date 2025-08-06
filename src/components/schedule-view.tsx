@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar as CalendarIcon, CheckCircle2, UserX, Lock, ChevronLeft, ChevronRight } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { format, parseISO, addDays, subDays, parse } from "date-fns";
+import { format, addDays, subDays, parse } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -56,10 +56,17 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         }
     }, []);
 
-    const timeSlots = Array.from({ length: (20 - 9) * 60 / SLOT_DURATION_MIN }, (_, i) => {
+    const timeSlots = Array.from({ length: (20 - 9) * 6 }, (_, i) => {
         const totalMinutes = i * SLOT_DURATION_MIN;
         const hour = Math.floor(totalMinutes / 60) + 9;
         const minute = totalMinutes % 60;
+        if (hour >= 20) return null;
+        return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+    }).filter(Boolean) as string[];
+    
+    const halfHourSlots = Array.from({ length: (20 - 9) * 2 }, (_, i) => {
+        const hour = Math.floor(i / 2) + 9;
+        const minute = (i % 2) * 30;
         if (hour >= 20) return null;
         return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
     }).filter(Boolean) as string[];
@@ -229,23 +236,19 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                             </div>
                             {displayBarbers.map((barber, index) => (
                                 <div key={barber.id} className={`col-start-${index + 2} row-start-1 sticky top-0 bg-background z-20`}>
-                                     <div className="h-28 flex flex-col items-center justify-end border-l pb-2 pt-4">
-                                        <Image src={getBarberImage(barber.name)} alt={barber.name} width={40} height={40} className="rounded-full border-2 border-primary object-cover mb-2" data-ai-hint="man portrait"/>
+                                     <div className="h-28 flex flex-col items-center justify-center border-l p-2 pt-4">
+                                        <Image src={getBarberImage(barber.name)} alt={barber.name} width={48} height={48} className="rounded-full border-2 border-primary object-cover mb-2" data-ai-hint="man portrait"/>
                                         <span className="p-2 text-sm font-medium text-center">{barber.name}</span>
                                     </div>
                                 </div>
                             ))}
 
-                            <div className="col-start-1 row-start-2">
-                                {timeSlots.map((time) => {
-                                    if (!time || (!time.endsWith('00'))) return null;
-                                    const height = SLOT_HEIGHT_PX * 6;
+                            <div className="col-start-1 row-start-2 text-right pr-4">
+                                {halfHourSlots.map((time) => {
+                                    const height = SLOT_HEIGHT_PX * 3;
                                     return (
-                                        <div key={time} className="relative text-right pr-4" style={{ height: `${height}px`}}>
-                                            <div className="absolute w-full -top-[10px]">
-                                                 <span className="text-sm font-semibold text-muted-foreground">{time.split(':')[0]}</span>
-                                                  <span className="text-xs text-muted-foreground/80 ml-1">{parseInt(time.split(':')[0]) >= 12 ? 'pm' : 'am'}</span>
-                                            </div>
+                                        <div key={time} className="relative flex items-center justify-end" style={{ height: `${height}px` }}>
+                                             <span className="text-xs text-muted-foreground -mt-3">{time}</span>
                                         </div>
                                     )
                                 })}
@@ -346,6 +349,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
 function addMinutes(date: Date, minutes: number): Date {
     return new Date(date.getTime() + minutes * 60000);
 }
+
 
 
 
