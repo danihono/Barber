@@ -284,7 +284,7 @@ export const customers: Customer[] = [
     { id: '1000076', name: 'Jorge Eduardo Barom Planet', email: 'jorgebarombplanet@hotmail.com', phone: '(19) 99798-0153', plan: 'CABELO GOLD', nextPayment: '05/05/2025', preferences: [], cpf: '220.126.068-06', birthDate: '10/10/2000', registrationDate: '03/10/2024' },
     { id: '1000125', name: 'Leonidas Honorato', email: 'leonidash@uol.com.br', phone: '(55) 19996-5723', plan: 'CABELO GOLD', nextPayment: '25/07/2025', preferences: [], cpf: '252.840.748-31', birthDate: '21/02/2000', registrationDate: '03/10/2024' },
     { id: '1000487', name: 'Enrico Martins Carapiá', email: 'enricomartinsss@gmail.com', phone: '(19) 99908-7956', plan: 'Nenhum', nextPayment: '21/11/2024', preferences: [], cpf: '388.109.868-22', birthDate: '26/02/2005', registrationDate: '03/10/2024' },
-    { id: '1000527', name: 'Luigi Rozzatto', email: 'lrozzatt@gmail.com', phone: '(12) 99179-9293', plan: 'PREMIUM GOLD', nextPayment: '25/06/2025', preferences: [], cpf: '344.610.798-30', birthDate: '21/02/2000', registrationDate: '03/10/2024' },
+    { id: '1000527', name: 'Luigi Rozzatto', email: 'lrozzatt@gmail.com', plan: 'PREMIUM GOLD', nextPayment: '25/06/2025', preferences: [], cpf: '344.610.798-30', birthDate: '21/02/2000', registrationDate: '03/10/2024' },
     { id: '1000649', name: 'Tawan Goes', email: 'tgoesrequena@hotmail.com', phone: '(11) 98210-0341', plan: 'Nenhum', nextPayment: null, preferences: [], cpf: '507.845.248-66', birthDate: '12/12/2000', registrationDate: '03/10/2024' },
     { id: '1000666', name: 'Victor Fabbi', email: 'victorfabbi@gmail.com', phone: '(12) 9654-3475', plan: 'Nenhum', nextPayment: '30/07/2025', preferences: [], cpf: '479.572.168-89', birthDate: '12/12/2000', registrationDate: '03/10/2024' },
     { id: '1001263', name: 'Arthur Neri Veltmeyer', email: 'arthurveltmeyer1@gmail.com', phone: '(19) 99953-5878', plan: 'Nenhum', nextPayment: '06/05/2025', preferences: [], cpf: '514.525.688-47', birthDate: '24/05/2005', registrationDate: '03/10/2024' },
@@ -765,7 +765,7 @@ export const contracts: Contract[] = [
 ];
 
 
-export function addAppointment(appointment: Omit<Appointment, 'id' | 'duration' | 'amountPaid'> & { serviceIds: string[] }) {
+export function addAppointment(appointment: Omit<Appointment, 'id' | 'duration' | 'amountPaid'> & { serviceIds?: string[] }) {
     const servicesDetails = (appointment.serviceIds || []).map(id => services.find(s => s.id === id)).filter(Boolean) as Service[];
     const duration = servicesDetails.reduce((acc, service) => acc + service.duration, 0);
     const amountPaid = servicesDetails.reduce((acc, service) => acc + service.price, 0);
@@ -773,6 +773,7 @@ export function addAppointment(appointment: Omit<Appointment, 'id' | 'duration' 
     const newAppointment: Appointment = {
         id: `app-${Date.now()}-${Math.random()}`,
         ...appointment,
+        serviceIds: appointment.serviceIds || [],
         duration,
         amountPaid
     };
@@ -783,6 +784,7 @@ export function addAppointment(appointment: Omit<Appointment, 'id' | 'duration' 
     
 
     
+
 
 
 

@@ -6,7 +6,7 @@ import { EditAppointmentSheet, EditAppointmentFormValues } from "./edit-appointm
 import { BlockTimeSheet, BlockTimeFormValues } from "./block-time-sheet";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Calendar as CalendarIcon, CheckCircle2, UserX, Lock, ChevronLeft, ChevronRight } from "lucide-react";
+import { Calendar as CalendarIcon, CheckCircle2, UserX, Lock, ChevronLeft, ChevronRight, Award } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { format, addMinutes, parse, addDays, subDays } from "date-fns";
@@ -14,6 +14,7 @@ import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import Image from "next/image";
+import { Badge } from "@/components/ui/badge";
 
 const planColors: Record<string, string> = {
     'PREMIUM GOLD': 'bg-plan-premium-gold/80 border-plan-premium-gold text-plan-premium-gold-foreground',
@@ -102,7 +103,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
             date: format(data.date, 'yyyy-MM-dd'),
             status: 'status' in data ? data.status : 'agendado',
             customerId: 'customerId' in data ? data.customerId : 'blocked',
-            serviceId: 'serviceId' in data ? data.serviceId : 'blocked',
+            serviceIds: 'serviceIds' in data ? data.serviceIds : [],
         });
         setAppointments([...initialAppointments]);
         setIsNewSheetOpen(false);
@@ -202,14 +203,17 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                      <div className="flex items-center gap-2">
                         <Button variant="outline" size="sm" onClick={() => setSelectedDate(new Date())}>Hoje</Button>
                         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleDateChange(-1)}><ChevronLeft className="w-4 h-4" /></Button>
-                         <h2 className="text-lg font-semibold w-40 text-center">
-                            {selectedDate ? format(selectedDate, "dd 'de' MMMM", { locale: ptBR }) : ''}
-                        </h2>
-                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleDateChange(1)}><ChevronRight className="w-4 h-4" /></Button>
                         <Popover>
                             <PopoverTrigger asChild>
-                                <Button variant="outline" size="icon" className="h-8 w-8">
-                                    <CalendarIcon className="w-4 h-4" />
+                                <Button
+                                    variant={"outline"}
+                                    className={cn(
+                                        "w-[200px] justify-start text-left font-normal",
+                                        !selectedDate && "text-muted-foreground"
+                                    )}
+                                >
+                                    <CalendarIcon className="mr-2 h-4 w-4" />
+                                    {selectedDate ? format(selectedDate, "PPP", { locale: ptBR }) : <span>Escolha uma data</span>}
                                 </Button>
                             </PopoverTrigger>
                             <PopoverContent className="w-auto p-0">
@@ -222,10 +226,11 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                 />
                             </PopoverContent>
                         </Popover>
+                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleDateChange(1)}><ChevronRight className="w-4 h-4" /></Button>
                     </div>
 
                     <div className="hidden md:flex items-center gap-4 text-xs">
-                        <span className="font-semibold">Legenda:</span>
+                        <span className="font-semibold">Planos:</span>
                          {legendItems.map(item => (
                             <div key={item.plan} className="flex items-center gap-2">
                                 <div className={cn("w-3 h-3 rounded-full", item.color)} />
@@ -283,7 +288,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                     ))}
                                     {getAppointmentsForBarberAndDate(barber.id, selectedDate).map((app, appIndex) => {
                                         const customer = customers.find(c => c.id === app.customerId);
-                                        const service = services.find(s => s.id === app.serviceId);
+                                        const serviceNames = app.serviceIds.map(id => services.find(s => s.id === id)?.name).filter(Boolean).join(', ');
                                         return (
                                             <div 
                                                 key={app.id} 
@@ -297,7 +302,13 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                                     <>
                                                         <div className="text-xs opacity-90">{app.time} - {format(addMinutes(parse(app.time, 'HH:mm', new Date(app.date)), app.duration), 'HH:mm')}</div>
                                                         <div className="font-semibold leading-tight">{customer?.name}</div>
-                                                        <div className="opacity-80 leading-tight">{service?.name}</div>
+                                                        {customer?.plan && customer.plan !== 'Nenhum' && (
+                                                            <div className="flex items-center gap-1 text-xs opacity-90 mt-1">
+                                                                <Award className="w-3 h-3"/>
+                                                                <span>{customer.plan.replace('PLANO ', '').replace(' GOLD', '')}</span>
+                                                            </div>
+                                                        )}
+                                                        <div className="opacity-80 leading-tight mt-1">{serviceNames}</div>
                                                         {app.status === 'concluido' && (
                                                             <div className="flex items-center mt-1">
                                                                 <CheckCircle2 className="w-3 h-3 mr-1" />

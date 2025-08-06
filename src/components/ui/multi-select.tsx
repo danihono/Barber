@@ -35,12 +35,23 @@ function MultiSelect({
   ...props
 }: MultiSelectProps) {
   const [open, setOpen] = React.useState(false)
+  const [pendingSelected, setPendingSelected] = React.useState(selected)
+
+  React.useEffect(() => {
+    setPendingSelected(selected)
+  }, [selected, open])
 
   const handleSelect = (value: string) => {
-    const newSelected = selected.includes(value)
-      ? selected.filter((item) => item !== value)
-      : [...selected, value]
-    onChange(newSelected)
+    setPendingSelected((prev) =>
+      prev.includes(value)
+        ? prev.filter((item) => item !== value)
+        : [...prev, value]
+    )
+  }
+
+  const handleConfirm = () => {
+    onChange(pendingSelected)
+    setOpen(false)
   }
 
   return (
@@ -62,13 +73,8 @@ function MultiSelect({
                     key={value}
                     variant="secondary"
                     className="mr-1"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      handleSelect(value)
-                    }}
                   >
                     {option?.label}
-                    <X className="ml-1 h-3 w-3" />
                   </Badge>
                 )
               })
@@ -79,7 +85,7 @@ function MultiSelect({
           <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-full p-0">
+      <PopoverContent className="w-full p-0" align="start">
         <ScrollArea className="max-h-72">
            <div className="p-1">
              {options.map((option) => (
@@ -89,11 +95,11 @@ function MultiSelect({
                     onClick={() => handleSelect(option.value)}
                     className="w-full justify-start font-normal gap-2"
                 >
-                    <div className="w-4 h-4 flex items-center justify-center">
+                    <div className="w-4 h-4 flex items-center justify-center border rounded-sm">
                          <Check
                             className={cn(
-                            "h-4 w-4",
-                            selected.includes(option.value)
+                            "h-3 w-3",
+                            pendingSelected.includes(option.value)
                                 ? "opacity-100"
                                 : "opacity-0"
                             )}
@@ -104,6 +110,11 @@ function MultiSelect({
             ))}
            </div>
         </ScrollArea>
+        <div className="p-2 border-t">
+          <Button onClick={handleConfirm} className="w-full">
+            Confirmar
+          </Button>
+        </div>
       </PopoverContent>
     </Popover>
   )
