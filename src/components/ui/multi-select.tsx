@@ -95,10 +95,7 @@ function MultiSelect({
               {options.map((option) => (
                 <CommandItem
                   key={option.value}
-                  onSelect={() => {}}
-                  onClick={() => {
-                    handleSelect(option.value)
-                  }}
+                  onSelect={() => handleSelect(option.value)}
                   className="cursor-pointer"
                 >
                   <Check
