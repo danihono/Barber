@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar as CalendarIcon, CheckCircle2, UserX, Lock, ChevronLeft, ChevronRight } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { format, addDays, subDays, parse, addMinutes } from "date-fns";
+import { format, addMinutes, parse, addDays, subDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -32,7 +32,7 @@ const appointmentColors = [
 
 
 const SLOT_DURATION_MIN = 10;
-const SLOT_HEIGHT_PX = 16; 
+const SLOT_HEIGHT_PX = 20; 
 
 type ScheduleViewProps = {
     viewMode?: 'admin' | 'barber';
@@ -188,20 +188,28 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         }
     }
 
+    const legendItems = [
+        { plan: 'PLANO BARBA GOLD', color: 'bg-plan-barba-gold' },
+        { plan: 'CABELO GOLD', color: 'bg-plan-cabelo-gold' },
+        { plan: 'MEDIO GOLD', color: 'bg-plan-medio-gold' },
+        { plan: 'PREMIUM GOLD', color: 'bg-plan-premium-gold' },
+    ];
+
     return (
         <>
             <Card className="h-full flex flex-col shadow-none border-0">
-                <CardHeader className="flex flex-col sm:flex-row items-center sm:justify-between gap-4 p-4 border-b">
-                    <div className="flex items-center gap-2">
-                        <Button variant="outline" onClick={() => setSelectedDate(new Date())}>Hoje</Button>
-                        <Button variant="ghost" size="icon" onClick={() => handleDateChange(-1)}><ChevronLeft className="w-4 h-4" /></Button>
+                <CardHeader className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-b">
+                     <div className="flex items-center gap-2">
+                        <Button variant="outline" size="sm" onClick={() => setSelectedDate(new Date())}>Hoje</Button>
+                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleDateChange(-1)}><ChevronLeft className="w-4 h-4" /></Button>
+                         <h2 className="text-lg font-semibold w-40 text-center">
+                            {selectedDate ? format(selectedDate, "dd 'de' MMMM", { locale: ptBR }) : ''}
+                        </h2>
+                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleDateChange(1)}><ChevronRight className="w-4 h-4" /></Button>
                         <Popover>
                             <PopoverTrigger asChild>
-                                <Button
-                                variant={"ghost"}
-                                className={cn("w-full sm:w-[280px] justify-center text-left font-semibold text-lg", !selectedDate && "text-muted-foreground")}
-                                >
-                                {selectedDate ? format(selectedDate, "eeee, dd 'de' MMMM 'de' yyyy", { locale: ptBR }) : <span>Escolha uma data</span>}
+                                <Button variant="outline" size="icon" className="h-8 w-8">
+                                    <CalendarIcon className="w-4 h-4" />
                                 </Button>
                             </PopoverTrigger>
                             <PopoverContent className="w-auto p-0">
@@ -214,8 +222,18 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                 />
                             </PopoverContent>
                         </Popover>
-                         <Button variant="ghost" size="icon" onClick={() => handleDateChange(1)}><ChevronRight className="w-4 h-4" /></Button>
                     </div>
+
+                    <div className="hidden md:flex items-center gap-4 text-xs">
+                        <span className="font-semibold">Legenda:</span>
+                         {legendItems.map(item => (
+                            <div key={item.plan} className="flex items-center gap-2">
+                                <div className={cn("w-3 h-3 rounded-full", item.color)} />
+                                <span>{item.plan.replace('PLANO ', '').replace(' GOLD', '')}</span>
+                            </div>
+                        ))}
+                    </div>
+
                      <div className="flex items-center gap-2">
                         {viewMode === 'admin' && (
                              <NewAppointmentSheet 
@@ -244,10 +262,10 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
 
                             <div className="col-start-1 row-start-2 text-right pr-4">
                                 {halfHourSlots.map((time) => {
-                                    const height = SLOT_HEIGHT_PX * 3; // 3 slots of 10 min = 30 min
+                                    const height = SLOT_HEIGHT_PX * 3;
                                     return (
-                                        <div key={time} className="relative text-xs text-muted-foreground flex justify-end items-start" style={{ height: `${height}px` }}>
-                                             <span className="relative -top-2">{time}</span>
+                                        <div key={time} className="relative text-xs text-muted-foreground flex justify-end" style={{ height: `${height}px` }}>
+                                            <span className="relative -top-2">{time}</span>
                                         </div>
                                     )
                                 })}
