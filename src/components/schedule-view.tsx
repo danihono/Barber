@@ -33,7 +33,7 @@ const planLegend = [
 ];
 
 const SLOT_DURATION_MIN = 10;
-const SLOT_HEIGHT_PX = 20;
+const SLOT_HEIGHT_PX = 16; // Adjusted from 20 to 16 for a more compact view
 
 type ScheduleViewProps = {
     viewMode?: 'admin' | 'barber';
@@ -103,7 +103,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         };
         
         addAppointment(newAppointment);
-        setAppointments(prev => [...prev, newAppointment]); // Also update local state for immediate feedback
+        setAppointments(prev => [...prev, newAppointment]);
         setIsNewSheetOpen(false);
         setIsBlockSheetOpen(false);
     }
@@ -172,6 +172,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
     };
 
     const displayBarbers = viewMode === 'barber' && barberId ? barbers.filter(b => b.id === barberId) : barbers;
+    const timeGridHeight = SLOT_HEIGHT_PX * 6; // 1 hour = 6 * 10min slots
 
     return (
         <>
@@ -245,13 +246,13 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                     const isHalfHour = time.endsWith('30');
                                     if (isFullHour || isHalfHour) {
                                         return (
-                                            <div key={time} className="relative h-40 flex justify-center items-center">
+                                            <div key={time} className="relative flex justify-center items-center" style={{ height: `${timeGridHeight / 2}px`}}>
                                                 <span className="text-sm font-medium text-muted-foreground pr-2">{time}</span>
                                                 <div className="flex-grow border-t"></div>
                                             </div>
                                         )
                                     }
-                                    return <div key={time} className="h-40"></div>
+                                    return <div key={time} style={{height: `${timeGridHeight / 2}px`}}></div>
                                 })}
                             </div>
 
@@ -260,7 +261,8 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                     {timeSlots.map((time) => (
                                         <div 
                                             key={time} 
-                                            className="h-20 border-t cursor-pointer hover:bg-muted/50"
+                                            className="border-t cursor-pointer hover:bg-muted/50"
+                                            style={{ height: `${SLOT_HEIGHT_PX}px`}}
                                             onClick={() => handleSlotClick(time, barber.id)}
                                         />
                                     ))}
