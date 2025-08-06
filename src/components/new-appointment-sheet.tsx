@@ -12,7 +12,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
-import { customers, barbers, services, Customer, addAppointment } from "@/lib/data"
+import { customers, barbers, services, Customer, addAppointment, Appointment } from "@/lib/data"
 import { Input } from "./ui/input"
 import { Badge } from "./ui/badge"
 import { MultiSelect, Option } from "./ui/multi-select"
@@ -210,7 +210,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                                 <FormItem>
                                     <FormLabel>Duração (minutos)</FormLabel>
                                     <FormControl>
-                                        <Input type="number" placeholder="30" {...field} readOnly />
+                                        <Input type="number" placeholder="30" {...field} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>

@@ -193,7 +193,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
                                     <FormItem>
                                         <FormLabel>Duração (minutos)</FormLabel>
                                         <FormControl>
-                                            <Input type="number" placeholder="30" {...field} readOnly />
+                                            <Input type="number" placeholder="30" {...field} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
