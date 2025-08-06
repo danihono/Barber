@@ -6,19 +6,12 @@ import { Check, X, ChevronsUpDown } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command"
-import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { Badge } from "@/components/ui/badge"
+import { ScrollArea } from "./scroll-area"
 
 export type Option = {
   value: string
@@ -86,32 +79,31 @@ function MultiSelect({
           <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-full p-0" onMouseDown={(e) => e.preventDefault()}>
-        <Command>
-          <CommandInput placeholder="Buscar..." />
-          <CommandList>
-            <CommandEmpty>Nenhum item encontrado.</CommandEmpty>
-            <CommandGroup>
-              {options.map((option) => (
-                <CommandItem
-                  key={option.value}
-                  onSelect={() => handleSelect(option.value)}
-                  className="cursor-pointer"
+      <PopoverContent className="w-full p-0">
+        <ScrollArea className="max-h-72">
+           <div className="p-1">
+             {options.map((option) => (
+                <Button
+                    variant="ghost"
+                    key={option.value}
+                    onClick={() => handleSelect(option.value)}
+                    className="w-full justify-start font-normal gap-2"
                 >
-                  <Check
-                    className={cn(
-                      "mr-2 h-4 w-4",
-                      selected.includes(option.value)
-                        ? "opacity-100"
-                        : "opacity-0"
-                    )}
-                  />
-                  {option.label}
-                </CommandItem>
-              ))}
-            </CommandGroup>
-          </CommandList>
-        </Command>
+                    <div className="w-4 h-4 flex items-center justify-center">
+                         <Check
+                            className={cn(
+                            "h-4 w-4",
+                            selected.includes(option.value)
+                                ? "opacity-100"
+                                : "opacity-0"
+                            )}
+                        />
+                    </div>
+                    {option.label}
+                </Button>
+            ))}
+           </div>
+        </ScrollArea>
       </PopoverContent>
     </Popover>
   )
