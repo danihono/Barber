@@ -4,8 +4,7 @@ import { appointments as initialAppointments, barbers, customers, services, Appo
 import { NewAppointmentSheet, AppointmentFormValues } from "./new-appointment-sheet";
 import { EditAppointmentSheet, EditAppointmentFormValues } from "./edit-appointment-sheet";
 import { BlockTimeSheet, BlockTimeFormValues } from "./block-time-sheet";
-import { Card, CardHeader, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Calendar as CalendarIcon, CheckCircle2, UserX, Lock, ChevronLeft, ChevronRight } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -64,10 +63,11 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
     }).filter(Boolean) as string[];
     
-    const hourSlots = Array.from({ length: (20 - 9) }, (_, i) => {
-        const hour = i + 9;
+    const halfHourSlots = Array.from({ length: (20 - 9) * 2 }, (_, i) => {
+        const hour = Math.floor(i / 2) + 9;
+        const minute = (i % 2) * 30;
         if (hour >= 20) return null;
-        return `${hour.toString().padStart(2, '0')}:00`;
+        return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
     }).filter(Boolean) as string[];
 
     const handleSlotClick = (time: string, clickedBarberId: string) => {
@@ -243,10 +243,10 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                             ))}
 
                             <div className="col-start-1 row-start-2 text-right pr-4">
-                                {hourSlots.map((time) => {
-                                    const height = SLOT_HEIGHT_PX * 6;
+                                {halfHourSlots.map((time) => {
+                                    const height = SLOT_HEIGHT_PX * 3; // 3 slots of 10 min = 30 min
                                     return (
-                                        <div key={time} className="relative text-xs text-muted-foreground flex justify-end" style={{ height: `${height}px` }}>
+                                        <div key={time} className="relative text-xs text-muted-foreground flex justify-end items-start" style={{ height: `${height}px` }}>
                                              <span className="relative -top-2">{time}</span>
                                         </div>
                                     )
@@ -258,7 +258,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                     {timeSlots.map((time, i) => (
                                         <div 
                                             key={time} 
-                                            className={cn("border-t cursor-pointer hover:bg-muted/50", {"border-dashed": (i % 3 !== 0)})}
+                                            className={cn("border-t cursor-pointer hover:bg-muted/50", {"border-solid": (i % 3 === 0), "border-dashed": (i % 3 !== 0)})}
                                             style={{ height: `${SLOT_HEIGHT_PX}px`}}
                                             onClick={() => handleSlotClick(time, barber.id)}
                                         />
