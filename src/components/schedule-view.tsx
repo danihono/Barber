@@ -239,15 +239,15 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                 </div>
                             ))}
 
-                            <div className="col-start-1 row-start-2 -mt-3">
+                            <div className="col-start-1 row-start-2">
                                 {timeSlots.map((time) => {
                                     if (!time) return null;
                                     const isHalfHour = time.endsWith('00') || time.endsWith('30');
                                     
                                     if (isHalfHour) {
                                         return (
-                                            <div key={time} className="relative flex justify-end items-start" style={{ height: `${SLOT_HEIGHT_PX * 3}px`}}>
-                                                <span className="text-xs font-medium text-muted-foreground pr-2 -mt-2">{time}</span>
+                                            <div key={time} className="relative flex justify-end items-center" style={{ height: `${SLOT_HEIGHT_PX * 3}px`}}>
+                                                <span className="text-xs font-medium text-muted-foreground pr-2 -translate-y-1/2">{time}</span>
                                                 <div className="flex-grow border-t absolute top-0 w-full"></div>
                                             </div>
                                         )
