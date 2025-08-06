@@ -3,13 +3,14 @@ import * as React from "react";
 import { appointments as initialAppointments, barbers, customers, services, Appointment, Customer, addAppointment } from "@/lib/data";
 import { NewAppointmentSheet, AppointmentFormValues } from "./new-appointment-sheet";
 import { EditAppointmentSheet, EditAppointmentFormValues } from "./edit-appointment-sheet";
-import { BlockTimeSheet, BlockTimeFormValues } from "./block-time-sheet"; // Import BlockTimeSheet
+import { BlockTimeSheet, BlockTimeFormValues } from "./block-time-sheet";
+import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar as CalendarIcon, CheckCircle2, UserX, Lock, ChevronLeft, ChevronRight } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { format, addDays, subDays, parseISO, addMinutes } from "date-fns";
+import { format, addDays, subDays, parse, addMinutes } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -164,7 +165,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         const [hour, minute] = appointment.time.split(':').map(Number);
         const startMinutes = (hour - 9) * 60 + minute;
         const topPosition = (startMinutes / SLOT_DURATION_MIN) * SLOT_HEIGHT_PX;
-        const height = (appointment.duration / SLOT_DURATION_MIN) * SLOT_HEIGHT_PX - 2; // -2 for margin
+        const height = (appointment.duration / SLOT_DURATION_MIN) * SLOT_HEIGHT_PX - 2; 
 
         return {
             top: `${topPosition}px`,
@@ -277,7 +278,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                                     <div className="font-semibold leading-tight flex items-center gap-1"><Lock className="w-3 h-3"/> Bloqueado</div>
                                                 ) : (
                                                     <>
-                                                        <div className="text-xs opacity-90">{app.time} - {format(addMinutes(parseISO(app.date + 'T' + app.time), app.duration), 'HH:mm')}</div>
+                                                        <div className="text-xs opacity-90">{app.time} - {format(addMinutes(parse(app.time, 'HH:mm', new Date(app.date)), app.duration), 'HH:mm')}</div>
                                                         <div className="font-semibold leading-tight">{customer?.name}</div>
                                                         <div className="opacity-80 leading-tight">{service?.name}</div>
                                                         {app.status === 'concluido' && (
