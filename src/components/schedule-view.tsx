@@ -23,13 +23,7 @@ const planColors: Record<string, string> = {
     'PLANO BARBA GOLD': 'bg-plan-barba-gold/80 border-plan-barba-gold text-plan-barba-gold-foreground',
 };
 
-const appointmentColors = [
-    'bg-chart-1/80 border-chart-1',
-    'bg-chart-2/80 border-chart-2',
-    'bg-chart-3/80 border-chart-3',
-    'bg-chart-4/80 border-chart-4',
-    'bg-chart-5/80 border-chart-5',
-];
+const defaultAppointmentColor = 'bg-blue-400/80 border-blue-500';
 
 
 const SLOT_DURATION_MIN = 10;
@@ -128,31 +122,31 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         setAppointments([...initialAppointments]);
     }
 
-    const getAppointmentClasses = (appointment: Appointment | undefined, customer: Customer | null | undefined, index: number) => {
+    const getAppointmentClasses = (appointment: Appointment | undefined, customer: Customer | null | undefined) => {
         if (!appointment) return 'bg-transparent';
         
         const baseClasses = 'absolute p-2 rounded-md shadow-sm transition-all z-10 overflow-hidden text-xs text-white cursor-pointer h-full';
         
-        if (appointment.status === 'bloqueado') {
-             return cn(baseClasses, "bg-destructive border-destructive/80");
+        // Status-based colors have priority
+        switch (appointment.status) {
+            case 'concluido':
+                return cn(baseClasses, "bg-gray-400 border-gray-500 opacity-80");
+            case 'bloqueado':
+                return cn(baseClasses, "bg-slate-600 border-slate-700");
+            case 'nao_compareceu':
+            case 'cancelado':
+                return cn(baseClasses, "bg-red-500/80 border-red-600");
+            default:
+                break; // Continue to plan/default colors for 'agendado'
         }
         
-        if (appointment.status === 'concluido') {
-            return cn(baseClasses, "bg-gray-400 border-gray-500 opacity-80");
-        }
-        
+        // Plan-based colors
         if (customer && customer.plan && customer.plan !== 'Nenhum' && planColors[customer.plan]) {
             return cn(baseClasses, planColors[customer.plan]);
         }
 
-        const colorClass = appointmentColors[index % appointmentColors.length];
-
-        switch (appointment.status) {
-            case 'agendado': return cn(baseClasses, colorClass);
-            case 'cancelado': return cn(baseClasses, "bg-red-400 border-red-500");
-            case 'nao_compareceu': return cn(baseClasses, "bg-yellow-400 border-yellow-500");
-            default: return cn(baseClasses, 'bg-gray-200');
-        }
+        // Default color for 'agendado' without a special plan
+        return cn(baseClasses, defaultAppointmentColor);
     };
     
     const getAppointmentsForBarberAndDate = (barberId: string, date: Date | undefined) => {
@@ -286,13 +280,13 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                             onClick={() => handleSlotClick(time, barber.id)}
                                         />
                                     ))}
-                                    {getAppointmentsForBarberAndDate(barber.id, selectedDate).map((app, appIndex) => {
+                                    {getAppointmentsForBarberAndDate(barber.id, selectedDate).map((app) => {
                                         const customer = customers.find(c => c.id === app.customerId);
                                         const serviceNames = app.serviceIds.map(id => services.find(s => s.id === id)?.name).filter(Boolean).join(', ');
                                         return (
                                             <div 
                                                 key={app.id} 
-                                                className={cn("w-[calc(100%_-_8px)] ml-1", getAppointmentClasses(app, customer, appIndex))}
+                                                className={cn("w-[calc(100%_-_8px)] ml-1", getAppointmentClasses(app, customer))}
                                                 style={calculateAppointmentStyle(app)}
                                                 onClick={() => handleAppointmentClick(app)}
                                             >
