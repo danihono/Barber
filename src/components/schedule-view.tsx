@@ -7,13 +7,14 @@ import { EditAppointmentSheet, EditAppointmentFormValues } from "./edit-appointm
 import { BlockTimeSheet, BlockTimeFormValues } from "./block-time-sheet"; // Import BlockTimeSheet
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Calendar as CalendarIcon, CheckCircle2, UserX, Lock } from "lucide-react";
+import { Calendar as CalendarIcon, CheckCircle2, UserX, Lock, ChevronLeft, ChevronRight } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { format, parseISO } from "date-fns";
+import { format, parseISO, addDays, subDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import Image from "next/image";
 
 const planColors: Record<string, string> = {
     'PREMIUM GOLD': 'bg-plan-premium-gold/80 border-plan-premium-gold text-plan-premium-gold-foreground',
@@ -22,15 +23,14 @@ const planColors: Record<string, string> = {
     'PLANO BARBA GOLD': 'bg-plan-barba-gold/80 border-plan-barba-gold text-plan-barba-gold-foreground',
 };
 
-const planLegend = [
-    { name: 'Premium Gold', color: 'bg-plan-premium-gold' },
-    { name: 'Medio Gold', color: 'bg-plan-medio-gold' },
-    { name: 'Cabelo Gold', color: 'bg-plan-cabelo-gold' },
-    { name: 'Barba Gold', color: 'bg-plan-barba-gold' },
-    { name: 'Agendado', color: 'bg-sky-400' },
-    { name: 'Concluído', color: 'bg-gray-400' },
-    { name: 'Bloqueado', color: 'bg-destructive' },
+const appointmentColors = [
+    'bg-chart-1/80 border-chart-1',
+    'bg-chart-2/80 border-chart-2',
+    'bg-chart-3/80 border-chart-3',
+    'bg-chart-4/80 border-chart-4',
+    'bg-chart-5/80 border-chart-5',
 ];
+
 
 const SLOT_DURATION_MIN = 10;
 const SLOT_HEIGHT_PX = 16; 
@@ -56,10 +56,11 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         }
     }, []);
 
-    const timeSlots = Array.from({ length: (20 - 9) * 6 }, (_, i) => {
-        const hour = Math.floor(i / 6) + 9;
-        const minute = (i % 6) * 10;
-        if (hour >= 20 || (hour === 19 && minute > 30)) return null;
+    const timeSlots = Array.from({ length: (20 - 9) * 60 / SLOT_DURATION_MIN }, (_, i) => {
+        const totalMinutes = i * SLOT_DURATION_MIN;
+        const hour = Math.floor(totalMinutes / 60) + 9;
+        const minute = totalMinutes % 60;
+        if (hour >= 20) return null;
         return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
     }).filter(Boolean) as string[];
 
@@ -89,47 +90,38 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
     }
     
     const handleAddAppointment = (data: AppointmentFormValues | BlockTimeFormValues) => {
-        const isBlock = 'status' in data && data.status === 'bloqueado';
-    
-        const newAppointment: Appointment = {
+         addAppointment({
             id: `app-${Date.now()}-${Math.random()}`,
+            ...data,
             date: format(data.date, 'yyyy-MM-dd'),
-            time: data.time,
-            barberId: data.barberId,
-            duration: data.duration,
-            status: isBlock ? 'bloqueado' : 'agendado',
-            customerId: isBlock ? 'blocked' : data.customerId,
-            serviceId: isBlock ? 'blocked' : data.serviceId,
-        };
-        
-        addAppointment(newAppointment);
-        // Force re-render by creating a new array
-        setAppointments(prev => [...prev, newAppointment]);
+            status: 'status' in data ? data.status : 'agendado',
+            customerId: 'customerId' in data ? data.customerId : 'blocked',
+            serviceId: 'serviceId' in data ? data.serviceId : 'blocked',
+        });
+        setAppointments([...initialAppointments]);
         setIsNewSheetOpen(false);
         setIsBlockSheetOpen(false);
     }
     
     const handleUpdateAppointment = (updatedData: EditAppointmentFormValues) => {
         const formattedDate = format(updatedData.date, 'yyyy-MM-dd');
-        setAppointments(prev => 
-            prev.map(app => 
-                app.id === updatedData.id 
-                ? { 
-                    ...app, 
-                    ...updatedData,
-                    date: formattedDate,
-                  } 
-                : app
-            )
-        );
+        const index = initialAppointments.findIndex(app => app.id === updatedData.id);
+        if (index !== -1) {
+            initialAppointments[index] = { ...initialAppointments[index], ...updatedData, date: formattedDate };
+        }
+        setAppointments([...initialAppointments]);
         setIsEditSheetOpen(false);
     }
     
     const handleDeleteAppointment = (appointmentId: string) => {
-        setAppointments(prev => prev.filter(app => app.id !== appointmentId));
+        const index = initialAppointments.findIndex(app => app.id === appointmentId);
+        if (index > -1) {
+            initialAppointments.splice(index, 1);
+        }
+        setAppointments([...initialAppointments]);
     }
 
-    const getAppointmentClasses = (appointment: Appointment | undefined, customer: Customer | null | undefined) => {
+    const getAppointmentClasses = (appointment: Appointment | undefined, customer: Customer | null | undefined, index: number) => {
         if (!appointment) return 'bg-transparent';
         
         const baseClasses = 'absolute p-2 rounded-md shadow-sm transition-all z-10 overflow-hidden text-xs text-white cursor-pointer h-full';
@@ -146,8 +138,10 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
             return cn(baseClasses, planColors[customer.plan]);
         }
 
+        const colorClass = appointmentColors[index % appointmentColors.length];
+
         switch (appointment.status) {
-            case 'agendado': return cn(baseClasses, "bg-sky-400 border-sky-500");
+            case 'agendado': return cn(baseClasses, colorClass);
             case 'cancelado': return cn(baseClasses, "bg-red-400 border-red-500");
             case 'nao_compareceu': return cn(baseClasses, "bg-yellow-400 border-yellow-500");
             default: return cn(baseClasses, 'bg-gray-200');
@@ -164,7 +158,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         const [hour, minute] = appointment.time.split(':').map(Number);
         const startMinutes = (hour - 9) * 60 + minute;
         const topPosition = (startMinutes / SLOT_DURATION_MIN) * SLOT_HEIGHT_PX;
-        const height = (appointment.duration / SLOT_DURATION_MIN) * SLOT_HEIGHT_PX;
+        const height = (appointment.duration / SLOT_DURATION_MIN) * SLOT_HEIGHT_PX - 2; // -2 for margin
 
         return {
             top: `${topPosition}px`,
@@ -174,23 +168,34 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
 
     const displayBarbers = viewMode === 'barber' && barberId ? barbers.filter(b => b.id === barberId) : barbers;
 
+    const getBarberImage = (name: string) => {
+        if (name === 'Everton') return "https://i.postimg.cc/RqbTZn2b/kling-20250805-Image-Reference-An-ultra-2024-0.png";
+        if (name === 'Raimundo') return "https://i.postimg.cc/bdvTPRVt/kling-20250805-Image-Reference-An-ultra-r-2072-0.png";
+        if (name === 'Eduardo') return "https://i.postimg.cc/F7dVdH4F/kling-20250805-Image-Reference-An-ultra-r-2070-0.png";
+        return `https://placehold.co/100x100.png`;
+    }
+
+    const handleDateChange = (offset: number) => {
+        if (selectedDate) {
+            const newDate = offset > 0 ? addDays(selectedDate, 1) : subDays(selectedDate, 1);
+            setSelectedDate(newDate);
+        }
+    }
+
     return (
         <>
-            <Card className="h-full flex flex-col">
-                <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center sm:justify-between gap-4">
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                         {viewMode === 'admin' && <CardTitle className="font-headline">Agenda do Dia</CardTitle>}
+            <Card className="h-full flex flex-col shadow-none border-0">
+                <CardHeader className="flex flex-col sm:flex-row items-center sm:justify-between gap-4 p-4 border-b">
+                    <div className="flex items-center gap-2">
+                        <Button variant="outline" onClick={() => setSelectedDate(new Date())}>Hoje</Button>
+                        <Button variant="ghost" size="icon" onClick={() => handleDateChange(-1)}><ChevronLeft className="w-4 h-4" /></Button>
                         <Popover>
                             <PopoverTrigger asChild>
                                 <Button
-                                variant={"outline"}
-                                className={cn(
-                                    "w-full sm:w-[280px] justify-start text-left font-normal",
-                                    !selectedDate && "text-muted-foreground"
-                                )}
+                                variant={"ghost"}
+                                className={cn("w-full sm:w-[280px] justify-center text-left font-semibold text-lg", !selectedDate && "text-muted-foreground")}
                                 >
-                                <CalendarIcon className="mr-2 h-4 w-4" />
-                                {selectedDate ? format(selectedDate, "PPP", { locale: ptBR }) : <span>Escolha uma data</span>}
+                                {selectedDate ? format(selectedDate, "eeee, dd 'de' MMMM 'de' yyyy", { locale: ptBR }) : <span>Escolha uma data</span>}
                                 </Button>
                             </PopoverTrigger>
                             <PopoverContent className="w-auto p-0">
@@ -203,8 +208,9 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                 />
                             </PopoverContent>
                         </Popover>
+                         <Button variant="ghost" size="icon" onClick={() => handleDateChange(1)}><ChevronRight className="w-4 h-4" /></Button>
                     </div>
-                     <div className="flex flex-col items-end gap-2">
+                     <div className="flex items-center gap-2">
                         {viewMode === 'admin' && (
                              <NewAppointmentSheet 
                                 open={isNewSheetOpen} 
@@ -213,27 +219,18 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                 onSuccess={handleAddAppointment}
                             />
                         )}
-                         <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-xs mt-2">
-                            {planLegend.map(item => (
-                                <div key={item.name} className="flex items-center gap-2">
-                                    <div className={cn("h-3 w-3 rounded-full", item.color)} />
-                                    <span>{item.name}</span>
-                                </div>
-                            ))}
-                        </div>
                     </div>
                 </CardHeader>
-                <CardContent className="flex-1 p-2 sm:p-6 min-h-0">
+                <CardContent className="flex-1 p-0 min-h-0">
                    <ScrollArea className="h-full w-full">
                         <div className={`relative grid grid-cols-[auto_repeat(${displayBarbers.length},1fr)]`}>
-                             <div className="col-start-1 row-start-1 sticky top-0 bg-background z-20">
-                                <div className="h-12 flex items-end justify-center">
-                                    <span className="text-sm font-medium text-muted-foreground px-2">Hora</span>
-                                </div>
+                             <div className="col-start-1 row-start-1 sticky top-0 bg-background z-20 pr-4">
+                                <div className="h-24 flex items-end justify-center">&nbsp;</div>
                             </div>
                             {displayBarbers.map((barber, index) => (
                                 <div key={barber.id} className={`col-start-${index + 2} row-start-1 sticky top-0 bg-background z-20`}>
-                                     <div className="h-12 flex items-end justify-center border-l">
+                                     <div className="h-24 flex flex-col items-center justify-end border-l pb-2">
+                                        <Image src={getBarberImage(barber.name)} alt={barber.name} width={40} height={40} className="rounded-full border-2 border-primary object-cover mb-2" data-ai-hint="man portrait"/>
                                         <span className="p-2 text-sm font-medium text-center">{barber.name}</span>
                                     </div>
                                 </div>
@@ -241,18 +238,18 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
 
                             <div className="col-start-1 row-start-2">
                                 {timeSlots.map((time) => {
-                                    if (!time) return null;
-                                    const isHalfHour = time.endsWith('00') || time.endsWith('30');
-                                    
-                                    if (isHalfHour) {
-                                        return (
-                                            <div key={time} className="relative flex justify-end items-center" style={{ height: `${SLOT_HEIGHT_PX * 3}px`}}>
-                                                <span className="text-xs font-medium text-muted-foreground pr-2 -translate-y-1/2">{time}</span>
-                                                <div className="flex-grow border-t absolute top-0 w-full"></div>
+                                    if (!time || !time.endsWith('00')) return null;
+                                    const hour = parseInt(time.split(':')[0], 10);
+                                    const ampm = hour < 12 ? 'am' : 'pm';
+                                    const displayHour = hour > 12 ? hour - 12 : hour;
+                                    return (
+                                        <div key={time} className="relative text-right pr-4" style={{ height: `${SLOT_HEIGHT_PX * 6}px`}}>
+                                            <div className="absolute -top-3 w-full">
+                                                <span className="text-sm font-semibold text-foreground">{displayHour}:00</span>
+                                                <span className="text-xs text-muted-foreground ml-1">{ampm}</span>
                                             </div>
-                                        )
-                                    }
-                                    return null;
+                                        </div>
+                                    )
                                 })}
                             </div>
                             
@@ -266,13 +263,13 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                             onClick={() => handleSlotClick(time, barber.id)}
                                         />
                                     ))}
-                                    {getAppointmentsForBarberAndDate(barber.id, selectedDate).map(app => {
+                                    {getAppointmentsForBarberAndDate(barber.id, selectedDate).map((app, appIndex) => {
                                         const customer = customers.find(c => c.id === app.customerId);
                                         const service = services.find(s => s.id === app.serviceId);
                                         return (
                                             <div 
                                                 key={app.id} 
-                                                className={cn("w-[calc(100%_+_1px)] -ml-px", getAppointmentClasses(app, customer))}
+                                                className={cn("w-[calc(100%_-_8px)] ml-1", getAppointmentClasses(app, customer, appIndex))}
                                                 style={calculateAppointmentStyle(app)}
                                                 onClick={() => handleAppointmentClick(app)}
                                             >
@@ -280,11 +277,9 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                                     <div className="font-semibold leading-tight flex items-center gap-1"><Lock className="w-3 h-3"/> Bloqueado</div>
                                                 ) : (
                                                     <>
+                                                        <div className="text-xs opacity-90">{app.time} - {format(addMinutes(parse(app.time, 'HH:mm', new Date()), app.duration), 'HH:mm')}</div>
                                                         <div className="font-semibold leading-tight">{customer?.name}</div>
                                                         <div className="opacity-80 leading-tight">{service?.name}</div>
-                                                        {customer?.plan && customer.plan !== "Nenhum" && (
-                                                            <div className="font-bold opacity-85 mt-1 leading-tight">{customer.plan}</div>
-                                                        )}
                                                         {app.status === 'concluido' && (
                                                             <div className="flex items-center mt-1">
                                                                 <CheckCircle2 className="w-3 h-3 mr-1" />
@@ -349,4 +344,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
             )}
         </>
     );
+}
+function addMinutes(date: Date, minutes: number): Date {
+    return new Date(date.getTime() + minutes * 60000);
 }

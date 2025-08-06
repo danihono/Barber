@@ -674,11 +674,11 @@ const getDay = (dayOffset: number) => {
 }
 
 export let appointments: Appointment[] = [
-    { id: '101', customerId: '515418', barberId: '1', serviceId: '2', date: getDay(0), time: '10:00', duration: 45, status: 'agendado' },
-    { id: '102', customerId: '515419', barberId: '2', serviceId: '1', date: getDay(0), time: '11:00', duration: 30, status: 'agendado' },
+    { id: '101', customerId: '515418', barberId: '1', serviceId: '2', date: getDay(0), time: '09:00', duration: 60, status: 'agendado' },
+    { id: '102', customerId: '515419', barberId: '2', serviceId: '1', date: getDay(0), time: '09:00', duration: 60, status: 'agendado' },
     { id: '103', customerId: '515420', barberId: '1', serviceId: '2', date: getDay(1), time: '14:00', duration: 45, status: 'agendado' },
-    { id: '104', customerId: '515421', barberId: '3', serviceId: '1', date: getDay(2), time: '09:00', duration: 30, status: 'agendado' },
-    { id: '105', customerId: '515422', barberId: '2', serviceId: '3', date: getDay(2), time: '15:00', duration: 30, status: 'agendado' },
+    { id: '104', customerId: '515421', barberId: '3', serviceId: '1', date: getDay(0), time: '10:00', duration: 45, status: 'agendado' },
+    { id: '105', customerId: '515422', barberId: '2', serviceId: '3', date: getDay(0), time: '11:30', duration: 45, status: 'agendado' },
     { id: '106', customerId: '515426', barberId: '1', serviceId: '6', date: '2024-03-25', time: '16:00', duration: 45, status: 'concluido', amountPaid: 50 },
     { id: '107', customerId: '515418', barberId: '2', serviceId: '5', date: '2024-04-10', time: '12:00', duration: 15, status: 'concluido', amountPaid: 35 },
     { id: '108', customerId: '515420', barberId: '3', serviceId: '13', date: '2024-04-12', time: '18:00', duration: 90, status: 'concluido', amountPaid: 150 },
@@ -764,13 +764,19 @@ export const contracts: Contract[] = [
 ];
 
 
-export function addAppointment(appointment: Appointment) {
-    appointments.push(appointment);
+export function addAppointment(appointment: Omit<Appointment, 'id'>) {
+    const newAppointment: Appointment = {
+        id: `app-${Date.now()}-${Math.random()}`,
+        ...appointment,
+    };
+    appointments.push(newAppointment);
+    return newAppointment;
 }
     
     
 
     
+
 
 
 
