@@ -15,7 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Calendar } from "@/components/ui/calendar"
 import { useToast } from "@/hooks/use-toast"
-import { customers, barbers, services, Customer } from "@/lib/data"
+import { customers, barbers, services, Customer, addAppointment } from "@/lib/data"
 import { cn } from "@/lib/utils"
 import { Input } from "./ui/input"
 import { Badge } from "./ui/badge"
@@ -92,8 +92,8 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                 customerId: "",
                 serviceId: "",
                 barberId: "",
-                duration: service?.duration || 30,
-                ...defaultValues
+                ...defaultValues,
+                duration: service?.duration || defaultValues.duration || 30,
             });
             setSelectedCustomer(customer || null);
         }
@@ -101,7 +101,16 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
 
 
     function onSubmit(data: AppointmentFormValues) {
-        onSuccess?.(data);
+        addAppointment({
+            id: `app-${Date.now()}-${Math.random()}`,
+            customerId: data.customerId,
+            barberId: data.barberId,
+            serviceId: data.serviceId,
+            date: format(data.date, 'yyyy-MM-dd'),
+            time: data.time,
+            duration: data.duration,
+            status: 'agendado',
+        });
         toast({
             title: "Agendamento Criado",
             description: "O novo agendamento foi adicionado à agenda.",
