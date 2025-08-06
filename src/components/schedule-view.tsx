@@ -92,7 +92,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         const isBlock = 'status' in data && data.status === 'bloqueado';
     
         const newAppointment: Appointment = {
-            id: `app-${Date.now()}`,
+            id: `app-${Date.now()}-${Math.random()}`,
             date: format(data.date, 'yyyy-MM-dd'),
             time: data.time,
             barberId: data.barberId,
@@ -245,13 +245,13 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                     const isHalfHour = time.endsWith('30');
                                     if (isFullHour || isHalfHour) {
                                         return (
-                                            <div key={time} className="relative h-10 flex justify-center items-center">
+                                            <div key={time} className="relative h-40 flex justify-center items-center">
                                                 <span className="text-sm font-medium text-muted-foreground pr-2">{time}</span>
                                                 <div className="flex-grow border-t"></div>
                                             </div>
                                         )
                                     }
-                                    return <div key={time} className="h-10"></div>
+                                    return <div key={time} className="h-40"></div>
                                 })}
                             </div>
 
@@ -260,7 +260,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                     {timeSlots.map((time) => (
                                         <div 
                                             key={time} 
-                                            className="h-5 border-t cursor-pointer hover:bg-muted/50"
+                                            className="h-20 border-t cursor-pointer hover:bg-muted/50"
                                             onClick={() => handleSlotClick(time, barber.id)}
                                         />
                                     ))}
