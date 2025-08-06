@@ -43,7 +43,7 @@ export type Appointment = {
     duration: number; // in minutes
     status: 'agendado' | 'concluido' | 'cancelado' | 'nao_compareceu' | 'bloqueado';
     amountPaid?: number;
-    paymentMethod?: 'dinheiro' | 'cartao_credito' | 'cartao_debito' | 'pix' | 'pendente';
+    paymentMethod?: 'dinheiro' | 'cartao_credito' | 'cartao_debito' | 'pix' | 'pendente' | 'outros_plano';
 };
 
 export type Contract = {
@@ -701,7 +701,7 @@ export const contracts: Contract[] = [
     {id: '13', customerId: '900411', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativa'},
     {id: '14', customerId: '900419', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-24', status: 'Ativo'},
     {id: '15', customerId: '900423', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-19', status: 'Ativa'},
-    {id: '16', customerId: '900425', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-22', status: 'Ativo'},
+    {id: '16', customerId: '900425', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-22', status: 'Ativa'},
     {id: '17', customerId: '900429', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-25', status: 'Ativa'},
     {id: '18', customerId: '900430', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-17', status: 'Ativa'},
     {id: '19', customerId: '900431', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-24', status: 'Ativa'},
@@ -784,6 +784,7 @@ export function addAppointment(appointment: Omit<Appointment, 'id' | 'duration' 
     
 
     
+
 
 
 
