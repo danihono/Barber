@@ -1,6 +1,5 @@
 "use client"
 import * as React from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { appointments as initialAppointments, barbers, customers, services, Appointment, Customer, addAppointment } from "@/lib/data";
 import { NewAppointmentSheet, AppointmentFormValues } from "./new-appointment-sheet";
 import { EditAppointmentSheet, EditAppointmentFormValues } from "./edit-appointment-sheet";
@@ -10,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar as CalendarIcon, CheckCircle2, UserX, Lock, ChevronLeft, ChevronRight } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { format, addDays, subDays, parse } from "date-fns";
+import { format, addDays, subDays, parseISO, addMinutes } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -247,8 +246,8 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                 {halfHourSlots.map((time) => {
                                     const height = SLOT_HEIGHT_PX * 3;
                                     return (
-                                        <div key={time} className="relative flex items-center justify-end" style={{ height: `${height}px` }}>
-                                             <span className="text-xs text-muted-foreground -mt-3">{time}</span>
+                                        <div key={time} className="relative text-xs text-muted-foreground flex items-center justify-end" style={{ height: `${height}px` }}>
+                                             <span className="relative -top-2">{time}</span>
                                         </div>
                                     )
                                 })}
@@ -278,7 +277,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                                     <div className="font-semibold leading-tight flex items-center gap-1"><Lock className="w-3 h-3"/> Bloqueado</div>
                                                 ) : (
                                                     <>
-                                                        <div className="text-xs opacity-90">{app.time} - {format(addMinutes(parse(app.time, 'HH:mm', new Date()), app.duration), 'HH:mm')}</div>
+                                                        <div className="text-xs opacity-90">{app.time} - {format(addMinutes(parseISO(app.date + 'T' + app.time), app.duration), 'HH:mm')}</div>
                                                         <div className="font-semibold leading-tight">{customer?.name}</div>
                                                         <div className="opacity-80 leading-tight">{service?.name}</div>
                                                         {app.status === 'concluido' && (
@@ -346,10 +345,3 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         </>
     );
 }
-function addMinutes(date: Date, minutes: number): Date {
-    return new Date(date.getTime() + minutes * 60000);
-}
-
-
-
-
