@@ -64,11 +64,10 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
     }).filter(Boolean) as string[];
     
-    const halfHourSlots = Array.from({ length: (20 - 9) * 2 }, (_, i) => {
-        const hour = Math.floor(i / 2) + 9;
-        const minute = (i % 2) * 30;
+    const hourSlots = Array.from({ length: (20 - 9) }, (_, i) => {
+        const hour = i + 9;
         if (hour >= 20) return null;
-        return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+        return `${hour.toString().padStart(2, '0')}:00`;
     }).filter(Boolean) as string[];
 
     const handleSlotClick = (time: string, clickedBarberId: string) => {
@@ -232,7 +231,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                    <ScrollArea className="h-full w-full">
                         <div className={`relative grid grid-cols-[auto_repeat(${displayBarbers.length},1fr)]`}>
                              <div className="col-start-1 row-start-1 sticky top-0 bg-background z-20 pr-4">
-                                <div className="h-28 flex items-end justify-center">&nbsp;</div>
+                                <div className="h-28 flex items-end justify-center pb-2">&nbsp;</div>
                             </div>
                             {displayBarbers.map((barber, index) => (
                                 <div key={barber.id} className={`col-start-${index + 2} row-start-1 sticky top-0 bg-background z-20`}>
@@ -244,10 +243,10 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                             ))}
 
                             <div className="col-start-1 row-start-2 text-right pr-4">
-                                {halfHourSlots.map((time) => {
-                                    const height = SLOT_HEIGHT_PX * 3;
+                                {hourSlots.map((time) => {
+                                    const height = SLOT_HEIGHT_PX * 6;
                                     return (
-                                        <div key={time} className="relative text-xs text-muted-foreground flex items-center justify-end" style={{ height: `${height}px` }}>
+                                        <div key={time} className="relative text-xs text-muted-foreground flex justify-end" style={{ height: `${height}px` }}>
                                              <span className="relative -top-2">{time}</span>
                                         </div>
                                     )
