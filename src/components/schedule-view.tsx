@@ -33,7 +33,7 @@ const planLegend = [
 ];
 
 const SLOT_DURATION_MIN = 10;
-const SLOT_HEIGHT_PX = 16; // Adjusted from 20 to 16 for a more compact view
+const SLOT_HEIGHT_PX = 16; 
 
 type ScheduleViewProps = {
     viewMode?: 'admin' | 'barber';
@@ -172,7 +172,6 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
     };
 
     const displayBarbers = viewMode === 'barber' && barberId ? barbers.filter(b => b.id === barberId) : barbers;
-    const timeGridHeight = SLOT_HEIGHT_PX * 6; // 1 hour = 6 * 10min slots
 
     return (
         <>
@@ -225,7 +224,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                 </CardHeader>
                 <CardContent className="flex-1 p-2 sm:p-6 min-h-0">
                    <ScrollArea className="h-full w-full">
-                        <div className={`relative grid grid-cols-[auto_repeat(${displayBarbers.length},1fr)] max-w-4xl mx-auto p-4`}>
+                        <div className={`relative grid grid-cols-[auto_repeat(${displayBarbers.length},1fr)]`}>
                              <div className="col-start-1 row-start-1 sticky top-0 bg-background z-20">
                                 <div className="h-12 flex items-end justify-center">
                                     <span className="text-sm font-medium text-muted-foreground px-2">Hora</span>
@@ -240,28 +239,28 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                             ))}
 
                             <div className="col-start-1 row-start-2 -mt-3">
-                                {timeSlots.map(time => {
+                                {timeSlots.map((time, index) => {
                                     if (!time) return null;
-                                    const isFullHour = time.endsWith('00');
-                                    const isHalfHour = time.endsWith('30');
-                                    if (isFullHour || isHalfHour) {
+                                    const isHalfHour = time.endsWith('00') || time.endsWith('30');
+                                    
+                                    if (isHalfHour && index % 3 === 0) {
                                         return (
-                                            <div key={time} className="relative flex justify-center items-center" style={{ height: `${timeGridHeight / 2}px`}}>
-                                                <span className="text-sm font-medium text-muted-foreground pr-2">{time}</span>
-                                                <div className="flex-grow border-t"></div>
+                                            <div key={time} className="relative flex justify-end items-start" style={{ height: `${SLOT_HEIGHT_PX * 3}px`}}>
+                                                <span className="text-xs font-medium text-muted-foreground pr-2 -mt-2">{time}</span>
+                                                <div className="flex-grow border-t absolute top-0 w-full"></div>
                                             </div>
                                         )
                                     }
-                                    return <div key={time} style={{height: `${timeGridHeight / 2}px`}}></div>
+                                    return null;
                                 })}
                             </div>
-
+                            
                             {displayBarbers.map((barber, index) => (
                                 <div key={barber.id} className={`col-start-${index + 2} row-start-2 relative border-l`}>
-                                    {timeSlots.map((time) => (
+                                    {timeSlots.map((time, i) => (
                                         <div 
                                             key={time} 
-                                            className="border-t cursor-pointer hover:bg-muted/50"
+                                            className={cn("border-t cursor-pointer hover:bg-muted/50", {"border-dashed": (i % 3 !== 0)})}
                                             style={{ height: `${SLOT_HEIGHT_PX}px`}}
                                             onClick={() => handleSlotClick(time, barber.id)}
                                         />
