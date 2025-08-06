@@ -24,14 +24,8 @@ export default function AgendarPage() {
 
     const handleLogin = () => {
         if (loginInput) {
-            const cleanInputCpf = loginInput.replace(/\D/g, '');
-            let customer: Customer | undefined;
-            
-            if (cleanInputCpf.length > 0 && !isNaN(Number(cleanInputCpf))) {
-                 customer = customers.find(c => c.cpf && c.cpf.replace(/\D/g, '') === cleanInputCpf);
-            } else {
-                 customer = customers.find(c => c.name.toLowerCase() === loginInput.toLowerCase());
-            }
+            const cleanInputPhone = loginInput.replace(/\D/g, '');
+            const customer = customers.find(c => c.phone.replace(/\D/g, '') === cleanInputPhone);
             
             if (customer) {
                 setAuthenticatedCustomer(customer);
@@ -40,7 +34,7 @@ export default function AgendarPage() {
                 toast({
                     variant: "destructive",
                     title: "Cliente não encontrado",
-                    description: "Não encontramos um cliente com o CPF ou nome fornecido. Verifique os dados e tente novamente.",
+                    description: "Não encontramos um cliente com o telefone fornecido. Verifique o número e tente novamente.",
                 })
             }
         }
@@ -118,14 +112,14 @@ export default function AgendarPage() {
                     <>
                         <CardHeader className="text-center">
                             <CardTitle className="text-3xl font-bold">Bem-vindo!</CardTitle>
-                            <CardDescription>Para começar, digite seu CPF ou Nome para identificarmos seu cadastro.</CardDescription>
+                            <CardDescription>Para começar, digite seu número de telefone para identificarmos seu cadastro.</CardDescription>
                         </CardHeader>
                         <CardContent className="flex flex-col items-center gap-4 p-8">
                             <div className="w-full max-w-sm">
-                                <Label htmlFor="login" className="sr-only">CPF ou Nome</Label>
+                                <Label htmlFor="login" className="sr-only">Telefone</Label>
                                 <Input 
                                     id="login" 
-                                    placeholder="Digite seu CPF ou Nome" 
+                                    placeholder="Digite seu número de telefone" 
                                     value={loginInput} 
                                     onChange={(e) => setLoginInput(e.target.value)} 
                                     className="text-center text-lg"
