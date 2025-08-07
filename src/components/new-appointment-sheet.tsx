@@ -71,7 +71,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                 const service = services.find(s => s.id === serviceId);
                 return acc + (service?.duration || 0);
             }, 0);
-            form.setValue("duration", totalDuration);
+            form.setValue("duration", totalDuration > 0 ? totalDuration : 30);
         } else {
             form.setValue("duration", 30);
         }
@@ -172,7 +172,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                                                 </Button>
                                             </FormControl>
                                         </PopoverTrigger>
-                                        <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
+                                        <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start" onMouseDown={(e) => e.preventDefault()}>
                                             <Command>
                                                 <CommandInput placeholder="Pesquisar cliente..."/>
                                                 <CommandEmpty>Nenhum cliente encontrado.</CommandEmpty>
@@ -182,11 +182,8 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                                                             <CommandItem
                                                                 value={customer.name}
                                                                 key={customer.id}
-                                                                onSelect={(currentValue) => {
-                                                                    const customerId = customers.find(c => c.name.toLowerCase() === currentValue.toLowerCase())?.id
-                                                                    if (customerId) {
-                                                                        form.setValue("customerId", customerId)
-                                                                    }
+                                                                onSelect={() => {
+                                                                    form.setValue("customerId", customer.id)
                                                                     setPopoverOpen(false)
                                                                 }}
                                                             >
