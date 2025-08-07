@@ -49,6 +49,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
     const { toast } = useToast()
     const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
     const [popoverOpen, setPopoverOpen] = useState(false)
+    const [customerSearch, setCustomerSearch] = useState("")
 
     const form = useForm<AppointmentFormValues>({
         resolver: zodResolver(appointmentSchema),
@@ -127,6 +128,10 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
         }
     }
 
+    const filteredCustomers = customers.filter(customer =>
+      customer.name.toLowerCase().includes(customerSearch.toLowerCase())
+    );
+
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
             {children ?? (
@@ -172,12 +177,16 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                                                 </Button>
                                             </FormControl>
                                         </PopoverTrigger>
-                                        <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start" onMouseDown={(e) => e.preventDefault()}>
+                                        <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
                                             <Command>
-                                                <CommandInput placeholder="Pesquisar cliente..." />
+                                                <CommandInput 
+                                                    placeholder="Pesquisar cliente..." 
+                                                    value={customerSearch}
+                                                    onValueChange={setCustomerSearch}
+                                                />
                                                 <CommandEmpty>Nenhum cliente encontrado.</CommandEmpty>
                                                 <CommandGroup>
-                                                    {customers.map((customer) => (
+                                                    {filteredCustomers.map((customer) => (
                                                         <CommandItem
                                                             value={customer.name}
                                                             key={customer.id}
