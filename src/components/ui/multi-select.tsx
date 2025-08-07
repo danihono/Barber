@@ -2,9 +2,16 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { Check, X, ChevronsUpDown } from "lucide-react"
+import { Check, ChevronsUpDown } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+} from "@/components/ui/command"
 import {
   Popover,
   PopoverContent,
@@ -35,23 +42,13 @@ function MultiSelect({
   ...props
 }: MultiSelectProps) {
   const [open, setOpen] = React.useState(false)
-  const [pendingSelected, setPendingSelected] = React.useState(selected)
-
-  React.useEffect(() => {
-    setPendingSelected(selected)
-  }, [selected, open])
 
   const handleSelect = (value: string) => {
-    setPendingSelected((prev) =>
-      prev.includes(value)
-        ? prev.filter((item) => item !== value)
-        : [...prev, value]
+    onChange(
+      selected.includes(value)
+        ? selected.filter((item) => item !== value)
+        : [...selected, value]
     )
-  }
-
-  const handleConfirm = () => {
-    onChange(pendingSelected)
-    setOpen(false)
   }
 
   return (
@@ -66,18 +63,17 @@ function MultiSelect({
         >
           <div className="flex gap-1 flex-wrap">
             {selected.length > 0 ? (
-              selected.map((value) => {
-                const option = options.find((opt) => opt.value === value)
-                return (
+              options
+                .filter((opt) => selected.includes(opt.value))
+                .map((option) => (
                   <Badge
-                    key={value}
+                    key={option.value}
                     variant="secondary"
                     className="mr-1"
                   >
-                    {option?.label}
+                    {option.label}
                   </Badge>
-                )
-              })
+                ))
             ) : (
               <span className="text-muted-foreground">{placeholder}</span>
             )}
@@ -86,35 +82,28 @@ function MultiSelect({
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-full p-0" align="start">
-        <ScrollArea className="max-h-72">
-           <div className="p-1">
-             {options.map((option) => (
-                <Button
-                    variant="ghost"
-                    key={option.value}
-                    onClick={() => handleSelect(option.value)}
-                    className="w-full justify-start font-normal gap-2"
+         <Command>
+          <CommandInput placeholder="Pesquisar..." />
+          <CommandEmpty>Nenhuma opção encontrada.</CommandEmpty>
+          <CommandGroup>
+            <ScrollArea className="max-h-64">
+              {options.map((option) => (
+                <CommandItem
+                  key={option.value}
+                  onSelect={() => handleSelect(option.value)}
                 >
-                    <div className="w-4 h-4 flex items-center justify-center border rounded-sm">
-                         <Check
-                            className={cn(
-                            "h-3 w-3",
-                            pendingSelected.includes(option.value)
-                                ? "opacity-100"
-                                : "opacity-0"
-                            )}
-                        />
-                    </div>
-                    {option.label}
-                </Button>
-            ))}
-           </div>
-        </ScrollArea>
-        <div className="p-2 border-t">
-          <Button onClick={handleConfirm} className="w-full">
-            Confirmar
-          </Button>
-        </div>
+                  <Check
+                    className={cn(
+                      "mr-2 h-4 w-4",
+                      selected.includes(option.value) ? "opacity-100" : "opacity-0"
+                    )}
+                  />
+                  {option.label}
+                </CommandItem>
+              ))}
+            </ScrollArea>
+          </CommandGroup>
+        </Command>
       </PopoverContent>
     </Popover>
   )
