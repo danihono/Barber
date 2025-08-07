@@ -172,7 +172,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                                                 </Button>
                                             </FormControl>
                                         </PopoverTrigger>
-                                        <PopoverContent className="w-full p-0">
+                                        <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start" onMouseDown={(e) => e.preventDefault()}>
                                             <Command>
                                                 <CommandInput placeholder="Pesquisar cliente..." />
                                                 <CommandEmpty>Nenhum cliente encontrado.</CommandEmpty>
