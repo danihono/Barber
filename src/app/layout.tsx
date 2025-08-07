@@ -6,6 +6,9 @@ import { MainLayout } from '@/components/main-layout';
 export const metadata: Metadata = {
   title: 'CartelBarber',
   description: 'Gerencie sua barbearia com facilidade.',
+  icons: {
+    icon: '/favicon.svg',
+  },
 };
 
 export default function RootLayout({
