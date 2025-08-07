@@ -17,7 +17,7 @@ import { Input } from "./ui/input"
 import { Badge } from "./ui/badge"
 import { MultiSelect, Option } from "./ui/multi-select"
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover"
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from "./ui/command"
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "./ui/command"
 import { cn } from "@/lib/utils"
 
 const appointmentSchema = z.object({
@@ -49,7 +49,6 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
     const { toast } = useToast()
     const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
     const [popoverOpen, setPopoverOpen] = useState(false)
-    const [customerSearch, setCustomerSearch] = useState("")
 
     const form = useForm<AppointmentFormValues>({
         resolver: zodResolver(appointmentSchema),
@@ -128,10 +127,6 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
         }
     }
 
-    const filteredCustomers = customers.filter(customer =>
-      customer.name.toLowerCase().includes(customerSearch.toLowerCase())
-    );
-
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
             {children ?? (
@@ -179,34 +174,35 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                                         </PopoverTrigger>
                                         <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
                                             <Command>
-                                                <CommandInput 
-                                                    placeholder="Pesquisar cliente..." 
-                                                    value={customerSearch}
-                                                    onValueChange={setCustomerSearch}
-                                                />
+                                                <CommandInput placeholder="Pesquisar cliente..."/>
                                                 <CommandEmpty>Nenhum cliente encontrado.</CommandEmpty>
-                                                <CommandGroup>
-                                                    {filteredCustomers.map((customer) => (
-                                                        <CommandItem
-                                                            value={customer.name}
-                                                            key={customer.id}
-                                                            onSelect={() => {
-                                                                form.setValue("customerId", customer.id)
-                                                                setPopoverOpen(false)
-                                                            }}
-                                                        >
-                                                            <Check
-                                                                className={cn(
-                                                                    "mr-2 h-4 w-4",
-                                                                    customer.id === field.value
-                                                                        ? "opacity-100"
-                                                                        : "opacity-0"
-                                                                )}
-                                                            />
-                                                            {customer.name}
-                                                        </CommandItem>
-                                                    ))}
-                                                </CommandGroup>
+                                                <CommandList>
+                                                    <CommandGroup>
+                                                        {customers.map((customer) => (
+                                                            <CommandItem
+                                                                value={customer.name}
+                                                                key={customer.id}
+                                                                onSelect={(currentValue) => {
+                                                                    const customerId = customers.find(c => c.name.toLowerCase() === currentValue.toLowerCase())?.id
+                                                                    if (customerId) {
+                                                                        form.setValue("customerId", customerId)
+                                                                    }
+                                                                    setPopoverOpen(false)
+                                                                }}
+                                                            >
+                                                                <Check
+                                                                    className={cn(
+                                                                        "mr-2 h-4 w-4",
+                                                                        customer.id === field.value
+                                                                            ? "opacity-100"
+                                                                            : "opacity-0"
+                                                                    )}
+                                                                />
+                                                                {customer.name}
+                                                            </CommandItem>
+                                                        ))}
+                                                    </CommandGroup>
+                                                </CommandList>
                                             </Command>
                                         </PopoverContent>
                                     </Popover>
