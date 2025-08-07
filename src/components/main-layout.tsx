@@ -25,7 +25,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                     <SidebarFooter className="p-2 mt-auto">
                         <div className="flex items-center gap-2 p-2 rounded-md bg-sidebar-accent/50">
                             <Avatar className="h-9 w-9">
-                                <AvatarImage src="https://i.postimg.cc/PqYJzZzN/ocartel-logo.png" alt="Admin" />
+                                <AvatarImage src="https://i.postimg.cc/RqbTZn2b/kling-20250805-Image-Reference-An-ultra-2024-0.png" alt="Admin" />
                                 <AvatarFallback>A</AvatarFallback>
                             </Avatar>
                             <div className="flex flex-col group-data-[collapsible=icon]:hidden">
