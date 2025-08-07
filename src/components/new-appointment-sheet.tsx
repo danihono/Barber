@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
-import { PlusCircle } from "lucide-react"
+import { PlusCircle, Check, ChevronsUpDown } from "lucide-react"
 import { format } from "date-fns"
 
 import { Button } from "@/components/ui/button"
@@ -16,6 +16,9 @@ import { customers, barbers, services, Customer, addAppointment, Appointment } f
 import { Input } from "./ui/input"
 import { Badge } from "./ui/badge"
 import { MultiSelect, Option } from "./ui/multi-select"
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover"
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from "./ui/command"
+import { cn } from "@/lib/utils"
 
 const appointmentSchema = z.object({
   customerId: z.string().min(1, "Por favor, selecione um cliente."),
@@ -45,6 +48,7 @@ type NewAppointmentSheetProps = {
 export function NewAppointmentSheet({ open, onOpenChange, children, defaultValues, onSuccess }: NewAppointmentSheetProps) {
     const { toast } = useToast()
     const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
+    const [popoverOpen, setPopoverOpen] = useState(false)
 
     const form = useForm<AppointmentFormValues>({
         resolver: zodResolver(appointmentSchema),
@@ -146,18 +150,57 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                             control={form.control}
                             name="customerId"
                             render={({ field }) => (
-                                <FormItem>
+                                <FormItem className="flex flex-col">
                                     <FormLabel>Cliente</FormLabel>
-                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl>
-                                            <SelectTrigger><SelectValue placeholder="Selecione um cliente" /></SelectTrigger>
-                                        </FormControl>
-                                        <SelectContent>
-                                            {customers.map(customer => (
-                                                <SelectItem key={customer.id} value={customer.id}>{customer.name}</SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
+                                    <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
+                                        <PopoverTrigger asChild>
+                                            <FormControl>
+                                                <Button
+                                                    variant="outline"
+                                                    role="combobox"
+                                                    className={cn(
+                                                        "w-full justify-between",
+                                                        !field.value && "text-muted-foreground"
+                                                    )}
+                                                >
+                                                    {field.value
+                                                        ? customers.find(
+                                                            (customer) => customer.id === field.value
+                                                        )?.name
+                                                        : "Selecione um cliente"}
+                                                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                                                </Button>
+                                            </FormControl>
+                                        </PopoverTrigger>
+                                        <PopoverContent className="w-full p-0">
+                                            <Command>
+                                                <CommandInput placeholder="Pesquisar cliente..." />
+                                                <CommandEmpty>Nenhum cliente encontrado.</CommandEmpty>
+                                                <CommandGroup>
+                                                    {customers.map((customer) => (
+                                                        <CommandItem
+                                                            value={customer.name}
+                                                            key={customer.id}
+                                                            onSelect={() => {
+                                                                form.setValue("customerId", customer.id)
+                                                                setPopoverOpen(false)
+                                                            }}
+                                                        >
+                                                            <Check
+                                                                className={cn(
+                                                                    "mr-2 h-4 w-4",
+                                                                    customer.id === field.value
+                                                                        ? "opacity-100"
+                                                                        : "opacity-0"
+                                                                )}
+                                                            />
+                                                            {customer.name}
+                                                        </CommandItem>
+                                                    ))}
+                                                </CommandGroup>
+                                            </Command>
+                                        </PopoverContent>
+                                    </Popover>
                                     {selectedCustomer && selectedCustomer.plan !== 'Nenhum' && (
                                         <div className="pt-2">
                                             <Badge variant="secondary">Plano: {selectedCustomer.plan}</Badge>
