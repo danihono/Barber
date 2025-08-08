@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
 import { DollarSign, Trash2, UserX, MessageCircle } from "lucide-react"
-import { format } from "date-fns"
+import { format, parseISO } from "date-fns"
 import { ptBR } from "date-fns/locale"
 
 import { Button } from "@/components/ui/button"
@@ -23,7 +23,7 @@ const editAppointmentSchema = z.object({
   customerId: z.string().min(1, "Por favor, selecione um cliente."),
   barberId: z.string().min(1, "Por favor, selecione um barbeiro."),
   serviceIds: z.array(z.string()).min(1, "Por favor, selecione pelo menos um serviço."),
-  date: z.date({ required_error: "A data é obrigatória." }),
+  date: z.any({ required_error: "A data é obrigatória." }),
   time: z.string().min(1, "Por favor, selecione um horário."),
   duration: z.coerce.number().min(10, "A duração deve ser de pelo menos 10 minutos."),
   status: z.enum(["agendado", "concluido", "cancelado", "nao_compareceu", "bloqueado"]),
@@ -74,7 +74,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
         if (appointment) {
             form.reset({
                 ...appointment,
-                date: new Date(appointment.date + 'T00:00:00'), // Ensure date is parsed correctly in local timezone
+                date: parseISO(appointment.date),
                 amountPaid: appointment.amountPaid ?? 0,
                 paymentMethod: appointment.paymentMethod ?? "pendente",
             });
@@ -88,7 +88,8 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
     const barber = barbers.find(b => b.id === appointment.barberId);
 
     const handleUpdate = (data: EditAppointmentFormValues) => {
-        onUpdate?.(data);
+        const submissionData = { ...data, date: format(data.date, 'yyyy-MM-dd') };
+        onUpdate?.(submissionData as any);
         if (onOpenChange) onOpenChange(false);
     }
     
@@ -293,7 +294,7 @@ export function EditAppointmentSheet({ open, onOpenChange, appointment, onUpdate
                                         </AlertDialogFooter>
                                     </AlertDialogContent>
                                 </AlertDialog>
-                                <Button type="button" variant="secondary" onClick={onNoShow}>
+                                <Button type="button" variant="secondary" onClick={form.handleSubmit(onNoShow)}>
                                     <UserX className="mr-2 h-4 w-4" />
                                     Cliente Faltou
                                 </Button>

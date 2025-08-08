@@ -1,6 +1,6 @@
 "use client"
 import * as React from "react";
-import { appointments as initialAppointments, barbers, customers, services, Appointment, Customer, addAppointment } from "@/lib/data";
+import { fetchAppointments, barbers, customers, services, Appointment, Customer, addAppointment, updateAppointment, deleteAppointment } from "@/lib/data";
 import { NewAppointmentSheet, AppointmentFormValues } from "./new-appointment-sheet";
 import { EditAppointmentSheet, EditAppointmentFormValues } from "./edit-appointment-sheet";
 import { BlockTimeSheet, BlockTimeFormValues } from "./block-time-sheet";
@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar as CalendarIcon, CheckCircle2, UserX, Lock, ChevronLeft, ChevronRight, Award } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { format, addMinutes, parse, addDays, subDays } from "date-fns";
+import { format, addMinutes, parse, addDays, subDays, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -35,7 +35,7 @@ type ScheduleViewProps = {
 }
 
 export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleViewProps) {
-    const [appointments, setAppointments] = React.useState<Appointment[]>(initialAppointments);
+    const [appointments, setAppointments] = React.useState<Appointment[]>([]);
     const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(undefined);
     const [isNewSheetOpen, setIsNewSheetOpen] = React.useState(false);
     const [isEditSheetOpen, setIsEditSheetOpen] = React.useState(false);
@@ -44,11 +44,17 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
     const [blockTimeSlot, setBlockTimeSlot] = React.useState<Partial<BlockTimeFormValues> | null>(null);
     const [selectedAppointment, setSelectedAppointment] = React.useState<Appointment | null>(null);
     
+    const loadAppointments = React.useCallback(async () => {
+        const fetchedAppointments = await fetchAppointments();
+        setAppointments(fetchedAppointments);
+    }, []);
+
     React.useEffect(() => {
-        if (typeof window !== 'undefined') {
+        loadAppointments();
+        if (typeof window !== 'undefined' && !selectedDate) {
             setSelectedDate(new Date());
         }
-    }, []);
+    }, [loadAppointments, selectedDate]);
 
     const timeSlots = Array.from({ length: (20 - 9) * 6 }, (_, i) => {
         const totalMinutes = i * SLOT_DURATION_MIN;
@@ -90,36 +96,29 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
         setIsEditSheetOpen(true);
     }
     
-    const handleAddAppointment = (data: AppointmentFormValues | BlockTimeFormValues) => {
-         addAppointment({
+    const handleAddAppointment = async (data: AppointmentFormValues | BlockTimeFormValues) => {
+        const appointmentData = {
             id: `app-${Date.now()}-${Math.random()}`,
             ...data,
-            date: format(data.date, 'yyyy-MM-dd'),
-            status: 'status' in data ? data.status : 'agendado',
+            status: 'status' in data ? data.status : 'agendado' as const,
             customerId: 'customerId' in data ? data.customerId : 'blocked',
             serviceIds: 'serviceIds' in data ? data.serviceIds : [],
-        });
-        setAppointments([...initialAppointments]);
+        };
+        await addAppointment(appointmentData);
+        await loadAppointments();
         setIsNewSheetOpen(false);
         setIsBlockSheetOpen(false);
     }
     
-    const handleUpdateAppointment = (updatedData: EditAppointmentFormValues) => {
-        const formattedDate = format(updatedData.date, 'yyyy-MM-dd');
-        const index = initialAppointments.findIndex(app => app.id === updatedData.id);
-        if (index !== -1) {
-            initialAppointments[index] = { ...initialAppointments[index], ...updatedData, date: formattedDate };
-        }
-        setAppointments([...initialAppointments]);
+    const handleUpdateAppointment = async (updatedData: EditAppointmentFormValues) => {
+        await updateAppointment(updatedData.id, updatedData);
+        await loadAppointments();
         setIsEditSheetOpen(false);
     }
     
-    const handleDeleteAppointment = (appointmentId: string) => {
-        const index = initialAppointments.findIndex(app => app.id === appointmentId);
-        if (index > -1) {
-            initialAppointments.splice(index, 1);
-        }
-        setAppointments([...initialAppointments]);
+    const handleDeleteAppointment = async (appointmentId: string) => {
+        await deleteAppointment(appointmentId);
+        await loadAppointments();
     }
 
     const getAppointmentClasses = (appointment: Appointment | undefined, customer: Customer | null | undefined) => {
@@ -239,7 +238,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                 open={isNewSheetOpen} 
                                 onOpenChange={setIsNewSheetOpen} 
                                 defaultValues={newAppointmentSlot}
-                                onSuccess={handleAddAppointment}
+                                onSuccess={loadAppointments}
                             />
                         )}
                     </div>
@@ -283,6 +282,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                     {getAppointmentsForBarberAndDate(barber.id, selectedDate).map((app) => {
                                         const customer = customers.find(c => c.id === app.customerId);
                                         const serviceNames = app.serviceIds.map(id => services.find(s => s.id === id)?.name).filter(Boolean).join(', ');
+                                        const appointmentDateTime = parse(`${app.date} ${app.time}`, 'yyyy-MM-dd HH:mm', new Date());
                                         return (
                                             <div 
                                                 key={app.id} 
@@ -294,7 +294,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                                     <div className="font-semibold leading-tight flex items-center gap-1"><Lock className="w-3 h-3"/> Bloqueado</div>
                                                 ) : (
                                                     <>
-                                                        <div className="text-xs opacity-90">{app.time} - {format(addMinutes(parse(app.time, 'HH:mm', new Date(app.date)), app.duration), 'HH:mm')}</div>
+                                                        <div className="text-xs opacity-90">{app.time} - {format(addMinutes(appointmentDateTime, app.duration), 'HH:mm')}</div>
                                                         <div className="font-semibold leading-tight">{customer?.name}</div>
                                                         {customer?.plan && customer.plan !== 'Nenhum' && (
                                                             <div className="flex items-center gap-1 text-xs opacity-90 mt-1">
@@ -336,7 +336,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                     setIsNewSheetOpen(open);
                 }}
                 defaultValues={newAppointmentSlot}
-                onSuccess={handleAddAppointment}
+                onSuccess={loadAppointments}
             />
 
              <BlockTimeSheet

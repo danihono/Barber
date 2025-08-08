@@ -41,7 +41,7 @@ type NewAppointmentSheetProps = {
     onOpenChange?: (open: boolean) => void;
     children?: React.ReactNode;
     defaultValues?: Partial<AppointmentFormValues> & { date: Date, time: string, barberId: string };
-    onSuccess?: (data: Appointment) => void;
+    onSuccess?: (data?: Appointment) => void;
 }
 
 
@@ -101,29 +101,37 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
     }, [defaultValues, form]);
 
 
-    function onSubmit(data: AppointmentFormValues) {
-        const newAppointment = addAppointment({
-            customerId: data.customerId,
-            barberId: data.barberId,
-            serviceIds: data.serviceIds,
-            date: format(data.date, 'yyyy-MM-dd'),
-            time: data.time,
-            status: 'agendado',
-        });
-        toast({
-            title: "Agendamento Criado",
-            description: "O novo agendamento foi adicionado à agenda.",
-        })
-        form.reset({
-             ...defaultValues,
-             customerId: "",
-             serviceIds: [],
-        })
-        if (onOpenChange) {
-            onOpenChange(false)
-        }
-        if (onSuccess) {
-            onSuccess(newAppointment);
+    async function onSubmit(data: AppointmentFormValues) {
+        try {
+            const newAppointment = await addAppointment({
+                customerId: data.customerId,
+                barberId: data.barberId,
+                serviceIds: data.serviceIds,
+                date: data.date,
+                time: data.time,
+                status: 'agendado',
+            });
+            toast({
+                title: "Agendamento Criado",
+                description: "O novo agendamento foi adicionado à agenda.",
+            })
+            form.reset({
+                ...defaultValues,
+                customerId: "",
+                serviceIds: [],
+            })
+            if (onOpenChange) {
+                onOpenChange(false)
+            }
+            if (onSuccess) {
+                onSuccess(newAppointment);
+            }
+        } catch (error) {
+             toast({
+                variant: "destructive",
+                title: "Erro ao Agendar",
+                description: "Não foi possível criar o agendamento. Tente novamente.",
+            });
         }
     }
 

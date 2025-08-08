@@ -2,6 +2,7 @@
 
 import { db } from './firebase';
 import { collection, getDocs, addDoc, doc, setDoc, deleteDoc } from "firebase/firestore";
+import { format } from 'date-fns';
 
 export type Customer = {
     id: string;
@@ -86,16 +87,17 @@ export const addCustomer = async (customerData: Omit<Customer, 'id' | 'plan' | '
             registrationDate: new Date().toLocaleDateString('pt-BR'), // dd/MM/yyyy
         });
         console.log("Customer added with ID: ", docRef.id);
+        const newCustomer = { id: docRef.id, ...customerData } as Customer;
         await fetchCustomers(); // Refresh local cache
-        return { id: docRef.id, ...customerData } as Customer;
+        return newCustomer;
     } catch (error) {
         console.error("Error adding customer: ", error);
-        return null;
+        throw error;
     }
 };
 
 // Update an existing customer in Firestore
-export const updateCustomer = async (customerId: string, customerData: Partial<Customer>) => {
+export const updateCustomer = async (customerId: string, customerData: Partial<Omit<Customer, 'id'>>) => {
     try {
         const customerRef = doc(db, "customers", customerId);
         await setDoc(customerRef, customerData, { merge: true });
@@ -103,6 +105,7 @@ export const updateCustomer = async (customerId: string, customerData: Partial<C
         await fetchCustomers(); // Refresh local cache
     } catch (error) {
         console.error("Error updating customer: ", error);
+        throw error;
     }
 };
 
@@ -114,6 +117,7 @@ export const deleteCustomer = async (customerId: string) => {
         await fetchCustomers(); // Refresh local cache
     } catch (error) {
         console.error("Error deleting customer: ", error);
+        throw error;
     }
 };
 
@@ -144,6 +148,75 @@ export const services: Service[] = [
 
 export let appointments: Appointment[] = [];
 
+// Fetch appointments from Firestore
+export const fetchAppointments = async () => {
+    try {
+        const querySnapshot = await getDocs(collection(db, "appointments"));
+        appointments = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Appointment));
+        return appointments;
+    } catch (error) {
+        console.error("Error fetching appointments: ", error);
+        return [];
+    }
+};
+
+
+// Add a new appointment to Firestore
+export const addAppointment = async (appointmentData: Omit<Appointment, 'id' | 'duration' | 'amountPaid'> & { serviceIds?: string[] }) => {
+    const servicesDetails = (appointmentData.serviceIds || []).map(id => services.find(s => s.id === id)).filter(Boolean) as Service[];
+    const duration = servicesDetails.reduce((acc, service) => acc + service.duration, 0);
+    const amountPaid = servicesDetails.reduce((acc, service) => acc + service.price, 0);
+
+    const newAppointmentData = {
+        ...appointmentData,
+        serviceIds: appointmentData.serviceIds || [],
+        duration,
+        amountPaid,
+        date: format(new Date(appointmentData.date), 'yyyy-MM-dd'),
+    };
+
+    try {
+        const docRef = await addDoc(collection(db, "appointments"), newAppointmentData);
+        console.log("Appointment added with ID: ", docRef.id);
+        const newAppointment = { id: docRef.id, ...newAppointmentData } as Appointment;
+        await fetchAppointments(); // Refresh local cache
+        return newAppointment;
+    } catch (error) {
+        console.error("Error adding appointment: ", error);
+        throw error;
+    }
+};
+
+// Update an existing appointment in Firestore
+export const updateAppointment = async (appointmentId: string, appointmentData: Partial<Omit<Appointment, 'id'>>) => {
+    try {
+        const appointmentRef = doc(db, "appointments", appointmentId);
+        // Firestore doesn't like Date objects, ensure it's a string
+        if (appointmentData.date && appointmentData.date instanceof Date) {
+            appointmentData.date = format(appointmentData.date, 'yyyy-MM-dd');
+        }
+        await setDoc(appointmentRef, appointmentData, { merge: true });
+        console.log("Appointment updated with ID: ", appointmentId);
+        await fetchAppointments(); // Refresh local cache
+    } catch (error) {
+        console.error("Error updating appointment: ", error);
+        throw error;
+    }
+};
+
+// Delete an appointment from Firestore
+export const deleteAppointment = async (appointmentId: string) => {
+    try {
+        await deleteDoc(doc(db, "appointments", appointmentId));
+        console.log("Appointment deleted with ID: ", appointmentId);
+        await fetchAppointments(); // Refresh local cache
+    } catch (error) {
+        console.error("Error deleting appointment: ", error);
+        throw error;
+    }
+};
+
+
 export const contracts: Contract[] = [
     {id: '1', customerId: '900445', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-25', status: 'Ativo'},
     {id: '2', customerId: '515429', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-22', status: 'Ativo'},
@@ -157,7 +230,7 @@ export const contracts: Contract[] = [
     {id: '10', customerId: '900406', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-26', status: 'Ativa'},
     {id: '11', customerId: '900409', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativo'},
     {id: '12', customerId: '900410', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-16', status: 'Ativa'},
-    {id: '13', customerId: '900411', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativo'},
+    {id: '13', customerId: '900411', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativa'},
     {id: '14', customerId: '900419', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-24', status: 'Ativo'},
     {id: '15', customerId: '900423', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-19', status: 'Ativo'},
     {id: '16', customerId: '900425', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-22', status: 'Ativo'},
@@ -222,20 +295,3 @@ export const contracts: Contract[] = [
     {id: '75', customerId: '2094288', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2025-05-29', status: 'Ativa'},
     {id: '76', customerId: '2094289', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2025-06-22', status: 'Ativa'},
 ];
-
-
-export function addAppointment(appointment: Omit<Appointment, 'id' | 'duration' | 'amountPaid'> & { serviceIds?: string[] }) {
-    const servicesDetails = (appointment.serviceIds || []).map(id => services.find(s => s.id === id)).filter(Boolean) as Service[];
-    const duration = servicesDetails.reduce((acc, service) => acc + service.duration, 0);
-    const amountPaid = servicesDetails.reduce((acc, service) => acc + service.price, 0);
-
-    const newAppointment: Appointment = {
-        id: `app-${Date.now()}-${Math.random()}`,
-        ...appointment,
-        serviceIds: appointment.serviceIds || [],
-        duration,
-        amountPaid
-    };
-    appointments.push(newAppointment);
-    return newAppointment;
-}

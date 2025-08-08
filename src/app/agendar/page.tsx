@@ -2,7 +2,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { barbers, services, customers, Customer, addAppointment } from "@/lib/data";
+import { barbers, services, customers, Customer, addAppointment, fetchCustomers } from "@/lib/data";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -14,6 +14,7 @@ import { format } from "date-fns";
 
 export default function AgendarPage() {
     const { toast } = useToast();
+    const [allCustomers, setAllCustomers] = React.useState<Customer[]>([]);
     const [loginInput, setLoginInput] = React.useState("");
     const [isAuthenticated, setIsAuthenticated] = React.useState(false);
     const [authenticatedCustomer, setAuthenticatedCustomer] = React.useState<Customer | null>(null);
@@ -22,10 +23,18 @@ export default function AgendarPage() {
     const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(new Date());
     const [selectedTime, setSelectedTime] = React.useState<string | null>(null);
 
+     React.useEffect(() => {
+        const loadData = async () => {
+            const fetched = await fetchCustomers();
+            setAllCustomers(fetched);
+        };
+        loadData();
+    }, []);
+
     const handleLogin = () => {
         if (loginInput) {
             const cleanInputPhone = loginInput.replace(/\D/g, '');
-            const customer = customers.find(c => c.phone.replace(/\D/g, '') === cleanInputPhone);
+            const customer = allCustomers.find(c => c.phone.replace(/\D/g, '') === cleanInputPhone);
             
             if (customer) {
                 setAuthenticatedCustomer(customer);
@@ -40,34 +49,39 @@ export default function AgendarPage() {
         }
     }
 
-    const handleBooking = () => {
+    const handleBooking = async () => {
         if (isBookingComplete && authenticatedCustomer) {
             const service = services.find(s => s.id === selectedService);
-            if (!service) return;
+            if (!service || !selectedDate) return;
 
-            const newAppointment = {
-                id: `app-${Date.now()}`,
-                customerId: authenticatedCustomer.id,
-                barberId: selectedBarber!,
-                serviceId: selectedService!,
-                date: format(selectedDate!, 'yyyy-MM-dd'),
-                time: selectedTime!,
-                duration: service.duration,
-                status: 'agendado' as const,
-            };
+            try {
+                await addAppointment({
+                    customerId: authenticatedCustomer.id,
+                    barberId: selectedBarber!,
+                    serviceIds: [selectedService!],
+                    date: selectedDate,
+                    time: selectedTime!,
+                    status: 'agendado' as const,
+                });
 
-            addAppointment(newAppointment);
+                toast({
+                    title: "Agendamento Confirmado!",
+                    description: `Seu horário foi marcado com sucesso para ${format(selectedDate, 'dd/MM/yyyy')} às ${selectedTime}.`,
+                });
+                
+                // Reset state after booking
+                setSelectedBarber(null);
+                setSelectedService(null);
+                setSelectedDate(new Date());
+                setSelectedTime(null);
+            } catch (error) {
+                 toast({
+                    variant: "destructive",
+                    title: "Erro no Agendamento",
+                    description: "Ocorreu um erro ao salvar seu agendamento. Tente novamente.",
+                });
+            }
 
-            toast({
-                title: "Agendamento Confirmado!",
-                description: `Seu horário foi marcado com sucesso para ${format(selectedDate!, 'dd/MM/yyyy')} às ${selectedTime}.`,
-            });
-            
-            // Reset state after booking
-            setSelectedBarber(null);
-            setSelectedService(null);
-            setSelectedDate(new Date());
-            setSelectedTime(null);
         } else {
              toast({
                 variant: "destructive",
