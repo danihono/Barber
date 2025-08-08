@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button"
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -18,11 +17,11 @@ import {
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
-import { Customer } from "@/lib/data"
+import { Customer, addCustomer, updateCustomer } from "@/lib/data"
 
 const customerFormSchema = z.object({
   name: z.string().min(2, "O nome deve ter pelo menos 2 caracteres."),
-  email: z.string().email("Por favor, insira um endereço de e-mail válido."),
+  email: z.string().email("Por favor, insira um endereço de e-mail válido.").optional().or(z.literal('')),
   howDidYouHear: z.string().min(1, "Por favor, selecione uma opção.").optional(),
   phone: z.string().min(10, "Por favor, insira um número de telefone válido."),
   birthDate: z.string().optional(), // Could be improved with a date picker and date validation
@@ -71,12 +70,13 @@ export function NewCustomerForm({ customer, onSuccess }: NewCustomerFormProps) {
             phone: customer.phone,
             birthDate: customer.birthDate,
             cpf: customer.cpf,
+            howDidYouHear: customer.howDidYouHear,
             street: customer.address?.street,
             neighborhood: customer.address?.neighborhood,
             city: customer.address?.city,
             state: customer.address?.state,
             number: customer.address?.number,
-            zipCode: "" // Assuming zipCode is not stored directly
+            zipCode: customer.address?.zipCode,
         })
     }
   }, [customer, form])
@@ -119,16 +119,53 @@ export function NewCustomerForm({ customer, onSuccess }: NewCustomerFormProps) {
     }
   }, [form, toast]);
 
-  function onSubmit(data: CustomerFormValues) {
-    console.log(data)
-    toast({
-      title: customer ? "Cliente Atualizado!" : "Cliente Salvo!",
-      description: `As informações do cliente ${data.name} foram salvas com sucesso.`,
-    })
-    if (onSuccess) {
-        onSuccess()
-    } else {
-        form.reset()
+  async function onSubmit(data: CustomerFormValues) {
+    const customerData = {
+        name: data.name,
+        email: data.email || '',
+        phone: data.phone,
+        birthDate: data.birthDate,
+        cpf: data.cpf,
+        howDidYouHear: data.howDidYouHear,
+        address: {
+            street: data.street || '',
+            neighborhood: data.neighborhood || '',
+            city: data.city || '',
+            state: data.state || '',
+            number: data.number || '',
+            zipCode: data.zipCode || ''
+        }
+    };
+
+    try {
+        if (customer) {
+            // Update existing customer
+            await updateCustomer(customer.id, customerData);
+            toast({
+                title: "Cliente Atualizado!",
+                description: `As informações de ${data.name} foram atualizadas com sucesso.`,
+            });
+        } else {
+            // Add new customer
+            await addCustomer(customerData);
+            toast({
+                title: "Cliente Adicionado!",
+                description: `${data.name} foi adicionado com sucesso.`,
+            });
+        }
+        
+        if (onSuccess) {
+            onSuccess();
+        } else {
+            form.reset();
+        }
+
+    } catch (error) {
+        toast({
+            variant: "destructive",
+            title: "Erro ao salvar",
+            description: "Não foi possível salvar as informações do cliente. Tente novamente.",
+        });
     }
   }
 
@@ -163,32 +200,32 @@ export function NewCustomerForm({ customer, onSuccess }: NewCustomerFormProps) {
                         </FormItem>
                     )}
                 />
-                {!customer && (
-                    <FormField
-                        control={form.control}
-                        name="howDidYouHear"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>Como Conheceu</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                <FormControl>
-                                <SelectTrigger>
-                                    <SelectValue placeholder="Selecione como conheceu a barbearia" />
-                                </SelectTrigger>
-                                </FormControl>
-                                <SelectContent>
-                                <SelectItem value="indicacao">Indicação</SelectItem>
-                                <SelectItem value="instagram">Instagram</SelectItem>
-                                <SelectItem value="google">Google</SelectItem>
-                                <SelectItem value="fachada">Passou em frente</SelectItem>
-                                <SelectItem value="outro">Outro</SelectItem>
-                                </SelectContent>
-                            </Select>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-                )}
+                
+                <FormField
+                    control={form.control}
+                    name="howDidYouHear"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Como Conheceu</FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value}>
+                            <FormControl>
+                            <SelectTrigger>
+                                <SelectValue placeholder="Selecione como conheceu a barbearia" />
+                            </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                            <SelectItem value="indicacao">Indicação</SelectItem>
+                            <SelectItem value="instagram">Instagram</SelectItem>
+                            <SelectItem value="google">Google</SelectItem>
+                            <SelectItem value="fachada">Passou em frente</SelectItem>
+                            <SelectItem value="outro">Outro</SelectItem>
+                            </SelectContent>
+                        </Select>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                />
+                
                  <FormField
                     control={form.control}
                     name="phone"

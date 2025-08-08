@@ -14,16 +14,19 @@ type EditCustomerDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   customer: Customer | null
+  onSuccess: () => void;
 }
 
 export function EditCustomerDialog({
   open,
   onOpenChange,
   customer,
+  onSuccess
 }: EditCustomerDialogProps) {
   if (!customer) return null
 
   const handleSuccess = () => {
+    onSuccess();
     onOpenChange(false)
   }
 

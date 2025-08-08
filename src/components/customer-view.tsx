@@ -2,16 +2,18 @@
 import * as React from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { fetchCustomers } from "@/lib/data";
+import { fetchCustomers, deleteCustomer } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { NewCustomerDialog } from "./new-customer-dialog";
-import { MoreHorizontal, Search, Users, Eye, Edit } from "lucide-react";
+import { MoreHorizontal, Search, Users, Eye, Edit, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuLabel, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Input } from "./ui/input";
 import { CustomerDetailsDialog } from "./customer-details-dialog";
-import { EditCustomerDialog } from "./edit-customer-dialog"; // Import EditCustomerDialog
+import { EditCustomerDialog } from "./edit-customer-dialog";
 import type { Customer } from "@/lib/data";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger, } from "@/components/ui/alert-dialog"
+import { useToast } from "@/hooks/use-toast";
 
 
 export function CustomerView() {
@@ -20,18 +22,23 @@ export function CustomerView() {
     const [searchQuery, setSearchQuery] = React.useState("");
     const [selectedCustomer, setSelectedCustomer] = React.useState<Customer | null>(null);
     const [isDetailsOpen, setIsDetailsOpen] = React.useState(false);
-    const [isEditOpen, setIsEditOpen] = React.useState(false); // State for edit dialog
+    const [isEditOpen, setIsEditOpen] = React.useState(false);
+    const { toast } = useToast();
 
-    React.useEffect(() => {
-        const loadCustomers = async () => {
-            setLoading(true);
-            const fetchedCustomers = await fetchCustomers();
-            setCustomers(fetchedCustomers);
-            setLoading(false);
-        };
-        loadCustomers();
+    const loadCustomers = React.useCallback(async () => {
+        setLoading(true);
+        const fetchedCustomers = await fetchCustomers();
+        setCustomers(fetchedCustomers);
+        setLoading(false);
     }, []);
 
+    React.useEffect(() => {
+        loadCustomers();
+    }, [loadCustomers]);
+
+    const handleSuccess = () => {
+        loadCustomers(); // Recarrega os clientes após uma adição/edição
+    }
 
     const getPlanBadgeVariant = (plan: 'Nenhum' | 'PLANO BARBA GOLD' | 'CABELO GOLD' | 'MEDIO GOLD' | 'PREMIUM GOLD') => {
         switch (plan) {
@@ -51,6 +58,23 @@ export function CustomerView() {
     const handleEdit = (customer: Customer) => {
         setSelectedCustomer(customer);
         setIsEditOpen(true);
+    }
+
+    const handleDelete = async (customerId: string) => {
+        try {
+            await deleteCustomer(customerId);
+            toast({
+                title: "Cliente Excluído",
+                description: "O cliente foi removido com sucesso.",
+            });
+            loadCustomers(); // Recarrega a lista
+        } catch (error) {
+             toast({
+                variant: "destructive",
+                title: "Erro ao Excluir",
+                description: "Não foi possível remover o cliente. Tente novamente.",
+            });
+        }
     }
 
     const filteredCustomers = customers.filter(customer =>
@@ -80,7 +104,7 @@ export function CustomerView() {
                                 onChange={(e) => setSearchQuery(e.target.value)}
                             />
                         </div>
-                        <NewCustomerDialog />
+                        <NewCustomerDialog onSuccess={handleSuccess} />
                     </div>
                 </CardHeader>
                 <CardContent>
@@ -129,11 +153,33 @@ export function CustomerView() {
                                                         </DropdownMenuTrigger>
                                                         <DropdownMenuContent align="end">
                                                             <DropdownMenuLabel>Ações</DropdownMenuLabel>
-                                                            <DropdownMenuItem onSelect={() => handleViewDetails(customer)}>Ver Detalhes</DropdownMenuItem>
-                                                            <DropdownMenuItem onSelect={() => handleEdit(customer)}>Editar Cliente</DropdownMenuItem>
+                                                            <DropdownMenuItem onSelect={() => handleViewDetails(customer)}>
+                                                                <Eye className="mr-2 h-4 w-4" /> Ver Detalhes
+                                                            </DropdownMenuItem>
+                                                            <DropdownMenuItem onSelect={() => handleEdit(customer)}>
+                                                                <Edit className="mr-2 h-4 w-4" /> Editar Cliente
+                                                            </DropdownMenuItem>
                                                             <DropdownMenuItem>Ver Histórico de Pagamento</DropdownMenuItem>
                                                             <DropdownMenuSeparator />
-                                                            <DropdownMenuItem className="text-destructive focus:bg-destructive/10 focus:text-destructive">Excluir Cliente</DropdownMenuItem>
+                                                            <AlertDialog>
+                                                                <AlertDialogTrigger asChild>
+                                                                    <button className="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-destructive/10 focus:text-destructive data-[disabled]:pointer-events-none data-[disabled]:opacity-50 w-full text-destructive">
+                                                                        <Trash2 className="mr-2 h-4 w-4" /> Excluir Cliente
+                                                                    </button>
+                                                                </AlertDialogTrigger>
+                                                                <AlertDialogContent>
+                                                                    <AlertDialogHeader>
+                                                                    <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
+                                                                    <AlertDialogDescription>
+                                                                        Essa ação não pode ser desfeita. Isso irá excluir permanentemente o cliente e todos os seus dados associados.
+                                                                    </AlertDialogDescription>
+                                                                    </AlertDialogHeader>
+                                                                    <AlertDialogFooter>
+                                                                    <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                                                                    <AlertDialogAction onClick={() => handleDelete(customer.id)} className="bg-destructive hover:bg-destructive/90">Excluir</AlertDialogAction>
+                                                                    </AlertDialogFooter>
+                                                                </AlertDialogContent>
+                                                            </AlertDialog>
                                                         </DropdownMenuContent>
                                                     </DropdownMenu>
                                                 </div>
@@ -164,6 +210,7 @@ export function CustomerView() {
                     customer={selectedCustomer}
                     open={isEditOpen}
                     onOpenChange={setIsEditOpen}
+                    onSuccess={handleSuccess}
                 />
             )}
         </>

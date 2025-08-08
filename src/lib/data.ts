@@ -1,7 +1,7 @@
 
 
 import { db } from './firebase';
-import { collection, getDocs, addDoc, doc, setDoc } from "firebase/firestore";
+import { collection, getDocs, addDoc, doc, setDoc, deleteDoc } from "firebase/firestore";
 
 export type Customer = {
     id: string;
@@ -18,10 +18,12 @@ export type Customer = {
         number: string;
         state: string;
         city: string;
+        zipCode?: string;
     };
     birthDate?: string;
     registrationDate?: string;
     lastVisit?: string; // YYYY-MM-DD
+    howDidYouHear?: string;
 };
 
 export type Barber = {
@@ -63,10 +65,58 @@ export let customers: Customer[] = [];
 
 // Fetch customers from Firestore
 export const fetchCustomers = async () => {
-    const querySnapshot = await getDocs(collection(db, "customers"));
-    customers = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Customer));
-    return customers;
+    try {
+        const querySnapshot = await getDocs(collection(db, "customers"));
+        customers = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Customer));
+        return customers;
+    } catch (error) {
+        console.error("Error fetching customers: ", error);
+        return [];
+    }
 };
+
+// Add a new customer to Firestore
+export const addCustomer = async (customerData: Omit<Customer, 'id' | 'plan' | 'nextPayment' | 'preferences' | 'registrationDate'>) => {
+    try {
+        const docRef = await addDoc(collection(db, "customers"), {
+            ...customerData,
+            plan: 'Nenhum',
+            nextPayment: null,
+            preferences: [],
+            registrationDate: new Date().toLocaleDateString('pt-BR'), // dd/MM/yyyy
+        });
+        console.log("Customer added with ID: ", docRef.id);
+        await fetchCustomers(); // Refresh local cache
+        return { id: docRef.id, ...customerData } as Customer;
+    } catch (error) {
+        console.error("Error adding customer: ", error);
+        return null;
+    }
+};
+
+// Update an existing customer in Firestore
+export const updateCustomer = async (customerId: string, customerData: Partial<Customer>) => {
+    try {
+        const customerRef = doc(db, "customers", customerId);
+        await setDoc(customerRef, customerData, { merge: true });
+        console.log("Customer updated with ID: ", customerId);
+        await fetchCustomers(); // Refresh local cache
+    } catch (error) {
+        console.error("Error updating customer: ", error);
+    }
+};
+
+// Delete a customer from Firestore
+export const deleteCustomer = async (customerId: string) => {
+    try {
+        await deleteDoc(doc(db, "customers", customerId));
+        console.log("Customer deleted with ID: ", customerId);
+        await fetchCustomers(); // Refresh local cache
+    } catch (error) {
+        console.error("Error deleting customer: ", error);
+    }
+};
+
 
 export const barbers: Barber[] = [
     { id: '1', name: 'Everton' },
@@ -92,14 +142,6 @@ export const services: Service[] = [
     { id: '15', name: 'Tintura', duration: 60, price: 80 },
 ];
 
-// Get today's date to make appointments relevant
-const today = new Date();
-const getDay = (dayOffset: number) => {
-    const date = new Date(today);
-    date.setDate(today.getDate() + dayOffset);
-    return date.toISOString().split('T')[0];
-}
-
 export let appointments: Appointment[] = [];
 
 export const contracts: Contract[] = [
@@ -113,13 +155,13 @@ export const contracts: Contract[] = [
     {id: '8', customerId: '900396', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativo'},
     {id: '9', customerId: '900402', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-25', status: 'Ativo'},
     {id: '10', customerId: '900406', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-26', status: 'Ativa'},
-    {id: '11', customerId: '900409', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativa'},
+    {id: '11', customerId: '900409', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativo'},
     {id: '12', customerId: '900410', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-16', status: 'Ativa'},
-    {id: '13', customerId: '900411', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativa'},
+    {id: '13', customerId: '900411', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativo'},
     {id: '14', customerId: '900419', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-24', status: 'Ativo'},
-    {id: '15', customerId: '900423', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-19', status: 'Ativa'},
+    {id: '15', customerId: '900423', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-19', status: 'Ativo'},
     {id: '16', customerId: '900425', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-22', status: 'Ativo'},
-    {id: '17', customerId: '900429', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-25', status: 'Ativa'},
+    {id: '17', customerId: '900429', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-25', status: 'Ativo'},
     {id: '18', customerId: '900430', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-17', status: 'Ativa'},
     {id: '19', customerId: '900431', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-24', status: 'Ativo'},
     {id: '20', customerId: '900438', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-24', status: 'Ativa'},
@@ -197,17 +239,3 @@ export function addAppointment(appointment: Omit<Appointment, 'id' | 'duration' 
     appointments.push(newAppointment);
     return newAppointment;
 }
-    
-    
-
-    
-
-
-
-
-
-
-
-
-
-
