@@ -160,7 +160,7 @@ export default function AgendarPage() {
                                     <div className="flex flex-col gap-4">
                                          <div className="space-y-2">
                                             <Label className="font-semibold flex items-center gap-2"><Scissors className="w-4 h-4"/> Selecione o Serviço</Label>
-                                            <Select onValueChange={setSelectedService} value={selectedService ?? ''}>
+                                            <Select onValueChange={setSelectedService}>
                                                 <SelectTrigger className="w-full text-base py-6">
                                                     <SelectValue placeholder="Clique para ver os serviços" />
                                                 </SelectTrigger>
