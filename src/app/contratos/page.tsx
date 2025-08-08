@@ -3,18 +3,30 @@ import * as React from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { customers, contracts } from "@/lib/data";
-import { AlertTriangle, User, FileSignature, Users, Package, ChevronLeft, ChevronRight } from "lucide-react";
+import { fetchCustomers, contracts, Customer } from "@/lib/data";
+import { AlertTriangle, User, FileSignature, Users, Package, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { parse, isPast, format, parseISO } from "date-fns";
-import { ptBR } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
 
 export default function ContratosPage() {
+    const [allCustomers, setAllCustomers] = React.useState<Customer[]>([]);
+    const [loading, setLoading] = React.useState(true);
     const [currentPage, setCurrentPage] = React.useState(1);
     const contractsPerPage = 20;
 
+    React.useEffect(() => {
+        const loadData = async () => {
+            setLoading(true);
+            const fetched = await fetchCustomers();
+            setAllCustomers(fetched);
+            setLoading(false);
+        };
+        loadData();
+    }, []);
+
+
     // Filter for delinquent customers
-    const delinquentCustomers = customers.filter(customer => {
+    const delinquentCustomers = allCustomers.filter(customer => {
         if (!customer.nextPayment || customer.plan === "Nenhum") {
             return false;
         }
@@ -93,7 +105,11 @@ export default function ContratosPage() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    {activeContracts.length > 0 ? (
+                    {loading ? (
+                         <div className="flex justify-center items-center py-8">
+                            <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+                         </div>
+                    ) : activeContracts.length > 0 ? (
                         <>
                             <div className="rounded-lg border">
                                 <Table>
@@ -111,7 +127,7 @@ export default function ContratosPage() {
                                     </TableHeader>
                                     <TableBody>
                                         {currentContracts.map((contract) => {
-                                            const customer = customers.find(c => c.id === contract.customerId);
+                                            const customer = allCustomers.find(c => c.id === contract.customerId);
                                             if (!customer) return null;
                                             return (
                                                 <TableRow key={contract.id}>
@@ -177,7 +193,11 @@ export default function ContratosPage() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    {delinquentCustomers.length > 0 ? (
+                    {loading ? (
+                         <div className="flex justify-center items-center py-8">
+                            <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+                         </div>
+                    ) : delinquentCustomers.length > 0 ? (
                         <div className="rounded-lg border">
                             <Table>
                                 <TableHeader>
