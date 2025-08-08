@@ -11,12 +11,13 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
         <SidebarProvider>
             <Sidebar>
                 <div className="flex flex-col h-full">
-                    <SidebarHeader className="p-4 flex flex-col items-center gap-2">
-                        <div className="flex flex-col items-center group-data-[collapsible=icon]:hidden">
-                            <Image src="https://i.postimg.cc/PqYJzZzN/ocartel-logo.png" alt="O Cartel Barbearia" width={120} height={120} />
+                    <SidebarHeader className="p-4 flex items-center gap-2">
+                         <div className="flex items-center gap-2 group-data-[collapsible=icon]:hidden">
+                            <Scissors className="w-8 h-8 text-sidebar-primary" />
+                            <h1 className="text-xl font-bold text-sidebar-primary font-headline">O CARTEL BARBEARIA</h1>
                         </div>
                         <div className="hidden group-data-[collapsible=icon]:flex">
-                           <Image src="https://i.postimg.cc/PqYJzZzN/ocartel-logo.png" alt="O Cartel Barbearia" width={32} height={32} />
+                            <Scissors className="w-6 h-6 text-sidebar-primary" />
                         </div>
                     </SidebarHeader>
                     <SidebarContent className="p-2">
