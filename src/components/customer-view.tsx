@@ -2,7 +2,7 @@
 import * as React from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { customers } from "@/lib/data";
+import { fetchCustomers } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { NewCustomerDialog } from "./new-customer-dialog";
 import { MoreHorizontal, Search, Users, Eye, Edit } from "lucide-react";
@@ -15,10 +15,22 @@ import type { Customer } from "@/lib/data";
 
 
 export function CustomerView() {
+    const [customers, setCustomers] = React.useState<Customer[]>([]);
+    const [loading, setLoading] = React.useState(true);
     const [searchQuery, setSearchQuery] = React.useState("");
     const [selectedCustomer, setSelectedCustomer] = React.useState<Customer | null>(null);
     const [isDetailsOpen, setIsDetailsOpen] = React.useState(false);
     const [isEditOpen, setIsEditOpen] = React.useState(false); // State for edit dialog
+
+    React.useEffect(() => {
+        const loadCustomers = async () => {
+            setLoading(true);
+            const fetchedCustomers = await fetchCustomers();
+            setCustomers(fetchedCustomers);
+            setLoading(false);
+        };
+        loadCustomers();
+    }, []);
 
 
     const getPlanBadgeVariant = (plan: 'Nenhum' | 'PLANO BARBA GOLD' | 'CABELO GOLD' | 'MEDIO GOLD' | 'PREMIUM GOLD') => {
@@ -84,43 +96,57 @@ export function CustomerView() {
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {filteredCustomers.map((customer) => (
-                                    <TableRow key={customer.id}>
-                                        <TableCell className="font-medium">{customer.name}</TableCell>
-                                        <TableCell className="hidden md:table-cell">
-                                            <div className="text-sm text-muted-foreground">{customer.email}</div>
-                                            <div className="text-sm text-muted-foreground">{customer.phone}</div>
-                                        </TableCell>
-                                        <TableCell>
-                                            <Badge variant={getPlanBadgeVariant(customer.plan)} className="capitalize">{customer.plan}</Badge>
-                                        </TableCell>
-                                        <TableCell className="hidden sm:table-cell">{customer.nextPayment || 'N/A'}</TableCell>
-                                        <TableCell className="text-right">
-                                            <div className="flex items-center justify-end gap-2">
-                                                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleViewDetails(customer)}>
-                                                    <Eye className="h-4 w-4" />
-                                                    <span className="sr-only">Ver Detalhes</span>
-                                                </Button>
-                                                <DropdownMenu>
-                                                    <DropdownMenuTrigger asChild>
-                                                        <Button variant="ghost" className="h-8 w-8 p-0">
-                                                            <span className="sr-only">Abrir menu</span>
-                                                            <MoreHorizontal className="h-4 w-4" />
-                                                        </Button>
-                                                    </DropdownMenuTrigger>
-                                                    <DropdownMenuContent align="end">
-                                                        <DropdownMenuLabel>Ações</DropdownMenuLabel>
-                                                        <DropdownMenuItem onSelect={() => handleViewDetails(customer)}>Ver Detalhes</DropdownMenuItem>
-                                                        <DropdownMenuItem onSelect={() => handleEdit(customer)}>Editar Cliente</DropdownMenuItem>
-                                                        <DropdownMenuItem>Ver Histórico de Pagamento</DropdownMenuItem>
-                                                        <DropdownMenuSeparator />
-                                                        <DropdownMenuItem className="text-destructive focus:bg-destructive/10 focus:text-destructive">Excluir Cliente</DropdownMenuItem>
-                                                    </DropdownMenuContent>
-                                                </DropdownMenu>
-                                            </div>
+                                {loading ? (
+                                    <TableRow>
+                                        <TableCell colSpan={5} className="h-24 text-center">
+                                            Carregando clientes...
                                         </TableCell>
                                     </TableRow>
-                                ))}
+                                ) : filteredCustomers.length > 0 ? (
+                                    filteredCustomers.map((customer) => (
+                                        <TableRow key={customer.id}>
+                                            <TableCell className="font-medium">{customer.name}</TableCell>
+                                            <TableCell className="hidden md:table-cell">
+                                                <div className="text-sm text-muted-foreground">{customer.email}</div>
+                                                <div className="text-sm text-muted-foreground">{customer.phone}</div>
+                                            </TableCell>
+                                            <TableCell>
+                                                <Badge variant={getPlanBadgeVariant(customer.plan)} className="capitalize">{customer.plan}</Badge>
+                                            </TableCell>
+                                            <TableCell className="hidden sm:table-cell">{customer.nextPayment || 'N/A'}</TableCell>
+                                            <TableCell className="text-right">
+                                                <div className="flex items-center justify-end gap-2">
+                                                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleViewDetails(customer)}>
+                                                        <Eye className="h-4 w-4" />
+                                                        <span className="sr-only">Ver Detalhes</span>
+                                                    </Button>
+                                                    <DropdownMenu>
+                                                        <DropdownMenuTrigger asChild>
+                                                            <Button variant="ghost" className="h-8 w-8 p-0">
+                                                                <span className="sr-only">Abrir menu</span>
+                                                                <MoreHorizontal className="h-4 w-4" />
+                                                            </Button>
+                                                        </DropdownMenuTrigger>
+                                                        <DropdownMenuContent align="end">
+                                                            <DropdownMenuLabel>Ações</DropdownMenuLabel>
+                                                            <DropdownMenuItem onSelect={() => handleViewDetails(customer)}>Ver Detalhes</DropdownMenuItem>
+                                                            <DropdownMenuItem onSelect={() => handleEdit(customer)}>Editar Cliente</DropdownMenuItem>
+                                                            <DropdownMenuItem>Ver Histórico de Pagamento</DropdownMenuItem>
+                                                            <DropdownMenuSeparator />
+                                                            <DropdownMenuItem className="text-destructive focus:bg-destructive/10 focus:text-destructive">Excluir Cliente</DropdownMenuItem>
+                                                        </DropdownMenuContent>
+                                                    </DropdownMenu>
+                                                </div>
+                                            </TableCell>
+                                        </TableRow>
+                                    ))
+                                ) : (
+                                    <TableRow>
+                                        <TableCell colSpan={5} className="h-24 text-center">
+                                            Nenhum cliente encontrado.
+                                        </TableCell>
+                                    </TableRow>
+                                )}
                             </TableBody>
                         </Table>
                     </div>
