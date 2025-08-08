@@ -6,40 +6,57 @@ import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { ScheduleView } from "@/components/schedule-view";
 import { barbers } from "@/lib/data";
+import { useAuth } from "@/hooks/use-auth";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function PortalDoBarbeiroPage() {
     const router = useRouter();
-    const [barberName, setBarberName] = React.useState<string | null>(null);
+    const { user, logout, loading } = useAuth();
     const [barberId, setBarberId] = React.useState<string | null>(null);
 
     React.useEffect(() => {
-        const storedName = localStorage.getItem("barber_name");
-        if (storedName) {
-            const barber = barbers.find(b => b.name.toLowerCase() === storedName.toLowerCase());
+        if (!loading && !user) {
+            router.push('/portal-do-barbeiro/login');
+        } else if (user && user.displayName) {
+            const barber = barbers.find(b => b.name.toLowerCase() === user.displayName!.toLowerCase());
             if (barber) {
-                setBarberName(barber.name);
                 setBarberId(barber.id);
             } else {
-                router.push('/portal-do-barbeiro/login');
+                 // Handle case where displayName doesn't match a barber
+                console.warn(`Barber "${user.displayName}" not found in data list.`);
+                // Maybe logout or redirect to an error page? For now, we allow access but schedule view might be empty.
+                setBarberId(null);
             }
-        } else {
-            // Redirect to login if no barber is "logged in"
-             router.push('/portal-do-barbeiro/login');
         }
-    }, [router]);
+    }, [user, loading, router]);
     
-    const handleLogout = () => {
-        localStorage.removeItem("barber_name");
+    const handleLogout = async () => {
+        await logout();
         router.push('/portal-do-barbeiro/login');
     };
 
-    if (!barberName || !barberId) {
+    if (loading || !user) {
         return (
-             <div className="flex min-h-screen items-center justify-center">
-                <p>Redirecionando para o login...</p>
+             <div className="p-4 sm:p-6 lg:p-8 space-y-6">
+                 <Card>
+                    <CardHeader>
+                        <Skeleton className="h-8 w-1/2" />
+                        <Skeleton className="h-4 w-1/3" />
+                    </CardHeader>
+                </Card>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <Card><CardContent className="p-6"><Skeleton className="h-24 w-full" /></CardContent></Card>
+                    <Card><CardContent className="p-6"><Skeleton className="h-24 w-full" /></CardContent></Card>
+                </div>
+                 <div>
+                    <Skeleton className="h-8 w-1/4 mb-4" />
+                    <Card><CardContent className="p-6"><Skeleton className="h-96 w-full" /></CardContent></Card>
+                </div>
             </div>
         )
     }
+
+    const barberName = user?.displayName || user?.email?.split('@')[0];
 
     return (
         <div className="p-4 sm:p-6 lg:p-8 space-y-6">
@@ -82,7 +99,15 @@ export default function PortalDoBarbeiroPage() {
 
             <div>
                 <h2 className="text-2xl font-bold mb-4 flex items-center gap-2"><Calendar/> Minha Agenda</h2>
-                <ScheduleView viewMode="barber" barberId={barberId} />
+                {barberId ? (
+                    <ScheduleView viewMode="barber" barberId={barberId} />
+                ) : (
+                    <Card>
+                        <CardContent className="p-6 text-center text-muted-foreground">
+                            Não foi possível carregar a agenda. O nome de exibição do usuário não corresponde a nenhum barbeiro cadastrado.
+                        </CardContent>
+                    </Card>
+                )}
             </div>
         </div>
     );
