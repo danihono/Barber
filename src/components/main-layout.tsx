@@ -14,7 +14,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                     <SidebarHeader className="p-4 flex items-center gap-2">
                          <div className="flex items-center gap-2 group-data-[collapsible=icon]:hidden">
                             <Scissors className="w-8 h-8 text-sidebar-primary" />
-                            <h1 className="text-xl font-bold text-sidebar-primary font-headline">O CARTEL BARBEARIA</h1>
+                            <h1 className="text-xl font-bold text-sidebar-primary font-headline">O CARTEL</h1>
                         </div>
                         <div className="hidden group-data-[collapsible=icon]:flex">
                             <Scissors className="w-6 h-6 text-sidebar-primary" />
