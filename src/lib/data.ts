@@ -295,3 +295,42 @@ export const contracts: Contract[] = [
     {id: '75', customerId: '2094288', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2025-05-29', status: 'Ativa'},
     {id: '76', customerId: '2094289', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2025-06-22', status: 'Ativa'},
 ];
+
+// Temporary list for one-time import
+export const initialCustomersToImport = [
+    { name: 'Daniel Honorato', email: 'daniel.h@example.com', phone: '(19) 99999-0001', birthDate: '01/01/1990', cpf: '111.111.111-11' }
+];
+
+export const importInitialCustomers = async () => {
+    const batch = writeBatch(db);
+    let count = 0;
+
+    for (const customerData of initialCustomersToImport) {
+        // A simple check to avoid duplicates, could be improved with a query
+        const existingCustomer = customers.find(c => c.name.toLowerCase() === customerData.name.toLowerCase());
+        if (existingCustomer) {
+            console.log(`Cliente ${customerData.name} já existe, pulando.`);
+            continue;
+        }
+
+        const customerRef = doc(collection(db, "customers"));
+        batch.set(customerRef, {
+            ...customerData,
+            plan: 'Nenhum',
+            nextPayment: null,
+            preferences: [],
+            registrationDate: new Date().toLocaleDateString('pt-BR'),
+        });
+        count++;
+    }
+
+    if (count > 0) {
+        await batch.commit();
+        console.log(`${count} clientes importados com sucesso.`);
+        await fetchCustomers(); // Refresh local cache
+        return count;
+    } else {
+        console.log("Nenhum cliente novo para importar.");
+        return 0;
+    }
+};
