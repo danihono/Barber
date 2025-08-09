@@ -1,7 +1,7 @@
 
 
 import { db } from './firebase';
-import { collection, getDocs, addDoc, doc, setDoc, deleteDoc } from "firebase/firestore";
+import { collection, getDocs, addDoc, doc, setDoc, deleteDoc, writeBatch } from "firebase/firestore";
 import { format } from 'date-fns';
 
 export type Customer = {
@@ -61,6 +61,57 @@ export type Contract = {
     transactionDate: string; // YYYY-MM-DD
     status: 'Ativo' | 'Inativo' | 'Cancelado' | 'Ativa';
 }
+
+const initialCustomers: Omit<Customer, 'preferences' | 'address' | 'lastVisit' | 'howDidYouHear' >[] = [
+    { id: '900445', name: 'ADRIANO MACHADO', email: 'adriano@example.com', phone: '(19) 99345-7799', plan: 'PREMIUM GOLD', nextPayment: '10/08/2024', birthDate: '05/01/1988', registrationDate: '25/07/2024', cpf: '123.456.789-01' },
+    { id: '515429', name: 'AMIGO DO EVERTON', email: 'amigo@example.com', phone: '(19) 98876-5432', plan: 'MEDIO GOLD', nextPayment: '15/08/2024', birthDate: '10/02/1990', registrationDate: '22/07/2024', cpf: '123.456.789-02' },
+    { id: '900405', name: 'ANDERSON DA SILVA', email: 'anderson@example.com', phone: '(19) 99123-4567', plan: 'CABELO GOLD', nextPayment: '20/08/2024', birthDate: '15/03/1992', registrationDate: '19/07/2024', cpf: '123.456.789-03' },
+    { id: '900456', name: 'ANDRE LUIS', email: 'andre@example.com', phone: '(19) 99876-1234', plan: 'PLANO BARBA GOLD', nextPayment: '25/08/2024', birthDate: '20/04/1985', registrationDate: '11/07/2024', cpf: '123.456.789-04' },
+    { id: '515477', name: 'ANTONIO CARLOS', email: 'antonio@example.com', phone: '(19) 99654-3210', plan: 'PREMIUM GOLD', nextPayment: '30/08/2024', birthDate: '25/05/1978', registrationDate: '12/07/2024', cpf: '123.456.789-05' },
+    { id: '555088', name: 'BENICIO', email: 'benicio@example.com', phone: '(19) 99111-2222', plan: 'MEDIO GOLD', nextPayment: '01/09/2024', birthDate: '30/06/2000', registrationDate: '26/07/2024', cpf: '123.456.789-06' },
+    { id: '900392', name: 'BRUNO GABRIEL', email: 'bruno@example.com', phone: '(19) 99222-3333', plan: 'PREMIUM GOLD', nextPayment: '05/09/2024', birthDate: '01/07/1995', registrationDate: '22/07/2024', cpf: '123.456.789-07' },
+];
+
+
+export const importInitialCustomers = async () => {
+    const batch = writeBatch(db);
+    const customersRef = collection(db, "customers");
+
+    for (const customerData of initialCustomers) {
+        const customerDoc = {
+            name: customerData.name,
+            email: customerData.email,
+            phone: customerData.phone,
+            plan: customerData.plan,
+            nextPayment: customerData.nextPayment,
+            birthDate: customerData.birthDate,
+            registrationDate: customerData.registrationDate,
+            cpf: customerData.cpf || '',
+            preferences: [],
+            howDidYouHear: 'importacao',
+            address: {
+                street: '',
+                neighborhood: '',
+                city: '',
+                state: '',
+                number: '',
+                zipCode: ''
+            }
+        };
+        const docRef = doc(customersRef, customerData.id);
+        batch.set(docRef, customerDoc);
+    }
+
+    try {
+        await batch.commit();
+        console.log("Initial customers imported successfully!");
+        return { success: true, message: `${initialCustomers.length} clientes importados com sucesso!` };
+    } catch (error) {
+        console.error("Error importing initial customers: ", error);
+        return { success: false, message: "Erro ao importar clientes." };
+    }
+};
+
 
 export let customers: Customer[] = [];
 
@@ -228,7 +279,7 @@ export const contracts: Contract[] = [
     {id: '8', customerId: '900396', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativo'},
     {id: '9', customerId: '900402', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-25', status: 'Ativo'},
     {id: '10', customerId: '900406', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-26', status: 'Ativa'},
-    {id: '11', customerId: '900409', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativo'},
+    {id: '11', customerId: '900409', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativa'},
     {id: '12', customerId: '900410', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-16', status: 'Ativa'},
     {id: '13', customerId: '900411', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativa'},
     {id: '14', customerId: '900419', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-24', status: 'Ativo'},
