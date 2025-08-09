@@ -2,10 +2,10 @@
 import * as React from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { fetchCustomers, deleteCustomer, importInitialCustomers } from "@/lib/data";
+import { fetchCustomers, deleteCustomer } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { NewCustomerDialog } from "./new-customer-dialog";
-import { MoreHorizontal, Search, Users, Eye, Edit, Trash2, DownloadCloud } from "lucide-react";
+import { MoreHorizontal, Search, Users, Eye, Edit, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuLabel, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Input } from "./ui/input";
@@ -23,7 +23,6 @@ export function CustomerView() {
     const [selectedCustomer, setSelectedCustomer] = React.useState<Customer | null>(null);
     const [isDetailsOpen, setIsDetailsOpen] = React.useState(false);
     const [isEditOpen, setIsEditOpen] = React.useState(false);
-    const [isImporting, setIsImporting] = React.useState(false);
     const { toast } = useToast();
 
     const loadCustomers = React.useCallback(async () => {
@@ -78,26 +77,6 @@ export function CustomerView() {
         }
     }
 
-    const handleImport = async () => {
-        setIsImporting(true);
-        try {
-            const result = await importInitialCustomers();
-             toast({
-                title: "Importação Concluída",
-                description: result.message,
-            });
-            await loadCustomers();
-        } catch (error) {
-             toast({
-                variant: "destructive",
-                title: "Erro na Importação",
-                description: "Ocorreu um erro ao importar os clientes.",
-            });
-        } finally {
-            setIsImporting(false);
-        }
-    }
-
     const filteredCustomers = customers.filter(customer =>
         customer.name.toLowerCase().includes(searchQuery.toLowerCase())
     );
@@ -125,10 +104,6 @@ export function CustomerView() {
                                 onChange={(e) => setSearchQuery(e.target.value)}
                             />
                         </div>
-                        <Button onClick={handleImport} disabled={isImporting}>
-                            <DownloadCloud className="mr-2 h-4 w-4" />
-                            {isImporting ? "Importando..." : "Importar Clientes Iniciais"}
-                        </Button>
                         <NewCustomerDialog onSuccess={handleSuccess} />
                     </div>
                 </CardHeader>
@@ -214,7 +189,7 @@ export function CustomerView() {
                                 ) : (
                                     <TableRow>
                                         <TableCell colSpan={5} className="h-24 text-center">
-                                            Nenhum cliente encontrado. Clique em 'Importar' para começar.
+                                            Nenhum cliente cadastrado.
                                         </TableCell>
                                     </TableRow>
                                 )}
