@@ -398,6 +398,29 @@ export const initialCustomersToImport = [
     { id: '900430', name: 'Felipe Lima', cpf: '397.103.118-83', email: 'fe_ads_93@hotmail.com', phone: '(11) 99617-4730', birthDate: '03/09/1993', registrationDate: '31/08/2024', lastVisit: '2025-07-17' },
     { id: '900431', name: 'Felipe Marques', cpf: '335.002.088-78', email: 'Fl.marques@yahoo.com', phone: '(19) 99925-6620', birthDate: '05/05/1988', registrationDate: '31/08/2024', lastVisit: '2025-07-24' },
     { id: '900432', name: 'Felipe Wolff', cpf: '481.917.848-23', email: 'felipewbecker@hotmail.com', phone: '(19) 99410-2112', birthDate: '11/01/1996', registrationDate: '31/08/2024', lastVisit: '2025-06-06' },
+    { id: '900433', name: 'Fernando Ferraz', cpf: '433.907.568-09', email: 'Fernandofontesferraz@gmail.com', phone: '(19) 99409-2349', birthDate: '07/05/1994', registrationDate: '31/08/2024', lastVisit: null },
+    { id: '900434', name: 'Fernando Henrique', cpf: '482.476.538-26', email: 'fh24112007@gmail.com', phone: '(19) 98987-4892', birthDate: '24/11/2007', registrationDate: '31/08/2024', lastVisit: '2024-11-29' },
+    { id: '900435', name: 'Fernando Novaes', cpf: '427.536.848-71', email: 'iamfernandonovaes@gmail.com', phone: '(19) 98161-7733', birthDate: '07/02/2000', registrationDate: '31/08/2024', lastVisit: '2025-07-08' },
+    { id: '900436', name: 'Gabriel De Menezes', cpf: '527.167.428-20', email: 'bibielbarros@gmail.com', phone: '(19) 99841-8001', birthDate: '10/01/2009', registrationDate: '31/08/2024', lastVisit: '2025-07-03' },
+    { id: '900437', name: 'Gabriel Hepp', cpf: '086.963.614-66', email: 'gabrielhepp014@gmail.com', phone: '(11) 97175-7739', birthDate: '11/10/2004', registrationDate: '31/08/2024', lastVisit: '2025-05-03' },
+    { id: '900438', name: 'Gabriel Sanino', cpf: '513.777.898-29', email: 'gabrielsanino01@gmail.com', phone: '(19) 98837-3051', birthDate: '14/07/2005', registrationDate: '31/08/2024', lastVisit: '2025-07-24' },
+    { id: '900439', name: 'Gabriel Santos', cpf: '470.017.078-64', email: 'vcap98@yahoo.com.br', phone: '(19) 99909-6101', birthDate: '09/04/1998', registrationDate: '31/08/2024', lastVisit: '2025-07-23' },
+    { id: '900440', name: 'Gabriel Soldera', cpf: '549.047.458-09', email: 'Solderag071@gmail.com', phone: '(19) 99968-0206', birthDate: '02/06/2010', registrationDate: '31/08/2024', lastVisit: '2025-07-26' },
+    { id: '900441', name: 'Gabriel Turola', cpf: '545.767.808-32', email: 'gacasilhas@gmail.com', phone: '(19) 97111-4068', birthDate: '26/05/2006', registrationDate: '31/08/2024', lastVisit: null },
+    { id: '900442', name: 'George nussallah', cpf: '454.479.788-82', email: 'Gnussallah@gmail.com', phone: '(19) 99903-0206', birthDate: '02/06/1998', registrationDate: '31/08/2024', lastVisit: '2025-07-25' },
+    { id: '900443', name: 'Gian Lucca', cpf: '526.194.988-21', email: 'gianlucca.luciano@gmail.com', phone: '(19) 99502-9292', birthDate: '20/01/2005', registrationDate: '31/08/2024', lastVisit: '2025-07-11' },
+    { id: '900444', name: 'Gian Piero', cpf: '456.817.728-61', email: 'gianpieromb@gmail.com', phone: '(11) 91703-4065', birthDate: '01/12/2006', registrationDate: '31/08/2024', lastVisit: '2025-07-30' },
+    { id: '900445', name: 'Guilherme Maineti de Andrade', cpf: '418.902.548-86', email: 'guimaineti.andrade@gmail.com', phone: '(19) 99153-8899', birthDate: '18/06/1993', registrationDate: '31/08/2024', lastVisit: '2025-07-25' },
+    { id: '900446', name: 'Guilherme Oliveira', cpf: '462.782.948-50', email: 'Guilherme.h.o48@gmail.com', phone: '(19) 97116-5289', birthDate: '15/02/1998', registrationDate: '31/08/2024', lastVisit: '2025-04-30' },
+    { id: '900447', name: 'Gustavo Bettini', cpf: '399.984.188-52', email: 'gustavo_bettini@yahoo.com', phone: '(19) 99252-1015', birthDate: '12/07/2007', registrationDate: '31/08/2024', lastVisit: '2025-03-27' },
+    { id: '900449', name: 'Gustavo Busani', cpf: '513.206.628-38', email: 'gubusani@gmail.com', phone: '(19) 99126-5905', birthDate: '05/11/2004', registrationDate: '31/08/2024', lastVisit: '2025-07-01' },
+    { id: '900450', name: 'Gustavo Correa', cpf: '527.744.438-65', email: 'Gustavo.bordin.correa@gmail.com', phone: '(19) 99249-3080', birthDate: '10/01/2006', registrationDate: '31/08/2024', lastVisit: '2025-07-05' },
+    { id: '900451', name: 'Gustavo Cuchi', cpf: '403.519.538-33', email: 'gustavocuchi@gmail.com', phone: '(19) 99271-8006', birthDate: '31/01/1992', registrationDate: '31/08/2024', lastVisit: '2025-07-29' },
+    { id: '900452', name: 'Gustavo Pires', cpf: '434.022.698-05', email: 'gustavopires157@gmail.com', phone: '(19) 98246-6911', birthDate: '16/11/1993', registrationDate: '31/08/2024', lastVisit: '2025-03-19' },
+    { id: '900453', name: 'Hallisson Tordin', cpf: '271.448.888-97', email: 'halisson.tordin@gmail.com', phone: '(19) 97409-2172', birthDate: '22/06/1977', registrationDate: '31/08/2024', lastVisit: '2025-07-24' },
+    { id: '900454', name: 'Haron Passarelli', cpf: '225.340.928-63', email: 'haronpassarelli@hotmail.com', phone: '(19) 97403-1955', birthDate: '29/07/1984', registrationDate: '31/08/2024', lastVisit: null },
+    { id: '900455', name: 'Henrique Borguezan Quirino', cpf: '477.614.868-40', email: 'aborguezan@gmail.com', phone: '(11) 98949-1625', birthDate: '15/03/2013', registrationDate: '31/08/2024', lastVisit: '2025-07-29' },
+    { id: '900456', name: 'Henrique Sotello de Oliveira', cpf: '433.659.858-40', email: 'heniquesotello4@gmail.com', phone: '(11) 97137-5818', birthDate: '04/04/1994', registrationDate: '31/08/2024', lastVisit: '2025-07-11', address: { street: 'Rua João Ferragut', neighborhood: 'Pinheirinho', city: 'Vinhedo', state: 'SP', number: '216' }},
 ];
 
 export const importInitialCustomers = async () => {
@@ -448,5 +471,6 @@ export const importInitialCustomers = async () => {
     
 
     
+
 
 
