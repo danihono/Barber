@@ -23,7 +23,7 @@ export type Customer = {
     };
     birthDate?: string;
     registrationDate?: string;
-    lastVisit?: string; // YYYY-MM-DD
+    lastVisit?: string | null; // YYYY-MM-DD
     howDidYouHear?: string;
 };
 
@@ -231,7 +231,7 @@ export const contracts: Contract[] = [
     {id: '11', customerId: '900409', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativa'},
     {id: '12', customerId: '900410', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-16', status: 'Ativa'},
     {id: '13', customerId: '900411', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-30', status: 'Ativa'},
-    {id: '14', customerId: '900419', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-24', status: 'Ativo'},
+    {id: '14', customerId: '900419', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-24', status: 'Ativa'},
     {id: '15', customerId: '900423', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-19', status: 'Ativo'},
     {id: '16', customerId: '900425', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-22', status: 'Ativo'},
     {id: '17', customerId: '900429', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-25', status: 'Ativo'},
@@ -349,7 +349,7 @@ export const importInitialCustomers = async () => {
             phone: dataToSave.phone || '',
             birthDate: dataToSave.birthDate || '',
             registrationDate: dataToSave.registrationDate || '',
-            lastVisit: dataToSave.lastVisit,
+            lastVisit: dataToSave.lastVisit || null,
             address: dataToSave.address || {},
             plan: 'Nenhum',
             nextPayment: null,
@@ -368,5 +368,7 @@ export const importInitialCustomers = async () => {
         return 0;
     }
 };
+
+    
 
     
