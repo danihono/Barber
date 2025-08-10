@@ -2,10 +2,10 @@
 import * as React from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { fetchCustomers, deleteCustomer } from "@/lib/data";
+import { fetchCustomers, deleteCustomer, importInitialCustomers } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { NewCustomerDialog } from "./new-customer-dialog";
-import { MoreHorizontal, Search, Users, Eye, Edit, Trash2 } from "lucide-react";
+import { MoreHorizontal, Search, Users, Eye, Edit, Trash2, UploadCloud } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuLabel, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Input } from "./ui/input";
@@ -39,6 +39,26 @@ export function CustomerView() {
     const handleSuccess = () => {
         loadCustomers(); // Recarrega os clientes após uma adição/edição
     }
+
+    const handleImport = async () => {
+        setLoading(true);
+        try {
+            const count = await importInitialCustomers();
+            toast({
+                title: "Importação Concluída",
+                description: `${count} novos clientes foram importados com sucesso.`,
+            });
+            loadCustomers();
+        } catch (error) {
+            console.error(error);
+            toast({
+                variant: "destructive",
+                title: "Erro na Importação",
+                description: "Ocorreu um erro ao importar os clientes. Verifique o console para mais detalhes.",
+            });
+            setLoading(false);
+        }
+    };
 
     const getPlanBadgeVariant = (plan: 'Nenhum' | 'PLANO BARBA GOLD' | 'CABELO GOLD' | 'MEDIO GOLD' | 'PREMIUM GOLD') => {
         switch (plan) {
@@ -89,6 +109,10 @@ export function CustomerView() {
                 <CardHeader className="flex flex-row items-center justify-between gap-4">
                     <CardTitle className="font-headline">Clientes</CardTitle>
                     <div className="flex items-center gap-4">
+                         <Button onClick={handleImport} variant="outline" size="sm">
+                            <UploadCloud className="mr-2 h-4 w-4" />
+                            Importar Clientes Iniciais
+                        </Button>
                         <div className="flex items-center gap-2 bg-muted/50 p-2 rounded-md">
                             <Users className="h-5 w-5 text-muted-foreground" />
                             <span className="text-sm font-semibold">{totalCustomers}</span>
@@ -216,3 +240,5 @@ export function CustomerView() {
         </>
     );
 }
+
+    

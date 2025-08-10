@@ -1,7 +1,7 @@
 
 
 import { db } from './firebase';
-import { collection, getDocs, addDoc, doc, setDoc, deleteDoc, writeBatch } from "firebase/firestore";
+import { collection, getDocs, addDoc, doc, setDoc, deleteDoc, writeBatch, query, where, getCountFromServer } from "firebase/firestore";
 import { format } from 'date-fns';
 
 export type Customer = {
@@ -298,7 +298,31 @@ export const contracts: Contract[] = [
 
 // Temporary list for one-time import
 export const initialCustomersToImport = [
-    { name: 'Daniel Honorato', email: 'daniel.h@example.com', phone: '(19) 99999-0001', birthDate: '01/01/1990', cpf: '111.111.111-11' }
+    { id: '515418', name: 'Acácio Ribeiro', email: 'ribeiro.acacio@icloud.com', phone: '(19) 99823-8828', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2024-10-16'},
+    { id: '515419', name: 'Ana Vendimiatti', email: 'apdfreitas2@gmail.com', phone: '(19) 98725-4570', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined},
+    { id: '515420', name: 'Andre Vaz', email: 'andrefvaz@gmail.com', phone: '(19) 97155-0909', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined},
+    { id: '515421', name: 'Arthur Anselmi', email: 'anselmifabs@gmail.com', phone: '(19) 98923-3543', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined},
+    { id: '515422', name: 'Arthur Dias', email: 'arthur.vdias.vini@gmail.com', phone: '(19) 99928-6571', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2024-11-16'},
+    { id: '515423', name: 'Brunno Perrella', email: 'perrella.brunno08@gmail.com', phone: '(19) 99244-7567', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2024-11-28'},
+    { id: '515424', name: 'Bruno Bonato', email: 'jshtbhpvy2@privaterelay.appleid.com', phone: '(11) 99520-6551', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2024-10-15'},
+    { id: '515425', name: 'Bruno Ariovaldo Mascia', cpf: '339.113.118-77', email: 'masciabruno@gmail.com', phone: '(19) 99470-2917', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-05-07', address: { street: 'Rua Vinte e Quatro de Outubro', neighborhood: 'Centro', city: 'Vinhedo', state: 'SP', number: '174' }},
+    { id: '515426', name: 'Bruno Turoka', email: 'brunoturolamaccariello@gmail.com', phone: '(19) 99606-8320', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined},
+    { id: '515427', name: 'Caio Graciolli', email: 'caio.graciolli@gmail.com', phone: '(11) 98402-2885', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-06-04'},
+    { id: '515428', name: 'Caua Gurgel', email: 'cauaeag@yahoo.com', phone: '(19) 99728-8686', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-03-18'},
+    { id: '515429', name: 'Cláudio Botelho', cpf: '444.695.798-82', email: 'claudiobotelho19@hotmail.com', phone: '(19) 99417-2910', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-07-22', address: { street: 'Rua Granada', neighborhood: 'Capela', city: 'Vinhedo', state: 'SP', number: '71' }},
+    { id: '515430', name: 'Daniel Terra', email: 'dmterra@hotmail.com', phone: '(11) 98114-4537', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-07-12'},
+    { id: '515431', name: 'Davi Panicati', cpf: '465.106.288-13', email: 'davipanicatict@gmail.com', phone: '(19) 98810-4493', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-04-12'},
+    { id: '515432', name: 'Eduardo Diniz', email: 'cediniz.adv@gmail.com', phone: '(19) 99457-6442', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined},
+    { id: '515434', name: 'Eduardo Ramos', email: 'edumavileo@gmail.com', phone: '(11) 99328-8275', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-02-26'},
+    { id: '515435', name: 'Eliane Barth', email: 'elianescalonbarth@gmail.com', phone: '(19) 98158-7080', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-07-15'},
+    { id: '515436', name: 'Enzo Zampieri', cpf: '451.961.368-00', email: 'enzo.zampieri12@gmail.com', phone: '(11) 97237-2006', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-07-23'},
+    { id: '515438', name: 'Felipe Oliveira', email: 'felipe.brossa@gmail.com', phone: '(19) 97828-3617', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined},
+    { id: '515439', name: 'Fernando Sanino', cpf: '151.580.898-09', email: 'fernandosanino@gmail.com', phone: '(19) 99441-8880', birthDate: '02/06/1972', registrationDate: '20/03/2024', lastVisit: '2025-07-23'},
+    { id: '515440', name: 'Frederico Antônio', email: 'tdnfred22@gmail.com', phone: '(51) 99908-2006', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-04-10'},
+    { id: '515441', name: 'Gabriel Galvão', email: 'galvaovinhedo@gmail.com', phone: '(19) 99797-3120', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-07-08'},
+    { id: '515442', name: 'Gabriel Leal', email: 'leal.gabriel@hotmail.com', phone: '(19) 97130-4205', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined},
+    { id: '515443', name: 'Gabriel Viel', email: 'viel.gabriel10@gmail.com', phone: '(19) 99892-8324', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined},
+    { id: '515444', name: 'Guilherme Fontanesi', cpf: '545.727.568-05', email: '1guilhermefontanesi@gmail.com', phone: '(19) 97170-9494', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-03-19'},
 ];
 
 export const importInitialCustomers = async () => {
@@ -306,20 +330,29 @@ export const importInitialCustomers = async () => {
     let count = 0;
 
     for (const customerData of initialCustomersToImport) {
-        // A simple check to avoid duplicates, could be improved with a query
-        const existingCustomer = customers.find(c => c.name.toLowerCase() === customerData.name.toLowerCase());
-        if (existingCustomer) {
-            console.log(`Cliente ${customerData.name} já existe, pulando.`);
+        // A simple check to avoid duplicates by original ID
+        const customerRef = doc(db, "customers", customerData.id);
+        const customerSnapshot = await getDoc(customerRef);
+
+        if (customerSnapshot.exists()) {
+            console.log(`Cliente com ID ${customerData.id} (${customerData.name}) já existe, pulando.`);
             continue;
         }
+        
+        const { id, ...dataToSave } = customerData;
 
-        const customerRef = doc(collection(db, "customers"));
         batch.set(customerRef, {
-            ...customerData,
+            ...dataToSave,
+            email: dataToSave.email || '',
+            cpf: dataToSave.cpf || '',
+            phone: dataToSave.phone || '',
+            birthDate: dataToSave.birthDate || '',
+            registrationDate: dataToSave.registrationDate || '',
+            lastVisit: dataToSave.lastVisit,
+            address: dataToSave.address || {},
             plan: 'Nenhum',
             nextPayment: null,
             preferences: [],
-            registrationDate: new Date().toLocaleDateString('pt-BR'),
         });
         count++;
     }
@@ -334,3 +367,5 @@ export const importInitialCustomers = async () => {
         return 0;
     }
 };
+
+    
