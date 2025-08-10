@@ -1,7 +1,7 @@
 
 
 import { db } from './firebase';
-import { collection, getDocs, addDoc, doc, setDoc, deleteDoc, writeBatch, query, where, getCountFromServer } from "firebase/firestore";
+import { collection, getDocs, addDoc, doc, setDoc, deleteDoc, writeBatch, query, where, getCountFromServer, getDoc } from "firebase/firestore";
 import { format } from 'date-fns';
 
 export type Customer = {
@@ -323,6 +323,7 @@ export const initialCustomersToImport = [
     { id: '515442', name: 'Gabriel Leal', email: 'leal.gabriel@hotmail.com', phone: '(19) 97130-4205', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined},
     { id: '515443', name: 'Gabriel Viel', email: 'viel.gabriel10@gmail.com', phone: '(19) 99892-8324', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined},
     { id: '515444', name: 'Guilherme Fontanesi', cpf: '545.727.568-05', email: '1guilhermefontanesi@gmail.com', phone: '(19) 97170-9494', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-03-19'},
+    { id: '900388', name: 'DANIEL HONORATO', cpf: '386.993.478-02', email: 'daniel.hono@hotmail.com', phone: '(19) 98319-3030', birthDate: '24/07/1987', registrationDate: '10/06/2024', lastVisit: '2025-07-24' },
 ];
 
 export const importInitialCustomers = async () => {
