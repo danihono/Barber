@@ -324,11 +324,11 @@ export const initialCustomersToImport = [
     { id: '515443', name: 'Gabriel Viel', email: 'viel.gabriel10@gmail.com', phone: '(19) 99892-8324', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined},
     { id: '515444', name: 'Guilherme Fontanesi', cpf: '545.727.568-05', email: '1guilhermefontanesi@gmail.com', phone: '(19) 97170-9494', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-03-19'},
     { id: '900388', name: 'DANIEL HONORATO', cpf: '386.993.478-02', email: 'daniel.hono@hotmail.com', phone: '(19) 98319-3030', birthDate: '24/07/1987', registrationDate: '10/06/2024', lastVisit: '2025-07-24' },
-    { id: '515445', name: 'Guilherme Regis', email: 'guilhermejregis@gmail.com', phone: '(11)97663-6401', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined },
+    { id: '515445', name: 'Guilherme Regis', email: 'guilhermejregis@gmail.com', phone: '(11) 97663-6401', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined },
     { id: '515446', name: 'Henrique Galvão', email: 'henrique.galvao@hotmail.com', phone: '(19) 99663-2278', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined },
     { id: '515447', name: 'João Victor Neves Castro', cpf: '468.897.028-59', email: 'joaovictorncastro@gmail.com', phone: '(19) 99799-0185', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-07-24', address: { street: 'Rua Sylvio Belmiro Edueta', neighborhood: 'Capela', city: 'Vinhedo', state: 'SP', number: '269' }},
     { id: '515448', name: 'João Diniz', email: 'joao.v.o.diniz@gmail.com', phone: '(19) 99961-2009', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined },
-    { id: '515449', name: 'João Mattos', email: 'Joaomattos199623@gmail.com', phone: '(19) 99761-6155', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-06-16' },
+    { id: '515449', name: 'João Mattos', email: 'joaomattos199623@gmail.com', phone: '(19) 99761-6155', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-06-16' },
     { id: '515450', name: 'Jorge Planet', email: 'jorge.mira@gmail.com', phone: '(11) 99774-7775', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined },
     { id: '515451', name: 'Kazuo Yokobatake', email: 'kazuo.yokobatake@gmail.com', phone: '(11) 95245-8626', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined },
     { id: '515452', name: 'Leonardo Duarte', email: 'leogaspd@gmail.com', phone: '(19) 99846-9296', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-06-12' },
@@ -347,7 +347,8 @@ export const initialCustomersToImport = [
     { id: '515465', name: 'Renato Rossi', email: 'rossi.r@uol.com.br', phone: '(11) 96343-4104', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2025-07-04' },
     { id: '515466', name: 'Ricardo Andrietta Rossi', email: 'ricardorossirr@gmail.com', phone: '(16) 98232-0210', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined },
     { id: '515467', name: 'Ricardo Feraiorni', cpf: '274.392.078-58', email: 'riorni2020@gmail.com', phone: '(11) 99677-8874', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2024-11-19' },
-    { id: '515468', name: 'Rodrigo Garcia', email: 'rgarcia@mdxtelecom.com.br', phone: '(11) 99962-6763', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2024-10-29' }
+    { id: '515468', name: 'Rodrigo Garcia', email: 'rgarcia@mdxtelecom.com.br', phone: '(11) 99962-6763', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: '2024-10-29' },
+    { id: '515469', name: 'Rodrigo Gastaldi', email: 'rod.gastaldi@gmail.com', phone: '(19) 98120-1333', birthDate: '01/01/2000', registrationDate: '20/03/2024', lastVisit: undefined }
 ];
 
 export const importInitialCustomers = async () => {
