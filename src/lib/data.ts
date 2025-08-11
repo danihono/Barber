@@ -470,7 +470,6 @@ export const initialCustomersToImport = [
     { id: '900503', name: 'Rafael Ricoldi', cpf: '375.960.118-96', email: 'rafaelrs.eng@gmail.com', phone: '(19) 98821-6935', birthDate: '30/06/1989', registrationDate: '31/08/2024', lastVisit: '2025-06-07' },
     { id: '900504', name: 'Rafael Barros', cpf: '626.326.273-70', email: 'rafaelbarros2020rf@gmail.com', phone: '(19) 98849-5615', birthDate: '09/03/1995', registrationDate: '31/08/2024', lastVisit: '2025-04-12', address: { street: 'Rua Minas Gerais', neighborhood: 'Santa Rosa', city: 'Vinhedo', state: 'SP', number: '160' } },
     { id: '900505', name: 'Raphael Guerra', cpf: '316.641.368-51', email: 'RLguerra@vorne.com.br', phone: '(11) 97988-2287', birthDate: '13/05/1983', registrationDate: '31/08/2024', lastVisit: '2025-07-25' },
-    
 ];
 
 export const importInitialCustomers = async () => {
@@ -521,6 +520,7 @@ export const importInitialCustomers = async () => {
     
 
     
+
 
 
 
