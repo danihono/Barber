@@ -664,7 +664,32 @@ export const initialCustomersToImport = [
     { id: '1418257', name: 'Gabriel Sponchiato', email: 'gabrielsponchiato@usp.br', phone: '(19) 99319-6500', birthDate: '03/03/1999', registrationDate: '10/02/2025', lastVisit: null },
     { id: '1430858', name: 'Enzo henrique', email: 'suzanasilvasantos928@gmail.com', phone: '(19) 99643-6864', birthDate: '14/05/2012', registrationDate: '13/02/2025', lastVisit: null, address: { street: 'Rua São Felipe', neighborhood: 'Santa claudina', city: 'Vinhedo', state: 'SP', number: '153' } },
     { id: '1431856', name: 'Leonardo Lula', email: 'Leonardolula@gmail.com', phone: '(19) 98825-4100', birthDate: '13/08/1995', registrationDate: '13/02/2025', lastVisit: null },
-    { id: '1435675', name: 'Bruno Dido', email: 'Cartel@gmail.com', phone: '(11) 98338-2442', birthDate: '01/02/2019', registrationDate: '14/02/2025', lastVisit: null },
+    { id: '1435675', name: 'Bruno Dido', email: 'Cartel@gmail.com', phone: '(11) 98338-2442', birthDate: '01/02/2019', registrationDate: '14/02/2025', lastVisit: null},
+    { id: '1437724', name: 'Guilherme Henrique Gomes da Cruz', email: 'guilhermecruzhg35@gmail.com', phone: '(19) 98202-0495', birthDate: '15/03/1995', registrationDate: '15/02/2025', lastVisit: null},
+    { id: '1444884', name: 'Helder Francisco Suffi Silva', email: 'helder_suffi@hotmail.com', phone: '(19) 99480-6799', birthDate: '15/12/1993', registrationDate: '17/02/2025', lastVisit: null},
+    { id: '1445240', name: 'Vitor Dido', email: 'Vitordido@gmail.com', phone: '(11) 98338-2442', birthDate: '18/03/2007', registrationDate: '18/02/2025', lastVisit: '2025-06-16'},
+    { id: '1445926', name: 'Libânio Iturrieta de Souza', email: 'ulibaniosouza@gmail.com', phone: '(16) 99224-3956', birthDate: '17/12/1993', registrationDate: '18/02/2025', lastVisit: null},
+    { id: '1446875', name: 'Vitor Fernandes', email: 'vitorfer@gmail.com', phone: '(47) 9202-4233', birthDate: '02/02/2000', registrationDate: '18/02/2025', lastVisit: '2025-05-05'},
+    { id: '1450556', name: 'gabriel sanino', email: 'gabrieldsanino@gmail.com', phone: '(19) 98837-3051', birthDate: '14/07/2005', registrationDate: '19/02/2025', lastVisit: '2025-05-14'},
+    { id: '1455161', name: 'Andreas Tosches', email: 'andreastosches7@gmail.com', phone: '(19) 99984-3114', birthDate: '26/03/1999', registrationDate: '20/02/2025', lastVisit: '2025-03-28'},
+    { id: '1456405', name: 'Clerison', cpf: '013.294.826-54', email: 'clerison_garcia@yahoo.com.br', phone: '(19) 98358-2830', birthDate: '06/11/1980', registrationDate: '21/02/2025', lastVisit: '2025-02-21'},
+    { id: '1459307', name: 'Fernando Cunha', email: 'fernando.cunha@msn.com', phone: '(11) 99215-7171', birthDate: '12/08/1972', registrationDate: '21/02/2025', lastVisit: '2025-05-17'},
+    { id: '1459859', name: 'Pedro Guilherme Santos Almeida', cpf: '473.790.838-05', email: 'p9.santos2021@gmail.com', phone: '(19) 99950-7936', birthDate: '16/04/2007', registrationDate: '21/02/2025', lastVisit: '2025-08-05'},
+    { id: '1462972', name: 'Eduardo Augusto Costa', email: 'dado_ribeiro@hotmail.com', phone: '(11) 98751-0318', birthDate: '01/11/1975', registrationDate: '22/02/2025', lastVisit: '2025-06-28'},
+    { id: '1464059', name: 'Arthur Pierino dos Santos', cpf: '430.319.768-86', email: 'arthurpierino@hotmail.com', phone: '(19) 98965-0144', birthDate: '04/07/2000', registrationDate: '22/02/2025', lastVisit: '2025-03-20'},
+    { id: '1464910', name: 'Raphael Oliveira', email: 'raphael.adidas09@hotmail.com', phone: '(11) 99532-2407', birthDate: '16/05/1992', registrationDate: '22/02/2025', lastVisit: null},
+    { id: '1465773', name: 'Guilherme lira', email: 'Guilhermelira7727@gmail.com', phone: '(19) 99767-5271', birthDate: '27/07/1999', registrationDate: '24/02/2025', lastVisit: null},
+    { id: '1470052', name: 'Marcelo munhoz', cpf: '322.918.728-85', email: 'Marcelo_munhoz@hotmail.com', phone: '(11) 95500-1132', birthDate: '13/12/1983', registrationDate: '24/02/2025', lastVisit: '2025-08-07', address: { street: 'Alameda das Graúnas', neighborhood: 'Bosque', city: 'Vinhedo', state: 'SP', number: '36' }},
+    { id: '1470053', name: 'Rodolfo Gonçalves Pieri', email: 'rodolfopieri@yahoo.com.br', phone: '19991903307', birthDate: '11/09/1986', registrationDate: '24/02/2025', lastVisit: '2025-07-29'},
+    { id: '1470166', name: 'Guilherme Rocha Beraldo', email: 'Grberaldo1@gmail.com', phone: '(19) 99127-1709', birthDate: '15/04/1999', registrationDate: '24/02/2025', lastVisit: '2025-05-23'},
+    { id: '1474618', name: 'Mônica Camerini', email: 'monicacamerini@yahoo.com', phone: '(19) 99999-1856', birthDate: '04/07/1981', registrationDate: '26/02/2025', lastVisit: '2025-07-05'},
+    { id: '1474747', name: 'Frederico Antônio', email: 'bicchierifred@gmail.com', phone: '(51) 99908-2005', birthDate: '21/06/2006', registrationDate: '26/02/2025', lastVisit: null},
+    { id: '1475892', name: 'Fabio Faria Lima', email: 'fabiosfarialima@hotmail.com', phone: '(11) 98107-2565', birthDate: '07/03/1979', registrationDate: '26/02/2025', lastVisit: '2025-03-05'},
+    { id: '1478697', name: 'Fabio Gastaldi', email: 'eu@ofabao.com.br', phone: '(11) 99909-9610', birthDate: '01/09/1983', registrationDate: '27/02/2025', lastVisit: null},
+    { id: '1481077', name: 'Fabrício Assis', email: 'Fabricio150dossantos@gmail.com', phone: '(19) 99415-6437', birthDate: '22/10/1997', registrationDate: '27/02/2025', lastVisit: null},
+    { id: '1483098', name: 'Juliano Characomo', email: 'julianocharacomo@gmail.com', phone: '(19) 97407-3104', birthDate: '01/07/1986', registrationDate: '28/02/2025', lastVisit: '2025-08-07'},
+    { id: '1484645', name: 'Renato Morishita', email: 'renatomorishita@gmail.com', phone: '(43) 9905-6716', birthDate: '29/10/1993', registrationDate: '28/02/2025', lastVisit: null},
+    { id: '1489223', name: 'Thaiane Ota', email: 'thaianeota@gmail.com', phone: '(11) 96095-6915', birthDate: '07/07/1989', registrationDate: '01/03/2025', lastVisit: null},
 ];
 
 export const importInitialCustomers = async () => {
@@ -715,5 +740,6 @@ export const importInitialCustomers = async () => {
     
 
     
+
 
 
