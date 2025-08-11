@@ -689,7 +689,32 @@ export const initialCustomersToImport = [
     { id: '1481077', name: 'Fabrício Assis', email: 'Fabricio150dossantos@gmail.com', phone: '(19) 99415-6437', birthDate: '22/10/1997', registrationDate: '27/02/2025', lastVisit: null},
     { id: '1483098', name: 'Juliano Characomo', email: 'julianocharacomo@gmail.com', phone: '(19) 97407-3104', birthDate: '01/07/1986', registrationDate: '28/02/2025', lastVisit: '2025-08-07'},
     { id: '1484645', name: 'Renato Morishita', email: 'renatomorishita@gmail.com', phone: '(43) 9905-6716', birthDate: '29/10/1993', registrationDate: '28/02/2025', lastVisit: null},
-    { id: '1489223', name: 'Thaiane Ota', email: 'thaianeota@gmail.com', phone: '(11) 96095-6915', birthDate: '07/07/1989', registrationDate: '01/03/2025', lastVisit: null},
+    { id: '1489223', name: 'Thaiane Ota', cpf: 'N/A', email: 'thaianeota@gmail.com', phone: '(11) 96095-6915', birthDate: '07/07/1989', registrationDate: '01/03/2025', lastVisit: null },
+    { id: '1496505', name: 'Marcos Andersen Moura', cpf: 'N/A', email: 'andersen.marcos@gmail.com', phone: '(55) 1197689-0243', birthDate: '03/11/1976', registrationDate: '04/03/2025', lastVisit: '2025-03-08' },
+    { id: '1496510', name: 'Caio Moura', cpf: 'N/A', email: 'caiovasconcelosmoura@gmail.com', phone: '(11) 98850-5918', birthDate: '13/11/2009', registrationDate: '04/03/2025', lastVisit: '2025-03-08' },
+    { id: '1496846', name: 'José Cícero de Almeida', cpf: 'N/A', email: 'Cicerojosecicerodealmeidadossantos@gmail.com', phone: '(19) 98140-0106', birthDate: '20/09/2007', registrationDate: '05/03/2025', lastVisit: null },
+    { id: '1497361', name: 'Beatriz Santos', cpf: 'N/A', email: 'beanails09@gmail.com', phone: '(19) 98315-3278', birthDate: '09/02/1997', registrationDate: '05/03/2025', lastVisit: null },
+    { id: '1498264', name: 'Carlos Alberto Matiazo', cpf: '079.584.528-61', email: 'cmatiazo@gmail.com', phone: '(19) 99630-2503', birthDate: '25/03/1962', registrationDate: '05/03/2025', lastVisit: '2025-05-02' },
+    { id: '1498379', name: 'Dirceu Sposito', cpf: 'N/A', email: 'dirceu@hoyt.com.br', phone: '(19) 99830-8043', birthDate: '11/06/1957', registrationDate: '05/03/2025', lastVisit: '2025-06-16' },
+    { id: '1500023', name: 'Carlos Antonio', cpf: 'N/A', email: 'elisabilio@hotmail.com', phone: '(11) 99733-6404', birthDate: '09/09/2010', registrationDate: '05/03/2025', lastVisit: null },
+    { id: '1508606', name: 'Reginaldo Manzato', cpf: 'N/A', email: 'reginaldoapmanzato@gmail.com', phone: '', birthDate: 'N/A', registrationDate: '07/03/2025', lastVisit: null },
+    { id: '1510270', name: 'Ricardo Ramos Pais Junior', cpf: '369.073.278-64', email: 'ricardopaisadm@gmail.com', phone: '(19) 98440-9275', birthDate: '15/08/1988', registrationDate: '07/03/2025', lastVisit: '2025-06-12' },
+    { id: '1523216', name: 'Felipe dos santos viana', cpf: 'N/A', email: 'Felippe.dsv@gmail.com', phone: '(19) 98131-4022', birthDate: '21/04/1993', registrationDate: '11/03/2025', lastVisit: '2025-04-04' },
+    { id: '1523692', name: 'ANTÔNIO Alves Pires', cpf: 'N/A', email: 'Antonio.aptony@hotmail.com', phone: '(19) 98330-5899', birthDate: '05/05/1974', registrationDate: '11/03/2025', lastVisit: null },
+    { id: '1524245', name: 'Joel Hessel', cpf: 'N/A', email: 'joelhessel87@gmail.com', phone: '(11) 94035-9840', birthDate: '10/04/1987', registrationDate: '12/03/2025', lastVisit: null },
+    { id: '1528251', name: 'Ivaneti de Oliveira', cpf: 'N/A', email: 'Ivoneteo722@gmail.com', phone: '(19) 99199-0540', birthDate: '10/07/1980', registrationDate: '13/03/2025', lastVisit: '2025-07-15' },
+    { id: '1529257', name: 'Eduardo Yamasita', cpf: 'N/A', email: 'du.yamasita@gmail.com', phone: '(19) 99642-6588', birthDate: '11/10/1999', registrationDate: '13/03/2025', lastVisit: '2025-05-28' },
+    { id: '1534074', name: 'Edpo Jorge', cpf: '346.684.868-76', email: 'edpo.b.jorge@gmail.com', phone: '(11) 95656-5659', birthDate: '27/12/1989', registrationDate: '14/03/2025', lastVisit: '2025-07-19', address: { street: 'Rua Flávio Antonio Vedovello', city: 'Paulínia', neighborhood: 'São Luiz', number: '205', state: 'SP' } },
+    { id: '1544729', name: 'Diogo Longo', cpf: 'N/A', email: 'diogollongo@gmail.com', phone: '(11) 97570-4476', birthDate: '29/01/1984', registrationDate: '17/03/2025', lastVisit: null },
+    { id: '1549507', name: 'Claudio Leite Pinto', cpf: 'N/A', email: 'ercon311@uol.com.br', phone: '(19) 99103-1739', birthDate: '31/10/1949', registrationDate: '19/03/2025', lastVisit: '2025-07-11' },
+    { id: '1550306', name: 'Wilson Cecere', cpf: 'N/A', email: 'cecerewilson@gmail.com', phone: '(11) 98212-0907', birthDate: '16/10/1956', registrationDate: '19/03/2025', lastVisit: '2025-07-15' },
+    { id: '1552018', name: 'Sergio Jose viegas da Rocha', cpf: '149.098.628-62', email: 'sergioviegas10@gmail.com', phone: '(11) 94700-2016', birthDate: '01/09/1974', registrationDate: '19/03/2025', lastVisit: '2025-08-08' },
+    { id: '1553778', name: 'Biju Juliato', cpf: 'N/A', email: 'bijujuliato@gmail.com', phone: '(19) 99586-2724', birthDate: '01/01/1962', registrationDate: '20/03/2025', lastVisit: '2025-08-06' },
+    { id: '1554362', name: 'João Ricardo', cpf: 'N/A', email: 'JoaoRicardo@gmail.com', phone: '(11) 94025-6208', birthDate: '01/01/1976', registrationDate: '20/03/2025', lastVisit: '2025-07-30' },
+    { id: '1567941', name: 'Roger Braga de Oliveira Alves', cpf: 'N/A', email: 'roger.ccap15@gmail.com', phone: '(21) 98191-8454', birthDate: '15/12/1996', registrationDate: '24/03/2025', lastVisit: null },
+    { id: '1568321', name: 'Daniel', cpf: 'N/A', email: 'daniel9999@gmail.com', phone: '(19) 99990-0950', birthDate: '01/01/2008', registrationDate: '25/03/2025', lastVisit: '2025-04-02' },
+    { id: '1571497', name: 'Thomas Haydee', cpf: 'N/A', email: 'thomashaydee@gmail.com', phone: '(19) 99991-6959', birthDate: '01/01/2001', registrationDate: '26/03/2025', lastVisit: '2025-05-17' },
+    { id: '1573450', name: 'Luiz Henrique Bezerra', cpf: 'N/A', email: 'usbyte.br@hotmail.com', phone: '(11) 98712-0521', birthDate: '19/12/1982', registrationDate: '26/03/2025', lastVisit: null },
 ];
 
 export const importInitialCustomers = async () => {
@@ -740,6 +765,7 @@ export const importInitialCustomers = async () => {
     
 
     
+
 
 
 
