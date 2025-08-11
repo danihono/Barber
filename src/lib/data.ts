@@ -614,6 +614,32 @@ export const initialCustomersToImport = [
     { id: '1231846', name: 'Felipe Maurus Costenaro', cpf: 'N/A', email: 'felipecostenaro50@gmail.com', phone: '(19) 99300-8585', birthDate: '30/07/2007', registrationDate: '16/12/2024', lastVisit: null},
     { id: '1233994', name: 'Gustavo Polak', cpf: 'N/A', email: 'gustavopolak@gmail.com', phone: '(11) 98338-7659', birthDate: '09/05/2012', registrationDate: '16/12/2024', lastVisit: null},
     { id: '1234002', name: 'Matheus polak', cpf: 'N/A', email: 'matheuspolak@gmail.com', phone: '(11) 98338-7659', birthDate: '08/04/2015', registrationDate: '16/12/2024', lastVisit: null},
+    { id: '1234042', name: 'Leonardo Marchiori', email: 'leonardomarchiori@hotmail.com', phone: '(19) 98825-4100', birthDate: '15/04/1992', registrationDate: '16/12/2024', lastVisit: '2025-05-26'},
+    { id: '1234265', name: 'Tadeu Oliveira', email: 'tadeuoliveira@gmail.com', phone: '(19) 99782-5182', birthDate: '22/04/1993', registrationDate: '16/12/2024', lastVisit: '2025-04-25'},
+    { id: '1237165', name: 'Caio César', cpf: '424.130.748-56', email: 'Caiocesar@hotmail.com', phone: '(19) 99271-0884', birthDate: '17/04/1996', registrationDate: '17/12/2024', lastVisit: '2025-04-11'},
+    { id: '1237257', name: 'Guilherme Volpi', email: 'Guilhermevolpi@gmail.com', phone: '(12) 3-456', birthDate: '17/06/2006', registrationDate: '17/12/2024', lastVisit: '2025-07-17'},
+    { id: '1237882', name: 'Andrea Floriano', email: 'Andreafloriano@gmail.com', phone: '(19) 98769-1019', birthDate: '17/04/1985', registrationDate: '17/12/2024', lastVisit: null},
+    { id: '1240257', name: 'Juliano Gasparine', email: 'Julianogasparine@gmail.com', phone: '(19) 99991-3377', birthDate: '18/02/1982', registrationDate: '18/12/2024', lastVisit: '2025-05-09'},
+    { id: '1243147', name: 'Luis Fernando Poca', email: 'Luisfernandopoca@gmail.com', phone: '(19) 99130-5335', birthDate: '19/08/1983', registrationDate: '19/12/2024', lastVisit: '2025-06-07'},
+    { id: '1249112', name: 'Caua Ferreira', email: 'Cauaferreira@gmail.com', phone: '(19) 99855-5298', birthDate: '20/03/1993', registrationDate: '20/12/2024', lastVisit: '2025-06-11'},
+    { id: '1254734', name: 'Enzo Augusto De Morais Zampieri', cpf: '451.961.368-01', email: 'enzo.zampieri@alunos.g12.br', phone: '(11) 97237-2006', birthDate: '11/11/2000', registrationDate: '21/12/2024', lastVisit: '2025-06-13', address: { street: 'Rua Rio Juquiá', neighborhood: 'São Joaquim', city: 'Vinhedo', state: 'SP', number: '754' }},
+    { id: '1257690', name: 'João Pedro Bruni', email: 'joaopedrobruni520@gmail.com', phone: '(19) 99449-9595', birthDate: '05/10/2004', registrationDate: '22/12/2024', lastVisit: null},
+    { id: '1258395', name: 'João Carvalho', email: 'Joaocarvalho@gmail.com', phone: '(19) 98362-3100', birthDate: '23/02/1998', registrationDate: '23/12/2024', lastVisit: null},
+    { id: '1259411', name: 'Leandro Augusto', email: 'Leandroaugusto@gmail.com', phone: '(19) 99927-2209', birthDate: '23/02/1986', registrationDate: '23/12/2024', lastVisit: null},
+    { id: '1268395', name: 'FELIPE MESSIAS LIMA', cpf: '497.575.998-59', email: 'Felipemessias099@yahoo.com', phone: '(19) 99839-2792', birthDate: '26/12/1999', registrationDate: '26/12/2024', lastVisit: '2025-04-26', address: { street: 'Rua Eva Cypriano Abílio', neighborhood: 'Capela', city: 'Vinhedo', state: 'SP', number: '77' }},
+    { id: '1271859', name: 'Michel Martins', email: 'michaelmartins@gmail.com', phone: '(19) 99693-7735', birthDate: '18/11/2007', registrationDate: '27/12/2024', lastVisit: null},
+    { id: '1273034', name: 'Wellington Pimenta', email: 'pimenta@gmail.com', phone: '(19) 98810-5402', birthDate: '19/08/1972', registrationDate: '27/12/2024', lastVisit: null},
+    { id: '1284585', name: 'Joao Vitor', email: 'jvbeani@gmail.com', phone: '(19) 99158-0886', birthDate: '08/02/2002', registrationDate: '02/01/2025', lastVisit: null},
+    { id: '1303886', name: 'Gilberto boen', email: 'Gilberto.boen@gmail.com', phone: '(11) 99973-0839', birthDate: '11/03/1958', registrationDate: '09/01/2025', lastVisit: null},
+    { id: '1309236', name: 'Gabriel Henrique', cpf: '505.217.508-65', email: 'Gabrielhenrique@gmail.com', phone: '(19) 98381-1323', birthDate: '16/07/1997', registrationDate: '10/01/2025', lastVisit: '2025-04-10'},
+    { id: '1313106', name: 'Jose Gabriel Bedani', cpf: '443.500.428-30', email: 'josegabrielbedani@gmail.com', phone: '(19) 99766-1697', birthDate: '26/06/2008', registrationDate: '11/01/2025', lastVisit: '2025-02-26', address: { street: 'Rua Arnaldo Roque Brisque', neighborhood: 'Vista Alegre', city: 'Vinhedo', state: 'SP', number: '251' }},
+    { id: '1314589', name: 'Filipe da Silva Sousa', email: 'Filipesilvasousa@gmail.com', phone: '(11) 93055-5218', birthDate: '08/03/1993', registrationDate: '13/01/2025', lastVisit: '2025-06-14'},
+    { id: '1315009', name: 'Renata Breda', email: 'renatabreda@gmail.com', phone: '(11) 98140-8000', birthDate: '07/10/1986', registrationDate: '13/01/2025', lastVisit: '2025-03-05'},
+    { id: '1315081', name: 'Alexandre Storani', email: 'alexandrestorani@gmail.com', phone: '(19) 97404-8887', birthDate: '06/09/1982', registrationDate: '13/01/2025', lastVisit: '2025-08-07'},
+    { id: '1318609', name: 'Thiago Zamboni', email: 'Thiagozamboni@gmail.com', phone: '(11) 98383-3619', birthDate: '14/04/2014', registrationDate: '14/01/2025', lastVisit: '2025-03-26'},
+    { id: '1318614', name: 'Thiago Caetano', email: 'Thiagocaetano@gmail.com', phone: '(14) 98164-3348', birthDate: '14/05/1988', registrationDate: '14/01/2025', lastVisit: '2025-03-08'},
+    { id: '1321874', name: 'Guilherme Branco Fontanesi', email: 'guilherme.fontanesi@alunos.g12.br', phone: '', birthDate: '', registrationDate: '14/01/2025', lastVisit: null},
+    { id: '1327627', name: 'Fabio Pevide', email: 'Fabiopevide@gmail.com', phone: '(11) 98274-4694', birthDate: '16/07/1979', registrationDate: '16/01/2025', lastVisit: null},
 ];
 
 export const importInitialCustomers = async () => {
@@ -664,3 +690,4 @@ export const importInitialCustomers = async () => {
     
 
     
+
