@@ -516,6 +516,31 @@ export const initialCustomersToImport = [
     { id: '998099', name: 'Guillermo Vollpilloret', email: 'guigolloret1@gmail.com', phone: '(11) 91115-9240', birthDate: '13/02/2012', registrationDate: '02/10/2024', lastVisit: '2025-06-03' },
     { id: '998206', name: 'Renan Jacoto', cpf: '371.842.548-30', email: 'rj@grupoix.com.br', phone: '(19) 97404-6272', birthDate: '19/11/1986', registrationDate: '02/10/2024', lastVisit: '2025-07-29' },
     { id: '999522', name: 'Emerck Oliveira', cpf: '487.820.378-17', email: 'emerck.oliveira18@gmail.com', phone: '(19) 98724-4796', birthDate: '01/03/2000', registrationDate: '03/10/2024', lastVisit: '2024-11-05' },
+    { id: '999545', name: 'Rafael Assis', cpf: '331.349.948-10', email: 'rfassis@icloud.com', phone: '(11) 97500-0353', birthDate: '03/10/2000', registrationDate: '03/10/2024', lastVisit: '2025-05-08' },
+    { id: '999590', name: 'Romario Regorao Leandro', cpf: '378.001.078-09', email: 'romario_negreti@hotmail.com', phone: '(19) 99149-6875', birthDate: '03/10/2000', registrationDate: '03/10/2024', lastVisit: '2025-08-08' },
+    { id: '999598', name: 'João Batista Chaves Barbosa', cpf: '392.824.220-20', email: 'joao.bcbarbosa@gmail.com', phone: '(19) 99720-5565', birthDate: '21/10/2000', registrationDate: '03/10/2024', lastVisit: null },
+    { id: '999631', name: 'Danilo Galvão', cpf: '295.141.278-97', email: 'danilogalvao@me.com', phone: '(19) 99800-7422', birthDate: '12/02/2000', registrationDate: '03/10/2024', lastVisit: '2025-08-08' },
+    { id: '999725', name: 'Estevao Polozi', cpf: 'N/A', email: 'estevao.polozi@hotmail.com', phone: '(19) 99372-6554', birthDate: '03/06/1987', registrationDate: '03/10/2024', lastVisit: '2024-03-10' },
+    { id: '999809', name: 'Othon Pereira', cpf: '421.152.868-80', email: 'Othon.pereira@hotmail.com', phone: '(19) 98450-7000', birthDate: '11/05/1992', registrationDate: '03/10/2024', lastVisit: '2024-03-10' },
+    { id: '1000070', name: 'Heitor Torres Neves', cpf: '412.715.478-05', email: 'heitortorrresneves@gmail.com', phone: '(19) 99866-2005', birthDate: '21/12/2000', registrationDate: '03/10/2024', lastVisit: '2025-03-29' },
+    { id: '1000076', name: 'Jorge Eduardo Barom Planet', cpf: '220.126.068-06', email: 'jorgebarombplanet@hotmail.com', phone: '(19) 99798-0153', birthDate: '10/10/2000', registrationDate: '03/10/2024', lastVisit: '2025-05-05' },
+    { id: '1000125', name: 'Leonidas Honorato', cpf: '252.840.748-31', email: 'leonidash@uol.com.br', phone: '(55) 19996-5723', birthDate: '21/02/2000', registrationDate: '03/10/2024', lastVisit: '2025-08-08' },
+    { id: '1000487', name: 'Enrico Martins Carapiá', cpf: '388.109.868-22', email: 'enricomartinsss@gmail.com', phone: '(19) 99908-7956', birthDate: '26/02/2005', registrationDate: '03/10/2024', lastVisit: '2024-11-21' },
+    { id: '1000527', name: 'Luigi Rozzatto', cpf: '344.610.798-30', email: 'lrozzatt@gmail.com', phone: '(12) 99179-9293', birthDate: '21/02/2000', registrationDate: '03/10/2024', lastVisit: '2025-08-05' },
+    { id: '1000649', name: 'Tawan Goes', cpf: '507.845.248-66', email: 'tgoesrequena@hotmail.com', phone: '(11) 98210-0341', birthDate: '12/12/2000', registrationDate: '03/10/2024', lastVisit: null },
+    { id: '1000666', name: 'Victor Fabbi', cpf: '479.572.168-89', email: 'victorfabbi@gmail.com', phone: '(12) 9654-3475', birthDate: '12/12/2000', registrationDate: '03/10/2024', lastVisit: '2025-08-06' },
+    { id: '1001263', name: 'Arthur Neri Veltmeyer', cpf: '514.525.688-47', email: 'arthurveltmeyer1@gmail.com', phone: '(19) 99953-5878', birthDate: '24/05/2005', registrationDate: '03/10/2024', lastVisit: '2025-05-06' },
+    { id: '1002904', name: 'Rodrigo Longo', cpf: '345.197.018-05', email: 'rodrigollongo@gmail.com', phone: '(11) 99507-3210', birthDate: '05/10/1987', registrationDate: '04/10/2024', lastVisit: null },
+    { id: '1003394', name: 'Orlando Delgado', cpf: '064.111.248-33', email: 'tborlandojr@gmail.com', phone: '(19) 99568-2525', birthDate: '07/10/1965', registrationDate: '04/10/2024', lastVisit: '2025-04-22' },
+    { id: '1003480', name: 'Pedro Lucas da Silva', cpf: '445.161.468-60', email: 'pedrobdb0813@gmail.com', phone: '(19) 98195-3588', birthDate: '04/03/2000', registrationDate: '04/10/2024', lastVisit: '2025-08-08' },
+    { id: '1004822', name: 'Luís Vinícius Silva', cpf: '497.943.498-36', email: 'viniponte2006@gmail.com', phone: '(19) 99667-1665', birthDate: '01/11/2006', registrationDate: '04/10/2024', lastVisit: '2025-08-02', address: { street: 'Alameda Niagara', neighborhood: 'Pinheirinho', city: 'Vinhedo', state: 'SP', number: '247' } },
+    { id: '1004859', name: 'Mario Fetter', cpf: '443.821.558-78', email: 'mario.fa2007@gmail.com', phone: '(19) 98353-0541', birthDate: '30/03/2007', registrationDate: '04/10/2024', lastVisit: '2025-08-06', address: { street: 'Rua África do Sul', neighborhood: 'Terras de Santa Teresa', city: 'Itupeva', state: 'SP', number: '' } },
+    { id: '1014465', name: 'Mauro Costenaro', cpf: '275.070.668-86', email: 'mauro.costenaro@yahoo.com.br', phone: '(19) 99988-0030', birthDate: '07/10/1975', registrationDate: '08/10/2024', lastVisit: '2025-03-11' },
+    { id: '1014856', name: 'Jorge Paulinho', cpf: '213.403.978-70', email: 'Jorgedanpaulino@hotmail.com', phone: '(19) 98138-7065', birthDate: '12/04/1979', registrationDate: '08/10/2024', lastVisit: '2024-10-11' },
+    { id: '1015295', name: 'Marcelo Nazaré Ferraz de Mello Júnior', cpf: '419.576.208-11', email: 'mferraz1993@gmail.com', phone: '(19) 99191-9962', birthDate: '19/03/1993', registrationDate: '08/10/2024', lastVisit: '2025-08-06' },
+    { id: '1015318', name: 'Daniel Zorba', cpf: '498.655.818-84', email: 'Daniel.scln07@gmail.com', phone: '(19) 99990-0950', birthDate: '09/12/2007', registrationDate: '08/10/2024', lastVisit: '2024-11-06' },
+    { id: '1016359', name: 'Luiz Ferreira', cpf: 'N/A', email: 'Ferreiraluiz17@gmail.com', phone: '(11) 93070-1990', birthDate: '17/08/1990', registrationDate: '08/10/2024', lastVisit: '2024-11-27' },
+    { id: '1017787', name: 'Gabriel Rodrigo Vendemiatto', cpf: 'N/A', email: 'gabrielrodrigo.ancora@gmail.com', phone: '(19) 99537-1315', birthDate: '20/06/1984', registrationDate: '09/10/2024', lastVisit: '2024-10-09' },
 ];
 
 export const importInitialCustomers = async () => {
@@ -566,6 +591,7 @@ export const importInitialCustomers = async () => {
     
 
     
+
 
 
 
