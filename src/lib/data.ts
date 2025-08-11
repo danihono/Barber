@@ -541,6 +541,30 @@ export const initialCustomersToImport = [
     { id: '1015318', name: 'Daniel Zorba', cpf: '498.655.818-84', email: 'Daniel.scln07@gmail.com', phone: '(19) 99990-0950', birthDate: '09/12/2007', registrationDate: '08/10/2024', lastVisit: '2024-11-06' },
     { id: '1016359', name: 'Luiz Ferreira', cpf: 'N/A', email: 'Ferreiraluiz17@gmail.com', phone: '(11) 93070-1990', birthDate: '17/08/1990', registrationDate: '08/10/2024', lastVisit: '2024-11-27' },
     { id: '1017787', name: 'Gabriel Rodrigo Vendemiatto', cpf: 'N/A', email: 'gabrielrodrigo.ancora@gmail.com', phone: '(19) 99537-1315', birthDate: '20/06/1984', registrationDate: '09/10/2024', lastVisit: '2024-10-09' },
+    { id: '1018868', name: 'Daniel Neubauer', cpf: 'N/A', email: 'bauer.adv@terra.com.br', phone: '(11) 994-5282', birthDate: '12/02/1982', registrationDate: '09/10/2024', lastVisit: '2025-08-06' },
+    { id: '1021011', name: 'Pe Norberto', cpf: 'N/A', email: 'penorberto@gmail.com', phone: '(19) 98400-8934', birthDate: '12/10/1980', registrationDate: '10/10/2024', lastVisit: '2025-07-16' },
+    { id: '1023158', name: 'Thiago Rezende Boen', cpf: 'N/A', email: 'Thiagoboen@gmail.com', phone: '(19) 99737-3594', birthDate: '20/10/2000', registrationDate: '10/10/2024', lastVisit: '2025-04-10' },
+    { id: '1025022', name: 'Marcos Vinicius', cpf: 'N/A', email: 'marcossantos6561@gmail.com', phone: '(19) 99797-4067', birthDate: '26/02/2006', registrationDate: '11/10/2024', lastVisit: '2025-02-25' },
+    { id: '1025105', name: 'Wellington Sabino', cpf: '357.748.678-38', email: 'wrsabino88@gmail.com', phone: '(19) 99887-7808', birthDate: '21/06/1988', registrationDate: '11/10/2024', lastVisit: '2025-08-08', address: { street: 'Rua José Cain', neighborhood: 'Capela', city: 'Vinhedo', state: 'SP', number: '600' } },
+    { id: '1026221', name: 'Danilo Ferraz', cpf: 'N/A', email: 'daniloferraz@gmail.com', phone: '(11) 99941-1891', birthDate: '12/12/2000', registrationDate: '11/10/2024', lastVisit: '2025-07-17' },
+    { id: '1026466', name: 'Vinicius Soutter', cpf: 'N/A', email: 'viniciussoutter@gmail.com', phone: '(16) 99738-2188', birthDate: '02/01/2004', registrationDate: '11/10/2024', lastVisit: '2025-04-12' },
+    { id: '1034372', name: 'Lucas Isaza', cpf: 'N/A', email: 'lcsisoso2010@gmail.com', phone: '(19) 98209-2568', birthDate: '12/08/2010', registrationDate: '15/10/2024', lastVisit: '2025-08-08' },
+    { id: '1034633', name: 'Marcelo Falcao', cpf: 'N/A', email: 'ma.cheq@icloud.com', phone: '(11) 94764-4804', birthDate: '02/12/2004', registrationDate: '15/10/2024', lastVisit: '2024-10-22' },
+    { id: '1035443', name: 'Arshan', cpf: 'N/A', email: 'm.arshanuddin@gmail.com', phone: '(11) 93372-7570', birthDate: '24/06/2007', registrationDate: '15/10/2024', lastVisit: '2025-05-21' },
+    { id: '1035468', name: 'Gabriel Gasparini', cpf: 'N/A', email: 'Thiaragasparini19@gmail.com', phone: '(19) 99964-7733', birthDate: '19/01/1981', registrationDate: '15/10/2024', lastVisit: '2025-06-13' },
+    { id: '1036160', name: 'Sidney Aguilar Filho', cpf: 'N/A', email: 'sidneyaguilarfilho@gmail.com', phone: '(19) 99192-7403', birthDate: '12/04/1969', registrationDate: '15/10/2024', lastVisit: '2025-08-06' },
+    { id: '1037714', name: 'Jose Bedani', cpf: 'N/A', email: 'legitzzzx@gmail.com', phone: '(55) 1999766-1697', birthDate: '26/06/2008', registrationDate: '16/10/2024', lastVisit: '2024-10-16' },
+    { id: '1040562', name: 'Juan Isaza', cpf: 'N/A', email: 'Jusnisaza80@hotmail.es', phone: '(19) 987-8028', birthDate: '28/10/1980', registrationDate: '16/10/2024', lastVisit: '2025-07-02' },
+    { id: '1040668', name: 'Conrado almeida Pinto', cpf: 'N/A', email: 'Conrado@terrazzanealmeida.com', phone: '(11) 97414-3131', birthDate: '31/10/1984', registrationDate: '16/10/2024', lastVisit: null },
+    { id: '1044879', name: 'David Henrique Pescarini Gallo', cpf: 'N/A', email: 'davidhpgallo@gmail.com', phone: '(19) 98121-9931', birthDate: '30/01/1978', registrationDate: '18/10/2024', lastVisit: '2025-03-28' },
+    { id: '1049134', name: 'John Willian Aliore', cpf: '426.962.858-88', email: 'john.jwa123@gmail.com', phone: '(19) 99579-3431', birthDate: '09/07/1995', registrationDate: '19/10/2024', lastVisit: '2025-07-31' },
+    { id: '1049145', name: 'Luiz Guilherme', cpf: 'N/A', email: 'luizribeiroassis14@gmail.com', phone: '(19) 97135-0984', birthDate: '02/02/2003', registrationDate: '19/10/2024', lastVisit: '2025-03-05' },
+    { id: '1053909', name: 'Rafael Ricoldi', cpf: 'N/A', email: 'rafaelrs.engeletrica@gmail.com', phone: '(11) 98802-0821', birthDate: '30/06/1989', registrationDate: '22/10/2024', lastVisit: '2025-03-06' },
+    { id: '1054492', name: 'Ricardo Barbosa', cpf: 'N/A', email: 'advogado@ricardobarbosa.adv.br', phone: '(19) 99606-6188', birthDate: '31/08/1973', registrationDate: '22/10/2024', lastVisit: '2025-08-07' },
+    { id: '1054803', name: 'Gregory de Paula', cpf: 'N/A', email: 'pekcp@hotmail.com', phone: '(19) 99497-6876', birthDate: '02/04/1990', registrationDate: '22/10/2024', lastVisit: '2024-11-13' },
+    { id: '1055351', name: 'Andre Pires', cpf: 'N/A', email: 'Andre.pires@averydennison.com', phone: '(19) 98155-8809', birthDate: '13/01/2012', registrationDate: '22/10/2024', lastVisit: '2024-11-28' },
+    { id: '1055450', name: 'Fernando mazzon', cpf: 'N/A', email: 'fernando.mazon@hotmail.com', phone: '(19) 99605-4790', birthDate: '06/02/1995', registrationDate: '22/10/2024', lastVisit: '2025-05-20' },
+    { id: '1058968', name: 'Douglas Martinez', cpf: 'N/A', email: 'Douglastboe@gmail.com', phone: '(19) 98424-0411', birthDate: '04/11/1993', registrationDate: '24/10/2024', lastVisit: '2025-07-04' },
 ];
 
 export const importInitialCustomers = async () => {
@@ -591,6 +615,7 @@ export const importInitialCustomers = async () => {
     
 
     
+
 
 
 
