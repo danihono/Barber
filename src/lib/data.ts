@@ -740,6 +740,28 @@ export const initialCustomersToImport = [
     { id: '1675997', name: 'Marcio Bianco', email: 'marciobianco@gmail.com', phone: '(19) 98232-0486', birthDate: '01/01/1999', registrationDate: '22/04/2025', lastVisit: '2025-07-16' },
     { id: '1676118', name: 'Moisés Bragil', email: 'moisesbragil67@gmail.com', phone: '(97) 150-7218', birthDate: '26/09/2002', registrationDate: '22/04/2025', lastVisit: null },
     { id: '1679452', name: 'Diogo Mascia', email: 'diogomascia@gmail.com', phone: '(19) 98444-1982', birthDate: '01/01/1980', registrationDate: '23/04/2025', lastVisit: '2025-04-29' },
+    { id: '1681922', name: 'Rodrigo Carvalho', email: 'rodrigocarvalho46@gmail.com', phone: '(11) 99858-9565', birthDate: '29/09/1992', registrationDate: '24/04/2025', lastVisit: null },
+    { id: '1686325', name: 'Victor Villela', email: 'victorvillela@gmail.com', phone: '(19) 99563-4703', birthDate: '01/01/1999', registrationDate: '25/04/2025', lastVisit: '2025-07-08' },
+    { id: '1690633', name: 'Vanessa Neubauer', email: 'vanessaneubauer@terra.com.br', phone: '(19) 99342-5416', birthDate: '14/09/1987', registrationDate: '26/04/2025', lastVisit: '2025-04-30' },
+    { id: '1709230', name: 'Eduardo H Almeida', email: 'du.henrikk@gmail.com', phone: '(19) 99233-8388', birthDate: '11/09/1998', registrationDate: '01/05/2025', lastVisit: null },
+    { id: '1712133', name: 'Paulo Antonino', email: 'paulonovatecnica@gmail.com', phone: '(11) 99700-5679', birthDate: '26/10/1955', registrationDate: '02/05/2025', lastVisit: '2025-07-11' },
+    { id: '1717402', name: 'Lucas Frugeri Umbelino', email: 'Umbelinoprojetoseconstrucoes@gmail.com', phone: '(11) 99999-4208', birthDate: '18/10/1992', registrationDate: '02/05/2025', lastVisit: '2025-05-13' },
+    { id: '1719653', name: 'Bruno Henrique de Moraes', email: 'brunohm39@gmail.com', phone: '(19) 99864-3236', birthDate: '18/01/1999', registrationDate: '03/05/2025', lastVisit: null },
+    { id: '1722551', name: 'Michael Carlos Augusto', email: 'michaelcarlos30@gmail.com', phone: '(19) 99725-4854', birthDate: '17/01/1999', registrationDate: '03/05/2025', lastVisit: null },
+    { id: '1727470', name: 'Gabriel Bueno Smania', email: 'gael.smania@hotmail.com', phone: '(17) 98195-4810', birthDate: '04/09/1998', registrationDate: '05/05/2025', lastVisit: '2025-05-06' },
+    { id: '1730135', name: 'Armando O. Neto', email: 'netocaliani@gmail.com', phone: '', birthDate: 'N/A', registrationDate: '06/05/2025', lastVisit: null },
+    { id: '1730349', name: 'Luiz Fabiano', cpf: '155.834.828-00', email: 'comercial@afatransportes.com.br', phone: '(19) 98352-1333', birthDate: '01/01/1970', registrationDate: '06/05/2025', lastVisit: '2025-06-26' },
+    { id: '1736019', name: 'Davi Sierra', email: 'davisierra@gmail.com', phone: '(19) 92001-6855', birthDate: '01/01/1999', registrationDate: '07/05/2025', lastVisit: '2025-05-07' },
+    { id: '1740397', name: 'André Leão', email: 'andre087@yahoo.com.br', phone: '(19) 99107-9664', birthDate: '12/08/1987', registrationDate: '08/05/2025', lastVisit: '2025-05-13' },
+    { id: '1743714', name: 'Guilherme F', email: 'guifcv@hotmail.com', phone: '(19) 99269-4632', birthDate: '19/04/1993', registrationDate: '08/05/2025', lastVisit: null },
+    { id: '1745491', name: 'Ériqui Yuta Koga', cpf: '440.873.728-39', email: 'yutakoga190@gmail.com', phone: '(11) 95605-1551', birthDate: '28/12/2010', registrationDate: '08/05/2025', lastVisit: '2025-06-26' },
+    { id: '1745769', name: 'Pablo Diniz Silva', email: 'pablodiniztbr@gmail.com', phone: '(38) 99999-6466', birthDate: '11/04/1997', registrationDate: '08/05/2025', lastVisit: null },
+    { id: '1748216', name: 'Lucas Sartori', email: 'lucassartori@gmail.com', phone: '(19) 97138-3758', birthDate: '01/01/1999', registrationDate: '09/05/2025', lastVisit: '2025-05-12' },
+    { id: '1758178', name: 'Carlos Wolf', email: 'Carlos.hswolf@gmail.com', phone: '(19) 99282-0697', birthDate: '01/03/1995', registrationDate: '12/05/2025', lastVisit: '2025-06-24' },
+    { id: '1761764', name: 'Daniel Luciano', email: 'danielluciano@gmail.com', phone: '(19) 99207-4603', birthDate: '01/01/1976', registrationDate: '13/05/2025', lastVisit: '2025-05-14' },
+    { id: '1761779', name: 'Juliana', email: 'juliana@gmail.com', phone: '(19) 98225-1277', birthDate: '01/01/1999', registrationDate: '13/05/2025', lastVisit: '2025-07-12' },
+    { id: '1765977', name: 'Lucas Pires', email: 'lucaspirescontato@hotmail.com', phone: '(19) 99339-3017', birthDate: '03/11/1998', registrationDate: '14/05/2025', lastVisit: null },
+    { id: '1782330', name: 'David Henrique Pescarini Gallo', email: 'davidgallosax@gmail.com', phone: '(19) 98121-9931', birthDate: '30/01/1978', registrationDate: '17/05/2025', lastVisit: null },
 ];
 
 export const importInitialCustomers = async () => {
@@ -798,5 +820,7 @@ export const importInitialCustomers = async () => {
 
     
 
+
+    
 
     
