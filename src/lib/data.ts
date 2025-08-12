@@ -713,7 +713,7 @@ export const initialCustomersToImport = [
     { id: '1567941', name: 'Roger Braga de Oliveira Alves', cpf: 'N/A', email: 'roger.ccap15@gmail.com', phone: '(21) 98191-8454', birthDate: '15/12/1996', registrationDate: '24/03/2025', lastVisit: null },
     { id: '1568321', name: 'Daniel', cpf: 'N/A', email: 'daniel9999@gmail.com', phone: '(19) 99990-0950', birthDate: '01/01/2008', registrationDate: '25/03/2025', lastVisit: '2025-04-02' },
     { id: '1571497', name: 'Thomas Haydee', cpf: 'N/A', email: 'thomashaydee@gmail.com', phone: '(19) 99991-6959', birthDate: '01/01/2001', registrationDate: '26/03/2025', lastVisit: '2025-05-17' },
-    { id: '1573450', name: 'Luiz Henrique Bezerra', cpf: 'N/A', email: 'usbyte.br@hotmail.com', phone: '(11) 98712-0521', birthDate: '19/12/1982', registrationDate: '26/03/2025', lastVisit: null },
+    { id: '1573450', name: 'Luiz Henrique Bezerra', cpf: 'N/A', email: 'usbyte.br@hotmail.com', phone: '(11) 98712-0521', birthDate: '19/12/1982', registrationDate: '26/03/2025', lastVisit: 'N/A'},
     { id: '1576116', name: 'Isaias', email: 'isaiasgneves@gmail.com', phone: '(19) 98737-3836', birthDate: '16/09/1959', registrationDate: '27/03/2025', lastVisit: '2025-03-27' },
     { id: '1578109', name: 'leonardo Fugihara', email: 'leonardofugihara@gmail.com', phone: '(11) 98678-8240', birthDate: '08/11/2002', registrationDate: '27/03/2025', lastVisit: null },
     { id: '1582660', name: 'Weslley Almeida', email: 'almeidaweslley065@gmail.com', phone: '(19) 99575-8641', birthDate: '10/04/1999', registrationDate: '28/03/2025', lastVisit: null },
@@ -786,7 +786,32 @@ export const initialCustomersToImport = [
     { id: '1850455', name: 'Marcelo Marques', email: 'marcelohmarques@hotmail.com', phone: '(19) 98452-2288', birthDate: '12/08/1971', registrationDate: '03/06/2025', lastVisit: '2025-06-04' },
     { id: '1854771', name: 'Enzo jordano gavim', email: 'Jullanagavim@gmail.com', phone: '(19) 98225-1277', birthDate: '31/07/2013', registrationDate: '04/06/2025', lastVisit: null },
     { id: '1856104', name: 'ALEXANDRE GOMES DE ALMEIDA', cpf: '784.381.951-72', email: 'agalmeida74@gmail.com', phone: '(19) 98184-7388', birthDate: '25/12/1974', registrationDate: '04/06/2025', lastVisit: '2025-08-01', address: { street: 'Rua Heitor Ernesto Sartori', neighborhood: 'Loteamento Center Santa Genebra', city: 'Campinas', state: 'SP', number: '730' } },
-
+    { id: '1867666', name: 'Willian Correia de jesus', cpf: 'N/A', email: 'williancorreiadejesus@gmail.com', phone: '(19) 99987-3872', birthDate: '27/02/1999', registrationDate: '06/06/2025', lastVisit: 'N/A' },
+    { id: '1872222', name: 'Eduardo Parise', cpf: 'N/A', email: 'Duparise@gmail.com', phone: '(16) 98801-8238', birthDate: '18/08/1990', registrationDate: '07/06/2025', lastVisit: '2025-06-18' },
+    { id: '1873890', name: 'Ney Sgobbi', cpf: 'N/A', email: 'NeySgobbi@hotmail.com', phone: '(11) 99689-3672', birthDate: '19/02/1966', registrationDate: '07/06/2025', lastVisit: '2025-07-26' },
+    { id: '1880823', name: 'MARCELO TAVARES', cpf: 'N/A', email: 'marcelo@m7net.com.br', phone: '(11) 97591-2180', birthDate: '13/11/1976', registrationDate: '09/06/2025', lastVisit: '2025-06-10' },
+    { id: '1882970', name: 'Mariluce', cpf: 'N/A', email: 'marilucejesuino@hotmail.com', phone: '(19) 99506-1515', birthDate: '11/01/1990', registrationDate: '10/06/2025', lastVisit: '2025-06-10' },
+    { id: '1883979', name: 'Robson Revuelta Fernandes', cpf: 'N/A', email: 'robson.fernandes@focovideo.com', phone: '(11) 98158-8646', birthDate: '05/08/1976', registrationDate: '10/06/2025', lastVisit: '2025-06-10' },
+    { id: '1884227', name: 'Lucas Sartori', cpf: 'N/A', email: 'sartori_lucas@hotmail.com', phone: '(19) 97138-3758', birthDate: '29/07/1978', registrationDate: '10/06/2025', lastVisit: 'N/A' },
+    { id: '1888955', name: 'Diogo Silva', cpf: 'N/A', email: 'diogoloud028@gmail.com', phone: '(19) 97415-1565', birthDate: '01/06/2002', registrationDate: '10/06/2025', lastVisit: 'N/A' },
+    { id: '1889529', name: 'Esdras Lucas', cpf: 'N/A', email: 'contato240esdras@gmail.com', phone: '(19) 97164-5997', birthDate: '09/12/2003', registrationDate: '10/06/2025', lastVisit: 'N/A' },
+    { id: '1890915', name: 'Guilherme Jacoto', cpf: 'N/A', email: 'turmajacoto@gmail.com', phone: '(11) 94021-4232', birthDate: '14/01/2002', registrationDate: '11/06/2025', lastVisit: '2025-06-12' },
+    { id: '1891159', name: 'Mariele de Fátima Thomaz', cpf: 'N/A', email: 'mariele_thomaz@hotmail.com', phone: '(19) 99258-3441', birthDate: '03/03/1994', registrationDate: '11/06/2025', lastVisit: '2025-07-10' },
+    { id: '1891645', name: 'Leandro Munhoz', cpf: 'N/A', email: 'Lgmunhoz03@gmail.com', phone: '(19) 99815-5331', birthDate: '09/03/1975', registrationDate: '11/06/2025', lastVisit: '2025-06-13' },
+    { id: '1892233', name: 'André Hansen', cpf: 'N/A', email: 'andrebhansen13@gmail.com', phone: '(19) 99259-9746', birthDate: '13/12/1983', registrationDate: '11/06/2025', lastVisit: '2025-06-13' },
+    { id: '1892273', name: 'Wellington Vilela', cpf: 'N/A', email: 'wellingtonvilela@gmail.com', phone: '(11) 98419-0064', birthDate: '24/04/1970', registrationDate: '11/06/2025', lastVisit: '2025-06-11' },
+    { id: '1892600', name: 'Vitor Galesi', cpf: 'N/A', email: 'Andreiagalesi@gmail.com', phone: '(19) 98129-0016', birthDate: '26/01/2013', registrationDate: '11/06/2025', lastVisit: '2025-06-14' },
+    { id: '1892979', name: 'Tadeu Ruiz', cpf: 'N/A', email: 'tadeuruiz81@gmail.com', phone: '(11) 96440-2701', birthDate: '24/04/1981', registrationDate: '11/06/2025', lastVisit: 'N/A' },
+    { id: '1894069', name: 'Bruno Araujo', cpf: 'N/A', email: 'bruno.1302@hotmail.com', phone: '(19) 99635-5751', birthDate: '13/02/1981', registrationDate: '11/06/2025', lastVisit: 'N/A' },
+    { id: '1896374', name: 'Igor Almeida', cpf: 'N/A', email: 'icoalmeida86@gmail.com', phone: '(31) 99887-2029', birthDate: '25/02/1986', registrationDate: '12/06/2025', lastVisit: '2025-07-22' },
+    { id: '1900873', name: 'Mariana Medeiros Marson', cpf: 'N/A', email: 'mamedeirosmarson@gmail.com', phone: '(14) 99696-7186', birthDate: '18/09/1981', registrationDate: '13/06/2025', lastVisit: '2025-06-20' },
+    { id: '1905346', name: 'Casiano Rogerio de Almeida', cpf: '295.577.188-03', email: 'sera.casiano@hotmail.com', phone: '(19) 99573-8376', birthDate: '01/01/1980', registrationDate: '14/06/2025', lastVisit: '2025-08-02', address: { street: 'Estrada Tereza Bizetto Cestarolli', neighborhood: 'Cestarolli', city: 'Louveira', state: 'SP', number: '1081' }},
+    { id: '1905859', name: 'Alan Rosa', cpf: 'N/A', email: 'alanmichelcr@gmail.com', phone: '(11) 99570-3673', birthDate: '27/03/1989', registrationDate: '14/06/2025', lastVisit: '2025-06-14' },
+    { id: '1908590', name: 'Lucas Carlton', cpf: 'N/A', email: 'carltonlucas54@gmail.com', phone: '(55) 1194482-9165', birthDate: '06/10/2008', registrationDate: '15/06/2025', lastVisit: 'N/A' },
+    { id: '1914392', name: 'Edna Marli Oliveira Diniz', cpf: 'N/A', email: 'ednagrena@uol.com.br', phone: '(19) 99805-2350', birthDate: '28/02/1966', registrationDate: '17/06/2025', lastVisit: '2025-06-17' },
+    { id: '1917824', name: 'Alejandro Tonin', cpf: 'N/A', email: 'Alejtonin@hotmail.com', phone: '(19) 99826-8818', birthDate: '29/05/1970', registrationDate: '18/06/2025', lastVisit: '2025-06-18' },
+    { id: '1926990', name: 'Renato de Souza', cpf: 'N/A', email: 'r.souzaa@oul.com.br', phone: '(42) 99963-1901', birthDate: '15/11/1958', registrationDate: '20/06/2025', lastVisit: '2025-06-20' },
+    { id: '1928174', name: 'Artur Siriani Mala', cpf: '340.188.808-04', email: 'artursiriani@gmail.com', phone: '(11) 98809-6045', birthDate: '17/06/1986', registrationDate: '20/06/2025', lastVisit: '2025-08-02' },
 ];
 
 export const importInitialCustomers = async () => {
@@ -849,4 +874,5 @@ export const importInitialCustomers = async () => {
     
 
     
+
 
