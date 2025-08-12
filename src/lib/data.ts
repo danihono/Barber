@@ -648,7 +648,7 @@ export const initialCustomersToImport = [
     { id: '1349619', name: 'Bruno Albuquerque Talieri', email: 'brunooalbuquerque16@hotmail.com', phone: '(11) 95806-2147', birthDate: '08/01/1999', registrationDate: '23/01/2025', lastVisit: null },
     { id: '1353277', name: 'Matheus Oliveira Abreu', email: 'matheusoliveiraabreu3@gmail.com', phone: '', birthDate: '', registrationDate: '24/01/2025', lastVisit: null },
     { id: '1361101', name: 'Felipe Chaves', email: 'luizsilva.lfcds@gmail.com', phone: '(19) 98921-3677', birthDate: '04/05/1995', registrationDate: '27/01/2025', lastVisit: null },
-    { id: '1363495', name: 'gabrial moia', email: 'gabrielalvesmoia08@gmail.com', phone: '(11) 93366-9454', birthDate: '09/05/2008', registrationDate: '27/01/2025', lastVisit: null },
+    { id: '1363495', name: 'gabriel moia', email: 'gabrielalvesmoia08@gmail.com', phone: '(11) 93366-9454', birthDate: '09/05/2008', registrationDate: '27/01/2025', lastVisit: null },
     { id: '1367723', name: 'João Gonçalves', email: 'Joaogoncalves@gmail.com', phone: '(19) 99213-0183', birthDate: '29/05/1985', registrationDate: '29/01/2025', lastVisit: null },
     { id: '1368160', name: 'Andre marassato', email: 'Andremarassato@gmail.com', phone: '(19) 99331-7735', birthDate: '29/07/2000', registrationDate: '29/01/2025', lastVisit: '2025-12-04' },
     { id: '1369450', name: 'Marlu Costa', cpf: '349.666.408-81', email: 'Marlucosta@gmail.com', phone: '(19) 99863-8330', birthDate: '28/02/1983', registrationDate: '29/01/2025', lastVisit: '2025-07-08' },
@@ -786,6 +786,7 @@ export const initialCustomersToImport = [
     { id: '1850455', name: 'Marcelo Marques', email: 'marcelohmarques@hotmail.com', phone: '(19) 98452-2288', birthDate: '12/08/1971', registrationDate: '03/06/2025', lastVisit: '2025-06-04' },
     { id: '1854771', name: 'Enzo jordano gavim', email: 'Jullanagavim@gmail.com', phone: '(19) 98225-1277', birthDate: '31/07/2013', registrationDate: '04/06/2025', lastVisit: null },
     { id: '1856104', name: 'ALEXANDRE GOMES DE ALMEIDA', cpf: '784.381.951-72', email: 'agalmeida74@gmail.com', phone: '(19) 98184-7388', birthDate: '25/12/1974', registrationDate: '04/06/2025', lastVisit: '2025-08-01', address: { street: 'Rua Heitor Ernesto Sartori', neighborhood: 'Loteamento Center Santa Genebra', city: 'Campinas', state: 'SP', number: '730' } },
+
 ];
 
 export const importInitialCustomers = async () => {
