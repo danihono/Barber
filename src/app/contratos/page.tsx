@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { fetchCustomers, contracts, Customer, Contract } from "@/lib/data";
-import { AlertTriangle, User, FileSignature, Users, Package, ChevronLeft, ChevronRight, Loader2, Search, FileText, Calendar, DollarSign, BadgeInfo, MoreVertical, Eye } from "lucide-react";
+import { AlertTriangle, User, FileSignature, Users, Package, ChevronLeft, ChevronRight, Loader2, Search, FileText, Calendar, DollarSign, BadgeInfo, MoreVertical, Eye, FilePlus } from "lucide-react";
 import { parse, isPast, format, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { NewContractDialog } from "@/components/new-contract-dialog";
 
 
 export default function ContratosPage() {
@@ -108,17 +109,27 @@ export default function ContratosPage() {
         router.push(`/contratos/${contractId}`);
     }
 
+    const handleSuccess = () => {
+        // This function will be called after a new contract is successfully added.
+        // We can use it to refresh the contracts list, for example.
+        // For now, let's just log a message. A full implementation would refetch data.
+        console.log("New contract added, refresh needed.");
+    }
+
     return (
         <div className="p-4 sm:p-6 lg:p-8 space-y-6">
-            <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                        <FileSignature className="w-6 h-6" />
-                        Consultar Assinatura de Cliente
-                    </CardTitle>
-                    <CardDescription>
-                        Pesquise por um cliente para ver os detalhes da sua assinatura ativa.
-                    </CardDescription>
+             <Card>
+                <CardHeader className="flex flex-row items-center justify-between">
+                    <div>
+                        <CardTitle className="flex items-center gap-2">
+                            <FileSignature className="w-6 h-6" />
+                            Consultar Assinatura de Cliente
+                        </CardTitle>
+                        <CardDescription>
+                            Pesquise por um cliente para ver os detalhes da sua assinatura ativa ou cadastre um novo contrato.
+                        </CardDescription>
+                    </div>
+                     <NewContractDialog onSuccess={handleSuccess} />
                 </CardHeader>
                 <CardContent>
                      <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>

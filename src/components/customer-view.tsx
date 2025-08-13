@@ -5,7 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { fetchCustomers, deleteCustomer, importInitialCustomers, syncCustomerPlansFromContracts } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { NewCustomerDialog } from "./new-customer-dialog";
-import { MoreHorizontal, Search, Users, Eye, Edit, Trash2, UploadCloud, RefreshCw } from "lucide-react";
+import { MoreHorizontal, Search, Users, Eye, Edit, Trash2, UploadCloud, RefreshCw, FileSignature } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuLabel, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Input } from "./ui/input";
@@ -14,6 +14,7 @@ import { EditCustomerDialog } from "./edit-customer-dialog";
 import type { Customer } from "@/lib/data";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger, } from "@/components/ui/alert-dialog"
 import { useToast } from "@/hooks/use-toast";
+import { NewContractDialog } from "./new-contract-dialog";
 
 
 export function CustomerView() {
@@ -127,7 +128,7 @@ export function CustomerView() {
             <Card className="shadow-lg">
                 <CardHeader className="flex flex-row items-center justify-between gap-4">
                     <CardTitle className="font-headline">Clientes</CardTitle>
-                    <div className="flex items-center gap-4 flex-wrap">
+                    <div className="flex items-center gap-2 flex-wrap">
                          <Button onClick={handleImport} variant="outline" size="sm">
                             <UploadCloud className="mr-2 h-4 w-4" />
                             Importar Clientes Iniciais
@@ -152,6 +153,7 @@ export function CustomerView() {
                             />
                         </div>
                         <NewCustomerDialog onSuccess={handleSuccess} />
+                         <NewContractDialog onSuccess={handleSuccess} />
                     </div>
                 </CardHeader>
                 <CardContent>

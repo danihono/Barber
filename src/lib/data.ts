@@ -2,7 +2,7 @@
 
 import { db } from './firebase';
 import { collection, getDocs, addDoc, doc, setDoc, deleteDoc, writeBatch, query, where, getCountFromServer, getDoc } from "firebase/firestore";
-import { format, parseISO, parse } from 'date-fns';
+import { format, parseISO, parse, addMonths } from 'date-fns';
 
 export type Customer = {
     id: string;
@@ -60,7 +60,7 @@ export type Contract = {
     periodicity: 'Mensal';
     transactionDate: string; // YYYY-MM-DD
     status: 'Ativo' | 'Inativo' | 'Cancelado' | 'Ativa';
-}
+};
 
 export let customers: Customer[] = [];
 
@@ -217,7 +217,7 @@ export const deleteAppointment = async (appointmentId: string) => {
 };
 
 
-export const contracts: Contract[] = [
+export let contracts: Contract[] = [
     {id: '1', customerId: '900445', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2024-07-25', status: 'Ativo'},
     {id: '2', customerId: '515429', planName: 'MEDIO GOLD', price: 195.00, periodicity: 'Mensal', transactionDate: '2024-07-22', status: 'Ativo'},
     {id: '3', customerId: '900405', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2024-07-19', status: 'Ativo'},
@@ -295,6 +295,39 @@ export const contracts: Contract[] = [
     {id: '75', customerId: '2094288', planName: 'PREMIUM GOLD', price: 233.00, periodicity: 'Mensal', transactionDate: '2025-05-29', status: 'Ativa'},
     {id: '76', customerId: '2094289', planName: 'CABELO GOLD', price: 153.00, periodicity: 'Mensal', transactionDate: '2025-06-22', status: 'Ativa'},
 ];
+
+// Add a new contract
+export const addContract = async (contractData: Omit<Contract, 'id'>) => {
+    try {
+        const newContract = {
+            ...contractData,
+            status: 'Ativo' as const,
+            periodicity: 'Mensal' as const,
+        };
+
+        const docRef = await addDoc(collection(db, "contracts"), newContract);
+        const newContractWithId = { id: docRef.id, ...newContract };
+
+        // Update local array (optional, depends on usage)
+        contracts.push(newContractWithId);
+
+        // Update the customer's plan status
+        const customerRef = doc(db, "customers", contractData.customerId);
+        await updateDoc(customerRef, {
+            plan: contractData.planName,
+            nextPayment: format(addMonths(parseISO(contractData.transactionDate), 1), 'dd/MM/yyyy'),
+        });
+        
+        await fetchCustomers(); // Refresh local cache
+
+        return newContractWithId;
+
+    } catch (error) {
+        console.error("Error adding contract: ", error);
+        throw error;
+    }
+};
+
 
 // Temporary list for one-time import
 export const initialCustomersToImport = [
@@ -655,7 +688,6 @@ export const initialCustomersToImport = [
     { id: '1369450', name: 'Marlu Costa', cpf: '349.666.408-81', email: 'Marlucosta@gmail.com', phone: '(19) 99863-8330', birthDate: '28/02/1983', registrationDate: '29/01/2025', lastVisit: '2025-07-08' },
     { id: '1374217', name: 'Mateus Sanino', email: 'mateussannino@gmail.com', phone: '(19) 98204-0465', birthDate: '30/04/2001', registrationDate: '30/01/2025', lastVisit: '2025-03-13' },
     { id: '1391553', name: 'Alaelson de Freitas Oliveira', cpf: '084.844.784-08', email: 'alaelson.freitas@gmail.com', phone: '(19) 98914-6465', birthDate: '15/05/1987', registrationDate: '04/02/2025', lastVisit: '2025-01-04', address: { street: 'Rua Angela Fagnani Guaiume', neighborhood: 'Capela', city: 'Vinhedo', state: 'SP', number: '318' } },
-    { id: '1391774', name: 'João Victor Sulino', email: 'Joaovictorsulino@gmail.com', phone: '(15) 99858-5661', birthDate: '04/03/1995', registrationDate: '04/02/2025', lastVisit: '2025-06-27' },
     { id: '1391774', name: 'João Victor Sulino', email: 'Joaovictorsulino@gmail.com', phone: '(15) 99858-5661', birthDate: '04/03/1995', registrationDate: '04/02/2025', lastVisit: '2025-06-27' },
     { id: '1392281', name: 'Henrique Sotello de Oliveira s/', email: 'henrique.sotello4@gmail.com', phone: '(11) 97137-5818', birthDate: '04/04/1994', registrationDate: '04/02/2025', lastVisit: '2025-08-08' },
     { id: '1395821', name: 'Pedro Saes', email: 'Pesalles1959@gmail.com', phone: '(11) 97172-1110', birthDate: '21/12/1959', registrationDate: '05/02/2025', lastVisit: null },
