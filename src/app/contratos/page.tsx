@@ -1,5 +1,6 @@
 "use client"
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +25,7 @@ export default function ContratosPage() {
     const [selectedCustomer, setSelectedCustomer] = React.useState<Customer | null>(null);
     const [customerContract, setCustomerContract] = React.useState<Contract | null>(null);
     const [isPopoverOpen, setIsPopoverOpen] = React.useState(false);
+    const router = useRouter();
 
 
     React.useEffect(() => {
@@ -102,11 +104,8 @@ export default function ContratosPage() {
         setCurrentPage(prev => Math.min(prev + 1, totalPages));
     };
     
-    const handleViewContractDetails = (contract: Contract) => {
-        const customer = allCustomers.find(c => c.id === contract.customerId);
-        if (customer) {
-            handleCustomerSelect(customer);
-        }
+    const handleViewContractDetails = (contractId: string) => {
+        router.push(`/contratos/${contractId}`);
     }
 
     return (
@@ -169,9 +168,7 @@ export default function ContratosPage() {
                                             <CardTitle className="flex items-center gap-2"><User className="w-5 h-5" /> {selectedCustomer.name}</CardTitle>
                                             <CardDescription>CPF: {selectedCustomer.cpf || "Não informado"}</CardDescription>
                                         </div>
-                                         <Button variant="ghost" size="icon">
-                                            <MoreVertical className="w-5 h-5" />
-                                        </Button>
+                                         <Button variant="outline" size="sm" onClick={() => handleViewContractDetails(customerContract.id)}>Ver Detalhes</Button>
                                     </CardHeader>
                                     <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                                         <div className="flex items-center gap-3">
@@ -269,7 +266,7 @@ export default function ContratosPage() {
                                                                 </Button>
                                                             </DropdownMenuTrigger>
                                                             <DropdownMenuContent align="end">
-                                                                <DropdownMenuItem onSelect={() => handleViewContractDetails(contract)}>
+                                                                <DropdownMenuItem onSelect={() => handleViewContractDetails(contract.id)}>
                                                                     <Eye className="mr-2 h-4 w-4" /> Ver Detalhes
                                                                 </DropdownMenuItem>
                                                             </DropdownMenuContent>
