@@ -7,7 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { fetchCustomers, contracts, Customer, Contract } from "@/lib/data";
 import { User, FileText, Calendar, DollarSign, BadgeInfo, MoreVertical, Edit, FilePenLine, Link, Mail, MessageSquare, Info, Receipt, Bell, XCircle } from "lucide-react";
-import { format, parseISO, addMonths } from "date-fns";
+import { format, parseISO, addMonths, parse } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
 
@@ -191,5 +191,3 @@ export default function ContratoDetailPage() {
         </div>
     );
 }
-
-    
