@@ -2,7 +2,7 @@
 
 import { db } from './firebase';
 import { collection, getDocs, addDoc, doc, setDoc, deleteDoc, writeBatch, query, where, getCountFromServer, getDoc } from "firebase/firestore";
-import { format } from 'date-fns';
+import { format, parseISO, parse } from 'date-fns';
 
 export type Customer = {
     id: string;
@@ -563,7 +563,7 @@ export const initialCustomersToImport = [
     { id: '1054492', name: 'Ricardo Barbosa', cpf: 'N/A', email: 'advogado@ricardobarbosa.adv.br', phone: '(19) 99606-6188', birthDate: '31/08/1973', registrationDate: '22/10/2024', lastVisit: '2025-08-07' },
     { id: '1054803', name: 'Gregory de Paula', cpf: 'N/A', email: 'pekcp@hotmail.com', phone: '(19) 99497-6876', birthDate: '02/04/1990', registrationDate: '22/10/2024', lastVisit: '2024-11-13' },
     { id: '1055351', name: 'Andre Pires', cpf: 'N/A', email: 'Andre.pires@averydennison.com', phone: '(19) 98155-8809', birthDate: '13/01/2012', registrationDate: '22/10/2024', lastVisit: '2024-11-28' },
-    { id: '1055450', name: 'Fernando mazzon', cpf: 'N/A', email: 'fernando.mazon@hotmail.com', phone: '(19) 99605-4790', birthDate: '06/02/1995', registrationDate: '22/10/2024', lastVisit: '2025-05-20' },
+    { id: '1055450', name: 'fernando mazzon', cpf: 'N/A', email: 'fernando.mazon@hotmail.com', phone: '(19) 99605-4790', birthDate: '06/02/1995', registrationDate: '22/10/2024', lastVisit: '2025-05-20' },
     { id: '1058968', name: 'Douglas Martinez', cpf: 'N/A', email: 'Douglastboe@gmail.com', phone: '(19) 98424-0411', birthDate: '04/11/1993', registrationDate: '24/10/2024', lastVisit: '2025-07-04' },
     { id: '1059156', name: 'Felipe Costenaro', email: 'costenarofelipe35@gmail.com', phone: '(19) 99300-8585', birthDate: '30/07/2007', registrationDate: '24/10/2024', lastVisit: '2024-11-15' },
     { id: '1062569', name: 'gabriel botelho', email: 'gbbotelho@colegiodevinhedo.com.br', phone: '(19) 98419-1229', birthDate: '03/09/2007', registrationDate: '25/10/2024', lastVisit: '2025-02-25' },
@@ -904,6 +904,45 @@ export const importInitialCustomers = async () => {
     }
 };
 
+export const syncCustomerPlansFromContracts = async () => {
+    console.log("Iniciando a sincronização de planos dos clientes...");
+    const batch = writeBatch(db);
+    const activeContracts = contracts.filter(c => c.status === 'Ativo' || c.status === 'Ativa');
+    let updatedCount = 0;
+
+    for (const contract of activeContracts) {
+        const customerRef = doc(db, "customers", contract.customerId);
+        const customerSnap = await getDoc(customerRef);
+
+        if (customerSnap.exists()) {
+            const customerData = customerSnap.data() as Customer;
+            const nextPaymentDate = parseISO(contract.transactionDate);
+            const formattedNextPayment = format(nextPaymentDate, 'dd/MM/yyyy');
+            
+            // Only update if the plan is different or nextPayment is different
+            if(customerData.plan !== contract.planName || customerData.nextPayment !== formattedNextPayment) {
+                 batch.update(customerRef, {
+                    plan: contract.planName,
+                    nextPayment: formattedNextPayment,
+                });
+                updatedCount++;
+                console.log(`Atualizando plano para cliente ${contract.customerId} para ${contract.planName}`);
+            }
+        } else {
+            console.warn(`Cliente com ID ${contract.customerId} do contrato ${contract.id} não encontrado.`);
+        }
+    }
+
+    if (updatedCount > 0) {
+        await batch.commit();
+        console.log(`${updatedCount} clientes tiveram seus planos sincronizados.`);
+        await fetchCustomers(); // Refresh local cache
+        return updatedCount;
+    } else {
+        console.log("Nenhum plano de cliente precisou ser atualizado.");
+        return 0;
+    }
+};
     
 
     

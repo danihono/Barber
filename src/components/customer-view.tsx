@@ -2,10 +2,10 @@
 import * as React from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { fetchCustomers, deleteCustomer, importInitialCustomers } from "@/lib/data";
+import { fetchCustomers, deleteCustomer, importInitialCustomers, syncCustomerPlansFromContracts } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { NewCustomerDialog } from "./new-customer-dialog";
-import { MoreHorizontal, Search, Users, Eye, Edit, Trash2, UploadCloud } from "lucide-react";
+import { MoreHorizontal, Search, Users, Eye, Edit, Trash2, UploadCloud, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuLabel, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Input } from "./ui/input";
@@ -59,6 +59,25 @@ export function CustomerView() {
             setLoading(false);
         }
     };
+    
+    const handleSyncPlans = async () => {
+        setLoading(true);
+        try {
+            const count = await syncCustomerPlansFromContracts();
+             toast({
+                title: "Sincronização Concluída",
+                description: `${count} clientes tiveram seus planos atualizados com sucesso.`,
+            });
+            loadCustomers();
+        } catch (error) {
+            console.error(error);
+            toast({
+                variant: "destructive",
+                title: "Erro na Sincronização",
+                description: "Ocorreu um erro ao sincronizar os planos. Verifique o console para mais detalhes.",
+            });
+        }
+    }
 
     const getPlanBadgeVariant = (plan: 'Nenhum' | 'PLANO BARBA GOLD' | 'CABELO GOLD' | 'MEDIO GOLD' | 'PREMIUM GOLD') => {
         switch (plan) {
@@ -108,10 +127,14 @@ export function CustomerView() {
             <Card className="shadow-lg">
                 <CardHeader className="flex flex-row items-center justify-between gap-4">
                     <CardTitle className="font-headline">Clientes</CardTitle>
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-4 flex-wrap">
                          <Button onClick={handleImport} variant="outline" size="sm">
                             <UploadCloud className="mr-2 h-4 w-4" />
                             Importar Clientes Iniciais
+                        </Button>
+                        <Button onClick={handleSyncPlans} variant="outline" size="sm">
+                            <RefreshCw className="mr-2 h-4 w-4" />
+                            Sincronizar Planos
                         </Button>
                         <div className="flex items-center gap-2 bg-muted/50 p-2 rounded-md">
                             <Users className="h-5 w-5 text-muted-foreground" />
@@ -240,5 +263,3 @@ export function CustomerView() {
         </>
     );
 }
-
-    
