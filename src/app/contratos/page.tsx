@@ -4,13 +4,14 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { fetchCustomers, contracts, Customer, Contract } from "@/lib/data";
-import { AlertTriangle, User, FileSignature, Users, Package, ChevronLeft, ChevronRight, Loader2, Search, FileText, Calendar, DollarSign, BadgeInfo, MoreVertical } from "lucide-react";
+import { AlertTriangle, User, FileSignature, Users, Package, ChevronLeft, ChevronRight, Loader2, Search, FileText, Calendar, DollarSign, BadgeInfo, MoreVertical, Eye } from "lucide-react";
 import { parse, isPast, format, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 
 export default function ContratosPage() {
@@ -100,6 +101,13 @@ export default function ContratosPage() {
     const handleNextPage = () => {
         setCurrentPage(prev => Math.min(prev + 1, totalPages));
     };
+    
+    const handleViewContractDetails = (contract: Contract) => {
+        const customer = allCustomers.find(c => c.id === contract.customerId);
+        if (customer) {
+            handleCustomerSelect(customer);
+        }
+    }
 
     return (
         <div className="p-4 sm:p-6 lg:p-8 space-y-6">
@@ -229,14 +237,13 @@ export default function ContratosPage() {
                                 <Table>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead>Cód. Cliente</TableHead>
                                             <TableHead>Nome</TableHead>
                                             <TableHead>CPF</TableHead>
                                             <TableHead>Plano</TableHead>
                                             <TableHead>Valor</TableHead>
-                                            <TableHead>Periodicidade</TableHead>
                                             <TableHead>Data Transação</TableHead>
                                             <TableHead>Status</TableHead>
+                                            <TableHead><span className="sr-only">Ações</span></TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -245,15 +252,28 @@ export default function ContratosPage() {
                                             if (!customer) return null;
                                             return (
                                                 <TableRow key={contract.id}>
-                                                    <TableCell className="font-mono text-xs">{customer.id}</TableCell>
                                                     <TableCell className="font-medium">{customer.name}</TableCell>
                                                     <TableCell>{customer.cpf || 'N/A'}</TableCell>
                                                     <TableCell>{contract.planName}</TableCell>
                                                     <TableCell>R$ {contract.price.toFixed(2)}</TableCell>
-                                                    <TableCell>{contract.periodicity}</TableCell>
                                                     <TableCell>{format(parseISO(contract.transactionDate), 'dd/MM/yyyy')}</TableCell>
                                                     <TableCell>
                                                         <Badge variant={getStatusBadgeVariant(contract.status)}>{contract.status}</Badge>
+                                                    </TableCell>
+                                                    <TableCell className="text-right">
+                                                         <DropdownMenu>
+                                                            <DropdownMenuTrigger asChild>
+                                                                <Button variant="ghost" className="h-8 w-8 p-0">
+                                                                    <span className="sr-only">Abrir menu</span>
+                                                                    <MoreVertical className="h-4 w-4" />
+                                                                </Button>
+                                                            </DropdownMenuTrigger>
+                                                            <DropdownMenuContent align="end">
+                                                                <DropdownMenuItem onSelect={() => handleViewContractDetails(contract)}>
+                                                                    <Eye className="mr-2 h-4 w-4" /> Ver Detalhes
+                                                                </DropdownMenuItem>
+                                                            </DropdownMenuContent>
+                                                        </DropdownMenu>
                                                     </TableCell>
                                                 </TableRow>
                                             )
