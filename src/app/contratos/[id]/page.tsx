@@ -70,6 +70,23 @@ export default function ContratoDetailPage() {
             default: return 'outline';
         }
     };
+    
+    const handleSendWhatsApp = () => {
+        if (customer?.phone) {
+            const phoneNumber = customer.phone.replace(/\D/g, '');
+            const message = encodeURIComponent(`Olá ${customer.name}, aqui está o link para o seu contrato: [LINK AQUI]`);
+            window.open(`https://wa.me/55${phoneNumber}?text=${message}`, '_blank');
+        }
+    };
+
+    const handleSendEmail = () => {
+        if (customer?.email) {
+            const subject = encodeURIComponent(`Seu Contrato com O Cartel Barbearia`);
+            const body = encodeURIComponent(`Olá ${customer.name},\n\nAqui está o link para o seu contrato: [LINK AQUI]\n\nObrigado!`);
+            window.location.href = `mailto:${customer.email}?subject=${subject}&body=${body}`;
+        }
+    };
+
 
     if (loading) {
         return <div className="p-8">Carregando detalhes do contrato...</div>;
@@ -97,8 +114,8 @@ export default function ContratoDetailPage() {
                         </CardHeader>
                         <CardContent className="flex flex-wrap gap-2">
                              <Button variant="outline"><Link className="mr-2 h-4 w-4"/>Link para pagamento</Button>
-                             <Button variant="outline"><Mail className="mr-2 h-4 w-4"/>Reenviar Link por e-mail</Button>
-                             <Button variant="outline"><MessageSquare className="mr-2 h-4 w-4"/>Enviar Link por WhatsApp</Button>
+                             <Button variant="outline" onClick={handleSendEmail} disabled={!customer.email}><Mail className="mr-2 h-4 w-4"/>Reenviar Link por e-mail</Button>
+                             <Button variant="outline" onClick={handleSendWhatsApp} disabled={!customer.phone}><MessageSquare className="mr-2 h-4 w-4"/>Enviar Link por WhatsApp</Button>
                              <Button variant="outline"><Info className="mr-2 h-4 w-4"/>Mais informações</Button>
                              <Button variant="outline"><Receipt className="mr-2 h-4 w-4"/>Gerar carnê</Button>
                              <Button variant="outline"><Bell className="mr-2 h-4 w-4"/>Notificações enviadas</Button>
