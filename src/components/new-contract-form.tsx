@@ -56,6 +56,7 @@ export function NewContractForm({ onSuccess }: NewContractFormProps) {
     defaultValues: {
       customerId: "",
       transactionDate: new Date(),
+      price: 0,
     },
   })
   
