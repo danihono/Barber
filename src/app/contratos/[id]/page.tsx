@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { fetchCustomers, contracts, Customer, Contract } from "@/lib/data";
-import { User, FileText, Calendar, DollarSign, BadgeInfo, MoreVertical, Edit, FilePenLine } from "lucide-react";
+import { User, FileText, Calendar, DollarSign, BadgeInfo, MoreVertical, Edit, FilePenLine, Link, Mail, MessageSquare, Info, Receipt, Bell, XCircle } from "lucide-react";
 import { format, parseISO, addMonths } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
@@ -82,56 +82,63 @@ export default function ContratoDetailPage() {
     return (
         <div className="p-4 sm:p-6 lg:p-8 space-y-6">
             <Card>
-                <CardHeader>
+                 <CardHeader>
                     <CardTitle className="flex items-center justify-between">
                         <span>Detalhes do Contrato/Venda #{contract.id}</span>
-                        <Button variant="outline">
-                            <FilePenLine className="mr-2 h-4 w-4"/>
-                            Ações rápidas
-                        </Button>
+                         <span className="text-sm font-normal text-muted-foreground">
+                            Dashboard / Contratos/Vendas / Detalhes do Contrato/Venda
+                        </span>
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
                     <Card className="bg-muted/30">
-                        <CardHeader className="flex flex-row items-center justify-between">
-                            <div>
-                                <CardTitle className="flex items-center gap-2 text-xl"><User className="w-5 h-5" /> {customer.name}</CardTitle>
-                                <CardDescription>CPF: {customer.cpf || "Não informado"}</CardDescription>
-                            </div>
+                        <CardHeader>
+                            <CardTitle className="text-lg">Ações Rápidas</CardTitle>
                         </CardHeader>
-                        <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                            <div className="flex items-center gap-3">
-                                <FileText className="w-6 h-6 text-primary" />
-                                <div>
-                                    <p className="font-semibold text-sm">Plano</p>
-                                    <p className="text-muted-foreground">{contract.planName}</p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <DollarSign className="w-6 h-6 text-primary" />
-                                <div>
-                                    <p className="font-semibold text-sm">Valor</p>
-                                    <p className="text-muted-foreground">R$ {contract.price.toFixed(2)}</p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <Calendar className="w-6 h-6 text-primary" />
-                                <div>
-                                    <p className="font-semibold text-sm">Data da Venda</p>
-                                    <p className="text-muted-foreground">{format(parseISO(contract.transactionDate), 'dd/MM/yyyy', { locale: ptBR })}</p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <BadgeInfo className="w-6 h-6 text-primary" />
-                                <div>
-                                    <p className="font-semibold text-sm">Status</p>
-                                    <Badge variant={contract.status === 'Ativo' || contract.status === 'Ativa' ? 'default' : 'destructive'}>{contract.status}</Badge>
-                                </div>
-                            </div>
+                        <CardContent className="flex flex-wrap gap-2">
+                             <Button variant="outline"><Link className="mr-2 h-4 w-4"/>Link para pagamento</Button>
+                             <Button variant="outline"><Mail className="mr-2 h-4 w-4"/>Reenviar Link por e-mail</Button>
+                             <Button variant="outline"><MessageSquare className="mr-2 h-4 w-4"/>Enviar Link por WhatsApp</Button>
+                             <Button variant="outline"><Info className="mr-2 h-4 w-4"/>Mais informações</Button>
+                             <Button variant="outline"><Receipt className="mr-2 h-4 w-4"/>Gerar carnê</Button>
+                             <Button variant="outline"><Bell className="mr-2 h-4 w-4"/>Notificações enviadas</Button>
+                             <Button variant="destructive-outline"><XCircle className="mr-2 h-4 w-4"/>Cancelar</Button>
                         </CardContent>
                     </Card>
                 </CardContent>
             </Card>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card>
+                    <CardHeader><CardTitle>Dados Gerais</CardTitle></CardHeader>
+                    <CardContent className="space-y-3 text-sm">
+                        <div className="flex justify-between"><span>Cliente:</span> <span className="font-semibold">{customer.name}</span></div>
+                        <div className="flex justify-between"><span>Status:</span> <Badge variant={contract.status === 'Ativo' || contract.status === 'Ativa' ? 'default' : 'destructive'}>{contract.status}</Badge></div>
+                        <div className="flex justify-between"><span>Data de cadastro:</span> <span className="font-semibold">{customer.registrationDate ? format(parse(customer.registrationDate, 'dd/MM/yyyy', new Date()), "dd/MM/yyyy - HH:mm") : 'N/A'}</span></div>
+                        <div className="flex justify-between"><span>Última atualização:</span> <span className="font-semibold">{format(new Date(), "dd/MM/yyyy - HH:mm")}</span></div>
+                        <div className="flex justify-between"><span>Último reajuste:</span> <span className="font-semibold">{format(new Date(), "dd/MM/yyyy - HH:mm")}</span></div>
+                        <div className="flex justify-between"><span>Cadastrado por:</span> <span className="font-semibold">O cartel barbearia</span></div>
+                        <div className="flex justify-between"><span>Observações:</span> <Button variant="link" className="p-0 h-auto">Insira sua observação</Button></div>
+                        <div className="flex justify-between"><span>ID de integração:</span> <Button variant="link" className="p-0 h-auto">Informe o ID de integração</Button></div>
+                        <div className="flex justify-between"><span>Operadora:</span> <span className="font-semibold">Boleto</span></div>
+                    </CardContent>
+                </Card>
+                <Card>
+                     <CardHeader><CardTitle>Dados do Contrato</CardTitle></CardHeader>
+                    <CardContent className="space-y-3 text-sm">
+                        <div className="flex justify-between"><span>Plano:</span> <span className="font-semibold">{contract.planName}</span></div>
+                        <div className="flex justify-between"><span>Periodicidade:</span> <span className="font-semibold">{contract.periodicity}</span></div>
+                        <div className="flex justify-between"><span>Data da 1ª transação:</span> <span className="font-semibold">{format(parseISO(contract.transactionDate), 'dd/MM/yyyy')}</span></div>
+                        <div className="flex justify-between"><span>Qtde de Transações:</span> <span className="font-semibold">12</span></div>
+                        <div className="flex justify-between"><span>Multa por atraso:</span> <span className="font-semibold">10,00%</span></div>
+                        <div className="flex justify-between"><span>Juros ao mês:</span> <span className="font-semibold">1,00%</span></div>
+                        <div className="flex justify-between items-center">
+                            <span>Prazo máximo emissão de 2ª via: <Info className="inline w-3 h-3 text-muted-foreground" /></span> 
+                            <span className="font-semibold">30 dias após o vencimento</span>
+                        </div>
+                    </CardContent>
+                </Card>
+            </div>
 
             <Card>
                  <CardHeader>
@@ -184,3 +191,5 @@ export default function ContratoDetailPage() {
         </div>
     );
 }
+
+    
