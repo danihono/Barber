@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import * as z from "zod"
 import { useEffect, useState } from "react"
-import { format } from "date-fns"
+import { format, parseISO } from "date-fns"
 import { Check, ChevronsUpDown } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -229,7 +229,20 @@ export function NewContractForm({ onSuccess }: NewContractFormProps) {
                 render={({ field }) => (
                      <FormItem className="flex flex-col pt-2">
                         <FormLabel>Data da Transação</FormLabel>
-                        <Input type="date" {...field} value={field.value ? format(field.value, 'yyyy-MM-dd') : ''} onChange={(e) => field.onChange(e.target.valueAsDate)} />
+                        <FormControl>
+                            <Input 
+                                type="date"
+                                value={field.value ? format(field.value, 'yyyy-MM-dd') : ''}
+                                onChange={(e) => {
+                                    if (e.target.value) {
+                                        field.onChange(parseISO(e.target.value));
+                                    }
+                                }}
+                                onBlur={field.onBlur}
+                                name={field.name}
+                                ref={field.ref}
+                            />
+                        </FormControl>
                         <FormMessage />
                     </FormItem>
                 )}
