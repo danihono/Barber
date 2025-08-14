@@ -8,11 +8,14 @@ import { barbers } from '@/lib/data';
 // Custom user type to allow for non-firebase user objects
 type CustomUser = {
     displayName: string | null;
-    isAnonymous: boolean;
+    // Add other user properties here as needed from Firebase User to align types
+    email?: string | null;
+    photoURL?: string | null;
+    uid: string;
 };
 
 interface AuthContextType {
-    user: User | CustomUser | null;
+    user: (User | CustomUser) | null;
     loading: boolean;
     login: (email: string, pass: string) => Promise<any>;
     loginWithBarberName: (name: string, pass: string) => Promise<void>;
@@ -27,7 +30,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     useEffect(() => {
         setLoading(true);
-        // Try to get user from sessionStorage first for non-firebase users
         const storedBarber = sessionStorage.getItem('barberUser');
         if (storedBarber) {
             setUser(JSON.parse(storedBarber));
@@ -35,7 +37,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             return;
         }
 
-        // Then, check Firebase auth state
         const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
             if (firebaseUser) {
                 setUser(firebaseUser);
@@ -49,7 +50,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }, []);
 
     const login = (email: string, pass: string) => {
-        // This is for potential future Firebase email/password auth
         return signInWithEmailAndPassword(auth, email, pass);
     };
 
@@ -59,8 +59,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
             if (barber && pass === '123') {
                 const customUser: CustomUser = {
+                    uid: barber.id,
                     displayName: barber.name,
-                    isAnonymous: true,
                 };
                 sessionStorage.setItem('barberUser', JSON.stringify(customUser));
                 setUser(customUser);
@@ -72,9 +72,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const logout = async () => {
-        // Sign out from both Firebase and our custom session
         sessionStorage.removeItem('barberUser');
-        await firebaseSignOut(auth).catch(console.error); // Catch any potential errors if not logged in
+        await firebaseSignOut(auth).catch(console.error);
         setUser(null);
     };
 
