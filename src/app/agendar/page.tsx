@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { CalendarIcon, User, Scissors, Clock } from "lucide-react";
 import { format } from "date-fns";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function AgendarPage() {
     const { toast } = useToast();
@@ -115,8 +116,8 @@ export default function AgendarPage() {
     }
 
     return (
-        <div className="min-h-screen bg-muted/40 flex flex-col items-center justify-center p-4 antialiased">
-            <div className="text-center mb-8">
+        <div className="min-h-screen bg-muted/40 flex flex-col items-center justify-start sm:justify-center p-4 antialiased">
+            <div className="text-center my-6">
                 <h1 className="text-4xl font-bold font-headline text-primary">O Cartel Barbearia</h1>
                 <p className="text-muted-foreground">Seu estilo, nossa paixão.</p>
             </div>
@@ -125,10 +126,10 @@ export default function AgendarPage() {
                 {!isAuthenticated ? (
                     <>
                         <CardHeader className="text-center">
-                            <CardTitle className="text-3xl font-bold">Bem-vindo!</CardTitle>
+                            <CardTitle className="text-2xl sm:text-3xl font-bold">Bem-vindo!</CardTitle>
                             <CardDescription>Para começar, digite seu número de telefone para identificarmos seu cadastro.</CardDescription>
                         </CardHeader>
-                        <CardContent className="flex flex-col items-center gap-4 p-8">
+                        <CardContent className="flex flex-col items-center gap-4 p-6 sm:p-8">
                             <div className="w-full max-w-sm">
                                 <Label htmlFor="login" className="sr-only">Telefone</Label>
                                 <Input 
@@ -146,83 +147,86 @@ export default function AgendarPage() {
                     <>
                         <CardHeader className="text-center">
                              {authenticatedCustomer ? (
-                                <CardTitle className="text-3xl font-bold">Bem-vindo, {authenticatedCustomer.name.split(' ')[0]}!</CardTitle>
+                                <CardTitle className="text-2xl sm:text-3xl font-bold">Bem-vindo, {authenticatedCustomer.name.split(' ')[0]}!</CardTitle>
                             ) : (
-                                <CardTitle className="text-3xl font-bold">Faça seu Agendamento</CardTitle>
+                                <CardTitle className="text-2xl sm:text-3xl font-bold">Faça seu Agendamento</CardTitle>
                             )}
                             <CardDescription>Siga os passos abaixo para garantir seu horário conosco.</CardDescription>
                         </CardHeader>
-                        <CardContent className="p-8 space-y-8">
-                            {/* PASSO 1: SERVIÇO E DATA */}
-                            <div className="p-6 border rounded-lg bg-background">
-                                <h3 className="text-xl font-semibold mb-4 flex items-center gap-2"><span className="flex items-center justify-center h-8 w-8 rounded-full bg-primary text-primary-foreground font-bold">1</span> Escolha o Serviço e a Data</h3>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                    <div className="flex flex-col gap-4">
-                                         <div className="space-y-2">
-                                            <Label className="font-semibold flex items-center gap-2"><Scissors className="w-4 h-4"/> Selecione o Serviço</Label>
-                                            <Select onValueChange={setSelectedService}>
-                                                <SelectTrigger className="w-full text-base py-6">
-                                                    <SelectValue placeholder="Clique para ver os serviços" />
-                                                </SelectTrigger>
-                                                <SelectContent>
-                                                    {services.map(service => (
-                                                        <SelectItem key={service.id} value={service.id} className="text-base">{service.name} - R${service.price.toFixed(2)}</SelectItem>
-                                                    ))}
-                                                </SelectContent>
-                                            </Select>
+                        <CardContent className="p-4 sm:p-8 space-y-6">
+                            <ScrollArea className="h-[calc(100vh-22rem)] sm:h-auto">
+                                <div className="p-1 sm:p-2 space-y-6">
+                                    {/* PASSO 1: SERVIÇO E DATA */}
+                                    <div className="p-4 sm:p-6 border rounded-lg bg-background">
+                                        <h3 className="text-lg sm:text-xl font-semibold mb-4 flex items-center gap-2"><span className="flex items-center justify-center h-8 w-8 rounded-full bg-primary text-primary-foreground font-bold shrink-0">1</span> Escolha o Serviço e a Data</h3>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                            <div className="flex flex-col gap-4">
+                                                <div className="space-y-2">
+                                                    <Label className="font-semibold flex items-center gap-2"><Scissors className="w-4 h-4"/> Selecione o Serviço</Label>
+                                                    <Select onValueChange={setSelectedService}>
+                                                        <SelectTrigger className="w-full text-base py-6">
+                                                            <SelectValue placeholder="Clique para ver os serviços" />
+                                                        </SelectTrigger>
+                                                        <SelectContent>
+                                                            {services.map(service => (
+                                                                <SelectItem key={service.id} value={service.id} className="text-base">{service.name} - R${service.price.toFixed(2)}</SelectItem>
+                                                            ))}
+                                                        </SelectContent>
+                                                    </Select>
+                                                </div>
+                                            </div>
+                                            <div className="flex justify-center">
+                                                <Calendar
+                                                    mode="single"
+                                                    selected={selectedDate}
+                                                    onSelect={setSelectedDate}
+                                                    className="rounded-md border p-0 sm:p-3"
+                                                    disabled={(date) => date < new Date(new Date().setHours(0,0,0,0))}
+                                                />
+                                            </div>
                                         </div>
                                     </div>
-                                    <div className="flex justify-center">
-                                        <Calendar
-                                            mode="single"
-                                            selected={selectedDate}
-                                            onSelect={setSelectedDate}
-                                            className="rounded-md border"
-                                            disabled={(date) => date < new Date(new Date().setHours(0,0,0,0))}
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            {/* PASSO 2: PROFISSIONAL */}
-                             {selectedService && selectedDate && (
-                                <div className="p-6 border rounded-lg bg-background">
-                                    <h3 className="text-xl font-semibold mb-4 flex items-center gap-2"><span className="flex items-center justify-center h-8 w-8 rounded-full bg-primary text-primary-foreground font-bold">2</span> Escolha o Profissional</h3>
-                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                        {barbers.map(barber => (
-                                            <Button 
-                                                key={barber.id} 
-                                                variant={selectedBarber === barber.id ? 'default' : 'outline'}
-                                                className="h-auto p-4 flex flex-col gap-2 transition-transform transform hover:scale-105"
-                                                onClick={() => setSelectedBarber(barber.id)}
-                                            >
-                                                <Image src={getBarberImage(barber.name)} alt={barber.name} width={80} height={80} className="rounded-full border-2 border-primary object-cover" data-ai-hint="man portrait" />
-                                                <span className="font-bold text-lg">{barber.name}</span>
-                                            </Button>
-                                        ))}
-                                    </div>
-                                </div>
-                             )}
+                                    
+                                    {/* PASSO 2: PROFISSIONAL */}
+                                    {selectedService && selectedDate && (
+                                        <div className="p-4 sm:p-6 border rounded-lg bg-background">
+                                            <h3 className="text-lg sm:text-xl font-semibold mb-4 flex items-center gap-2"><span className="flex items-center justify-center h-8 w-8 rounded-full bg-primary text-primary-foreground font-bold shrink-0">2</span> Escolha o Profissional</h3>
+                                            <div className="grid grid-cols-3 gap-2 sm:gap-4">
+                                                {barbers.map(barber => (
+                                                    <Button 
+                                                        key={barber.id} 
+                                                        variant={selectedBarber === barber.id ? 'default' : 'outline'}
+                                                        className="h-auto p-2 flex flex-col gap-2 transition-transform transform hover:scale-105"
+                                                        onClick={() => setSelectedBarber(barber.id)}
+                                                    >
+                                                        <Image src={getBarberImage(barber.name)} alt={barber.name} width={60} height={60} className="rounded-full border-2 border-primary object-cover" data-ai-hint="man portrait" />
+                                                        <span className="font-bold text-sm sm:text-lg">{barber.name}</span>
+                                                    </Button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
 
-                            {/* PASSO 3: HORÁRIO */}
-                            {selectedBarber && (
-                                <div className="p-6 border rounded-lg bg-background">
-                                    <h3 className="text-xl font-semibold mb-4 flex items-center gap-2"><span className="flex items-center justify-center h-8 w-8 rounded-full bg-primary text-primary-foreground font-bold">3</span> Escolha o Horário</h3>
-                                    <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-3">
-                                        {timeSlots.map(time => (
-                                            <Button 
-                                                key={time} 
-                                                variant={selectedTime === time ? 'default' : 'outline'}
-                                                onClick={() => setSelectedTime(time)}
-                                            >
-                                                {time}
-                                            </Button>
-                                        ))}
-                                    </div>
+                                    {/* PASSO 3: HORÁRIO */}
+                                    {selectedBarber && (
+                                        <div className="p-4 sm:p-6 border rounded-lg bg-background">
+                                            <h3 className="text-lg sm:text-xl font-semibold mb-4 flex items-center gap-2"><span className="flex items-center justify-center h-8 w-8 rounded-full bg-primary text-primary-foreground font-bold shrink-0">3</span> Escolha o Horário</h3>
+                                            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2 sm:gap-3">
+                                                {timeSlots.map(time => (
+                                                    <Button 
+                                                        key={time} 
+                                                        variant={selectedTime === time ? 'default' : 'outline'}
+                                                        onClick={() => setSelectedTime(time)}
+                                                    >
+                                                        {time}
+                                                    </Button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
                                 </div>
-                            )}
-
-                             <div className="mt-8 flex justify-end">
+                             </ScrollArea>
+                             <div className="mt-6 flex justify-end px-1 sm:px-2">
                                 <Button size="lg" disabled={!isBookingComplete} onClick={handleBooking}>Confirmar Agendamento</Button>
                             </div>
                         </CardContent>
