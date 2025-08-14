@@ -25,10 +25,10 @@ export default function PortalDoBarbeiroPage() {
                 // This might happen briefly if sessionStorage is cleared and auth state is resetting
                 console.warn(`Barber "${user.displayName}" not found in data list.`);
                 // If not found, maybe redirect to login as a fallback
-                router.push('/portal-do-barbeiro/login');
+                logout().finally(() => router.push('/portal-do-barbeiro/login'));
             }
         }
-    }, [user, loading, router]);
+    }, [user, loading, router, logout]);
     
     
     const handleLogout = async () => {
