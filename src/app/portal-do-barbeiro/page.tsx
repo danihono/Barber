@@ -22,9 +22,7 @@ export default function PortalDoBarbeiroPage() {
             if (barber) {
                 setBarberId(barber.id);
             } else {
-                // This might happen briefly if sessionStorage is cleared and auth state is resetting
                 console.warn(`Barber "${user.displayName}" not found in data list.`);
-                // If not found, maybe redirect to login as a fallback
                 logout().finally(() => router.push('/portal-do-barbeiro/login'));
             }
         }

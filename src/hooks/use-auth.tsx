@@ -30,21 +30,31 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     useEffect(() => {
         setLoading(true);
-        const storedBarber = sessionStorage.getItem('barberUser');
-        if (storedBarber) {
-            setUser(JSON.parse(storedBarber));
-            setLoading(false);
-            return;
+        try {
+            const storedBarber = sessionStorage.getItem('barberUser');
+            if (storedBarber) {
+                setUser(JSON.parse(storedBarber));
+                setLoading(false);
+                return;
+            }
+        } catch (error) {
+            console.error("Failed to parse barberUser from sessionStorage", error);
+            sessionStorage.removeItem('barberUser'); // Clear corrupted data
         }
 
         const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
             if (firebaseUser) {
-                setUser(firebaseUser);
+                 setUser(firebaseUser);
             } else {
-                setUser(null);
+                 setUser(null);
             }
             setLoading(false);
         });
+
+        // If no firebase user and no session storage, finish loading
+        if(!auth.currentUser) {
+            setLoading(false);
+        }
 
         return () => unsubscribe();
     }, []);
@@ -73,7 +83,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     const logout = async () => {
         sessionStorage.removeItem('barberUser');
-        await firebaseSignOut(auth).catch(console.error);
+        try {
+            await firebaseSignOut(auth);
+        } catch (error) {
+            console.error("Error signing out from Firebase", error);
+        }
         setUser(null);
     };
 
