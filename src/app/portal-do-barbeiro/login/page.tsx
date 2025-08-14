@@ -4,20 +4,37 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/hooks/use-auth";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 import { Scissors } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
+import { barbers } from "@/lib/data";
 
 export default function BarberLoginPage() {
     const router = useRouter();
-    const { user } = useAuth();
+    const { user, loginWithBarberName } = useAuth();
+    const { toast } = useToast();
+    const [name, setName] = React.useState("");
+    const [password, setPassword] = React.useState("");
     const [loading, setLoading] = React.useState(false);
 
-    const handleLogin = () => {
+    const handleLogin = async () => {
         setLoading(true);
-        router.push("/portal-do-barbeiro");
+        try {
+            await loginWithBarberName(name, password);
+            router.push("/portal-do-barbeiro");
+        } catch (error) {
+            const errorMessage = error instanceof Error ? error.message : "Ocorreu um erro desconhecido.";
+            toast({
+                variant: "destructive",
+                title: "Falha no Login",
+                description: errorMessage,
+            });
+            setLoading(false);
+        }
     };
     
-    // Redirect if user is already logged in (for when auth is re-enabled)
     React.useEffect(() => {
         if(user) {
             router.push("/portal-do-barbeiro");
@@ -33,8 +50,28 @@ export default function BarberLoginPage() {
                     <CardDescription>Acesse sua agenda e seus ganhos.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                     <Button type="submit" className="w-full" onClick={handleLogin} disabled={loading}>
-                        {loading ? 'Entrando...' : 'Entrar no Portal'}
+                    <div className="space-y-2">
+                        <Label htmlFor="name">Nome do Barbeiro</Label>
+                        <Input 
+                            id="name" 
+                            placeholder="Digite seu nome" 
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            required 
+                        />
+                    </div>
+                     <div className="space-y-2">
+                        <Label htmlFor="password">Senha</Label>
+                        <Input 
+                            id="password" 
+                            type="password" 
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required 
+                        />
+                    </div>
+                     <Button type="submit" className="w-full" onClick={handleLogin} disabled={loading || !name || !password}>
+                        {loading ? 'Entrando...' : 'Entrar'}
                     </Button>
                 </CardContent>
             </Card>

@@ -11,13 +11,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function PortalDoBarbeiroPage() {
     const router = useRouter();
-    // Temporarily disable auth hook usage for development
-    // const { user, logout, loading } = useAuth(); 
-    const [barberId, setBarberId] = React.useState<string | null>('1'); // Default to first barber for now
-    const [loading, setLoading] = React.useState(false); // Assume not loading
+    const { user, logout, loading } = useAuth(); 
+    const [barberId, setBarberId] = React.useState<string | null>(null);
 
-    // This effect is commented out to disable auth check
-    /*
     React.useEffect(() => {
         if (!loading && !user) {
             router.push('/portal-do-barbeiro/login');
@@ -26,29 +22,29 @@ export default function PortalDoBarbeiroPage() {
             if (barber) {
                 setBarberId(barber.id);
             } else {
-                 // Handle case where displayName doesn't match a barber
                 console.warn(`Barber "${user.displayName}" not found in data list.`);
-                // Maybe logout or redirect to an error page? For now, we allow access but schedule view might be empty.
                 setBarberId(null);
             }
         }
     }, [user, loading, router]);
-    */
     
-    /*
+    
     const handleLogout = async () => {
         await logout();
         router.push('/portal-do-barbeiro/login');
     };
-    */
+    
 
-    if (loading) { // Removed !user condition
+    if (loading || !user) { 
         return (
              <div className="p-4 sm:p-6 lg:p-8 space-y-6">
                  <Card>
-                    <CardHeader>
-                        <Skeleton className="h-8 w-1/2" />
-                        <Skeleton className="h-4 w-1/3" />
+                    <CardHeader className="flex flex-row items-center justify-between">
+                         <div className="space-y-2">
+                            <Skeleton className="h-8 w-48" />
+                            <Skeleton className="h-4 w-64" />
+                        </div>
+                        <Skeleton className="h-10 w-20" />
                     </CardHeader>
                 </Card>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -63,8 +59,7 @@ export default function PortalDoBarbeiroPage() {
         )
     }
     
-    // Default barber name since user object is not available
-    const barberName = barbers.find(b => b.id === barberId)?.name || 'Barbeiro';
+    const barberName = user?.displayName || 'Barbeiro';
 
     return (
         <div className="p-4 sm:p-6 lg:p-8 space-y-6">
@@ -76,6 +71,7 @@ export default function PortalDoBarbeiroPage() {
                         </CardTitle>
                         <CardDescription>Aqui você gerencia sua agenda e acompanha seu desempenho.</CardDescription>
                     </div>
+                     <Button variant="outline" onClick={handleLogout}><LogOut className="mr-2 h-4 w-4"/>Sair</Button>
                 </CardHeader>
             </Card>
 
