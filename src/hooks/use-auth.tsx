@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import { onAuthStateChanged, User, signInWithEmailAndPassword, signOut as firebaseSignOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { barbers } from '@/lib/data';
+import { useRouter } from 'next/navigation';
 
 // Custom user type to allow for non-firebase user objects
 type CustomUser = {
@@ -29,34 +30,33 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        setLoading(true);
-        try {
-            const storedBarber = sessionStorage.getItem('barberUser');
-            if (storedBarber) {
-                setUser(JSON.parse(storedBarber));
-                setLoading(false);
-                return;
+        const checkAuth = async () => {
+            setLoading(true);
+
+            // First, try to get user from sessionStorage
+            try {
+                const storedBarber = sessionStorage.getItem('barberUser');
+                if (storedBarber) {
+                    setUser(JSON.parse(storedBarber));
+                    setLoading(false);
+                    return;
+                }
+            } catch (error) {
+                console.error("Failed to parse barberUser from sessionStorage", error);
+                sessionStorage.removeItem('barberUser'); // Clear corrupted data
             }
-        } catch (error) {
-            console.error("Failed to parse barberUser from sessionStorage", error);
-            sessionStorage.removeItem('barberUser'); // Clear corrupted data
-        }
 
-        const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
-            if (firebaseUser) {
-                 setUser(firebaseUser);
-            } else {
-                 setUser(null);
-            }
-            setLoading(false);
-        });
+            // If no session storage, check Firebase auth state
+            const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+                setUser(firebaseUser);
+                setLoading(false); // Finished loading after auth state is determined
+            });
 
-        // If no firebase user and no session storage, finish loading
-        if(!auth.currentUser) {
-            setLoading(false);
-        }
+            // Cleanup subscription on unmount
+            return () => unsubscribe();
+        };
 
-        return () => unsubscribe();
+        checkAuth();
     }, []);
 
     const login = (email: string, pass: string) => {

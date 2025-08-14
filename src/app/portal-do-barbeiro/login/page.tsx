@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 
 export default function BarberLoginPage() {
     const router = useRouter();
-    const { user, loginWithBarberName } = useAuth();
+    const { user, loginWithBarberName, loading: authLoading } = useAuth();
     const { toast } = useToast();
     const [name, setName] = React.useState("");
     const [password, setPassword] = React.useState("");
@@ -23,7 +23,7 @@ export default function BarberLoginPage() {
         setLoading(true);
         try {
             await loginWithBarberName(name, password);
-            router.push("/portal-do-barbeiro");
+            // The useEffect will handle the redirect
         } catch (error) {
             const errorMessage = error instanceof Error ? error.message : "Ocorreu um erro desconhecido.";
             toast({
@@ -36,10 +36,21 @@ export default function BarberLoginPage() {
     };
     
     React.useEffect(() => {
-        if(user) {
+        // Redirect if user is already logged in and auth is not loading anymore
+        if (!authLoading && user) {
             router.push("/portal-do-barbeiro");
         }
-    }, [user, router]);
+    }, [user, authLoading, router]);
+
+    // Don't render the form if we are still checking auth and a user might exist
+    if (authLoading) {
+        return (
+            <div className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
+                <p>Verificando autenticação...</p>
+            </div>
+        );
+    }
+
 
     return (
         <div className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
