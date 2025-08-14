@@ -31,8 +31,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     useEffect(() => {
         const checkAuth = async () => {
-            setLoading(true);
-
             // First, try to get user from sessionStorage
             try {
                 const storedBarber = sessionStorage.getItem('barberUser');
@@ -48,7 +46,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
             // If no session storage, check Firebase auth state
             const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
-                setUser(firebaseUser);
+                // We only set the user from Firebase if there's no custom user in session.
+                if (!sessionStorage.getItem('barberUser')) {
+                    setUser(firebaseUser);
+                }
                 setLoading(false); // Finished loading after auth state is determined
             });
 
@@ -58,6 +59,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
         checkAuth();
     }, []);
+
 
     const login = (email: string, pass: string) => {
         return signInWithEmailAndPassword(auth, email, pass);
