@@ -12,7 +12,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
-import { customers, barbers, services, Customer, addAppointment, Appointment } from "@/lib/data"
+import { fetchCustomers, barbers, services, Customer, addAppointment, Appointment } from "@/lib/data"
 import { Input } from "./ui/input"
 import { Badge } from "./ui/badge"
 import { MultiSelect, Option } from "./ui/multi-select"
@@ -48,8 +48,19 @@ type NewAppointmentSheetProps = {
 
 export function NewAppointmentSheet({ open, onOpenChange, children, defaultValues, onSuccess }: NewAppointmentSheetProps) {
     const { toast } = useToast()
+    const [customers, setCustomers] = useState<Customer[]>([]);
     const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
     const [popoverOpen, setPopoverOpen] = useState(false)
+
+     useEffect(() => {
+        const loadCustomers = async () => {
+            if (open) {
+                const fetchedCustomers = await fetchCustomers();
+                setCustomers(fetchedCustomers);
+            }
+        };
+        loadCustomers();
+    }, [open]);
 
     const form = useForm<AppointmentFormValues>({
         resolver: zodResolver(appointmentSchema),
@@ -86,7 +97,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
         } else {
             setSelectedCustomer(null);
         }
-    }, [selectedCustomerId]);
+    }, [selectedCustomerId, customers]);
 
     useEffect(() => {
         if (defaultValues) {
@@ -101,7 +112,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                 setSelectedCustomer(customer || null);
             }
         }
-    }, [defaultValues, form]);
+    }, [defaultValues, form, customers]);
 
 
     async function onSubmit(data: AppointmentFormValues) {

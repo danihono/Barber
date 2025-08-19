@@ -2,7 +2,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { barbers, services, customers, Customer, addAppointment, fetchCustomers } from "@/lib/data";
+import { barbers, services, Customer, addAppointment, fetchCustomers } from "@/lib/data";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -237,4 +237,3 @@ export default function AgendarPage() {
         </div>
     );
 }
-    
