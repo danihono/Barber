@@ -1,5 +1,6 @@
 
 
+
 import { db } from './firebase';
 import { collection, getDocs, addDoc, doc, setDoc, deleteDoc, writeBatch, query, where, getCountFromServer, getDoc, updateDoc } from "firebase/firestore";
 import { format, parseISO, parse, addMonths } from 'date-fns';
@@ -48,6 +49,7 @@ export type Appointment = {
     time: string; // HH:mm
     duration: number; // in minutes
     status: 'agendado' | 'concluido' | 'cancelado' | 'nao_compareceu' | 'bloqueado';
+    origin: 'app' | 'reception' | 'other';
     amountPaid?: number;
     paymentMethod?: 'dinheiro' | 'cartao_credito' | 'cartao_debito' | 'pix' | 'pendente' | 'outros_plano';
 };

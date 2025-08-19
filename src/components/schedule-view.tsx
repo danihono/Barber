@@ -6,7 +6,7 @@ import { EditAppointmentSheet, EditAppointmentFormValues } from "./edit-appointm
 import { BlockTimeSheet, BlockTimeFormValues } from "./block-time-sheet";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Calendar as CalendarIcon, CheckCircle2, UserX, Lock, ChevronLeft, ChevronRight, Award } from "lucide-react";
+import { Calendar as CalendarIcon, CheckCircle2, UserX, Lock, ChevronLeft, ChevronRight, Award, Smartphone, Monitor } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { format, addMinutes, parse, addDays, subDays, parseISO } from "date-fns";
@@ -103,8 +103,9 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
             status: 'status' in data ? data.status : 'agendado' as const,
             customerId: 'customerId' in data ? data.customerId : 'blocked',
             serviceIds: 'serviceIds' in data ? data.serviceIds : [],
+            origin: 'origin' in data ? data.origin : 'reception'
         };
-        await addAppointment(appointmentData);
+        await addAppointment(appointmentData as any);
         await loadAppointments();
         setIsNewSheetOpen(false);
         setIsBlockSheetOpen(false);
@@ -294,7 +295,11 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
                                                     <div className="font-semibold leading-tight flex items-center gap-1"><Lock className="w-3 h-3"/> Bloqueado</div>
                                                 ) : (
                                                     <>
-                                                        <div className="text-xs opacity-90">{app.time} - {format(addMinutes(appointmentDateTime, app.duration), 'HH:mm')}</div>
+                                                        <div className="flex justify-between items-center text-xs opacity-90">
+                                                            <span>{app.time} - {format(addMinutes(appointmentDateTime, app.duration), 'HH:mm')}</span>
+                                                            {app.origin === 'app' && <Smartphone className="w-3 h-3" title="Agendado pelo App" />}
+                                                            {app.origin === 'reception' && <Monitor className="w-3 h-3" title="Agendado na Recepção" />}
+                                                        </div>
                                                         <div className="font-semibold leading-tight">{customer?.name}</div>
                                                         {customer?.plan && customer.plan !== 'Nenhum' && (
                                                             <div className="flex items-center gap-1 text-xs opacity-90 mt-1">

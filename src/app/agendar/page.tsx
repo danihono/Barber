@@ -63,6 +63,7 @@ export default function AgendarPage() {
                     date: selectedDate,
                     time: selectedTime!,
                     status: 'agendado' as const,
+                    origin: 'app' as const,
                 });
 
                 toast({

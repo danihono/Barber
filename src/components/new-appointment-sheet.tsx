@@ -27,6 +27,7 @@ const appointmentSchema = z.object({
   date: z.date({ required_error: "A data é obrigatória." }),
   time: z.string().min(1, "Por favor, selecione um horário."),
   duration: z.coerce.number().min(10, "A duração deve ser de pelo menos 10 minutos."),
+  origin: z.enum(["app", "reception", "other"]).default("reception"),
 })
 
 export type AppointmentFormValues = z.infer<typeof appointmentSchema>
@@ -58,6 +59,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
             serviceIds: [],
             time: "",
             duration: 30,
+            origin: "reception",
             ...defaultValues,
         },
     })
@@ -92,6 +94,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
                 ...defaultValues,
                 serviceIds: defaultValues.serviceIds || [],
                 duration: defaultValues.duration || 30,
+                origin: defaultValues.origin || "reception",
             });
             if (defaultValues.customerId) {
                 const customer = customers.find(c => c.id === defaultValues.customerId);
@@ -104,11 +107,7 @@ export function NewAppointmentSheet({ open, onOpenChange, children, defaultValue
     async function onSubmit(data: AppointmentFormValues) {
         try {
             const newAppointment = await addAppointment({
-                customerId: data.customerId,
-                barberId: data.barberId,
-                serviceIds: data.serviceIds,
-                date: data.date,
-                time: data.time,
+                ...data,
                 status: 'agendado',
             });
             toast({
