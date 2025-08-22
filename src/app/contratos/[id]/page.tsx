@@ -10,6 +10,7 @@ import { User, FileText, Calendar, DollarSign, BadgeInfo, MoreVertical, Edit, Fi
 import { format, parseISO, addMonths, parse } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 type Installment = {
     id: string;
@@ -28,6 +29,7 @@ export default function ContratoDetailPage() {
     const [customer, setCustomer] = React.useState<Customer | null>(null);
     const [installments, setInstallments] = React.useState<Installment[]>([]);
     const [loading, setLoading] = React.useState(true);
+    const { toast } = useToast();
 
     React.useEffect(() => {
         const loadData = async () => {
@@ -87,6 +89,15 @@ export default function ContratoDetailPage() {
         }
     };
 
+    const handleGenerateBoleto = () => {
+        // Placeholder function to simulate API call
+        console.log("Simulando chamada à API de geração de boletos...");
+        toast({
+            title: "Boleto Gerado (Simulação)",
+            description: "A interface está pronta. A integração real com a API pode ser feita aqui.",
+        });
+    }
+
 
     if (loading) {
         return <div className="p-8">Carregando detalhes do contrato...</div>;
@@ -116,7 +127,7 @@ export default function ContratoDetailPage() {
                              <Button variant="outline"><Link className="mr-2 h-4 w-4"/>Link para pagamento</Button>
                              <Button variant="outline" onClick={handleSendEmail} disabled={!customer.email}><Mail className="mr-2 h-4 w-4"/>Reenviar Link por e-mail</Button>
                              <Button variant="outline" onClick={handleSendWhatsApp} disabled={!customer.phone}><MessageSquare className="mr-2 h-4 w-4"/>Enviar Link por WhatsApp</Button>
-                             <Button variant="outline"><Info className="mr-2 h-4 w-4"/>Mais informações</Button>
+                             <Button variant="outline" onClick={handleGenerateBoleto}><Receipt className="mr-2 h-4 w-4"/>Gerar Boleto</Button>
                              <Button variant="outline"><Receipt className="mr-2 h-4 w-4"/>Gerar carnê</Button>
                              <Button variant="outline"><Bell className="mr-2 h-4 w-4"/>Notificações enviadas</Button>
                              <Button variant="destructive-outline"><XCircle className="mr-2 h-4 w-4"/>Cancelar</Button>
