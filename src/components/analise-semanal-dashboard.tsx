@@ -3,7 +3,7 @@
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DashboardStatCard } from "@/components/dashboard-stat-card";
-import { Users, Clock, PieChart as PieChartIcon, BarChart as BarChartIcon, CalendarClock, BatteryCharging, TrendingUp, Calendar, AreaChart, Watch } from "lucide-react";
+import { Users, Clock, PieChart as PieChartIcon, BarChart as BarChartIcon, CalendarClock, BatteryCharging, TrendingUp, Calendar, AreaChart, Watch, Lightbulb, TrendingDown, Flame } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { Progress } from './ui/progress';
 
@@ -127,6 +127,35 @@ export function AnaliseSemanalDashboard() {
           </CardContent>
         </Card>
       </div>
+      
+       <Card>
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2"><Lightbulb className="w-5 h-5 text-amber-400" /> Insights Semanais</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div className="flex items-start gap-4 p-4 bg-muted/50 rounded-lg">
+                    <TrendingUp className="w-5 h-5 text-green-500 mt-1" />
+                    <div>
+                        <h4 className="font-semibold">Melhor Dia</h4>
+                        <p className="text-sm text-muted-foreground">Sábado com R$ 1.800 (44% acima da média). Considere expandir horários aos sábados.</p>
+                    </div>
+                </div>
+                 <div className="flex items-start gap-4 p-4 bg-muted/50 rounded-lg">
+                    <TrendingDown className="w-5 h-5 text-red-500 mt-1" />
+                    <div>
+                        <h4 className="font-semibold">Oportunidade</h4>
+                        <p className="text-sm text-muted-foreground">Segunda-feira tem menor movimento. Promoções especiais podem aumentar a demanda.</p>
+                    </div>
+                </div>
+                 <div className="flex items-start gap-4 p-4 bg-muted/50 rounded-lg">
+                    <Flame className="w-5 h-5 text-blue-500 mt-1" />
+                    <div>
+                        <h4 className="font-semibold">Tendência</h4>
+                        <p className="text-sm text-muted-foreground">Crescimento consistente de terça a sábado. Padrão ideal para planejamento de escalas.</p>
+                    </div>
+                </div>
+            </CardContent>
+       </Card>
 
     </div>
   );
