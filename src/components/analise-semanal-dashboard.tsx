@@ -1,9 +1,9 @@
 "use client";
 
-import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts';
+import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell, AreaChart, Area } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DashboardStatCard } from "@/components/dashboard-stat-card";
-import { Users, Clock, PieChart as PieChartIcon, BarChart as BarChartIcon, CalendarClock, BatteryCharging, TrendingUp, Calendar, AreaChart, Watch, Lightbulb, TrendingDown, Flame } from "lucide-react";
+import { Users, Clock, PieChart as PieChartIcon, BarChart as BarChartIcon, CalendarClock, BatteryCharging, TrendingUp, Calendar, Watch, Lightbulb, TrendingDown, Flame, Target } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { Progress } from './ui/progress';
 
@@ -48,6 +48,16 @@ const scheduleDistributionData = [
     { slot: '18h-20h', Atendimentos: 35 },
 ];
 
+const efficiencyByDayData = [
+  { day: 'Seg', Eficiência: 70 },
+  { day: 'Ter', Eficiência: 75 },
+  { day: 'Qua', Eficiência: 85 },
+  { day: 'Qui', Eficiência: 92 },
+  { day: 'Sex', Eficiência: 95 },
+  { day: 'Sáb', Eficiência: 98 },
+  { day: 'Dom', Eficiência: 60 },
+];
+
 
 export function AnaliseSemanalDashboard() {
   return (
@@ -70,7 +80,43 @@ export function AnaliseSemanalDashboard() {
         ))}
       </div>
       
-      <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2"><AreaChart className="w-5 h-5 text-muted-foreground" /> Comparativo: Esta vs Última Semana</CardTitle>
+          </CardHeader>
+          <CardContent className="h-[300px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={comparisonData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="day" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} tickFormatter={(value) => `R$${value/1000}k`} />
+                <Tooltip />
+                <Legend />
+                <Line type="monotone" dataKey="Esta Semana" stroke="hsl(var(--chart-1))" strokeWidth={2} />
+                <Line type="monotone" dataKey="Semana Anterior" stroke="hsl(var(--chart-2))" strokeWidth={2} />
+              </LineChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+         <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2"><Target className="w-5 h-5 text-muted-foreground" /> Eficiência por Dia da Semana</CardTitle>
+          </CardHeader>
+          <CardContent className="h-[300px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={efficiencyByDayData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="day" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} tickFormatter={(value) => `${value}%`} />
+                <Tooltip />
+                <Area type="monotone" dataKey="Eficiência" stroke="hsl(var(--chart-1))" fill="hsl(var(--chart-1))" fillOpacity={0.3} />
+              </AreaChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
         <Card className="lg:col-span-1">
           <CardHeader>
             <CardTitle className="flex items-center gap-2"><BarChartIcon className="w-5 h-5 text-muted-foreground" /> Performance Semanal por Barbeiro</CardTitle>
@@ -91,25 +137,6 @@ export function AnaliseSemanalDashboard() {
           </CardContent>
         </Card>
         
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2"><AreaChart className="w-5 h-5 text-muted-foreground" /> Comparativo: Esta vs Última Semana</CardTitle>
-          </CardHeader>
-          <CardContent className="h-[300px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={comparisonData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="day" tick={{ fontSize: 12 }} />
-                <YAxis tick={{ fontSize: 12 }} tickFormatter={(value) => `R$${value/1000}k`} />
-                <Tooltip />
-                <Legend />
-                <Line type="monotone" dataKey="Esta Semana" stroke="hsl(var(--chart-1))" strokeWidth={2} />
-                <Line type="monotone" dataKey="Semana Anterior" stroke="hsl(var(--chart-2))" strokeWidth={2} />
-              </LineChart>
-            </ResponsiveContainer>
-          </CardContent>
-        </Card>
-
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2"><Watch className="w-5 h-5 text-muted-foreground" /> Distribuição de Horários</CardTitle>
@@ -144,14 +171,14 @@ export function AnaliseSemanalDashboard() {
                     <TrendingDown className="w-5 h-5 text-red-500 mt-1" />
                     <div>
                         <h4 className="font-semibold">Oportunidade</h4>
-                        <p className="text-sm text-muted-foreground">Segunda-feira tem menor movimento. Promoções especiais podem aumentar a demanda.</p>
+                        <p className="text-sm text-muted-foreground">Domingo tem menor movimento e eficiência. Promoções especiais ou fechamento para descanso podem ser opções.</p>
                     </div>
                 </div>
                  <div className="flex items-start gap-4 p-4 bg-muted/50 rounded-lg">
                     <Flame className="w-5 h-5 text-blue-500 mt-1" />
                     <div>
-                        <h4 className="font-semibold">Tendência</h4>
-                        <p className="text-sm text-muted-foreground">Crescimento consistente de terça a sábado. Padrão ideal para planejamento de escalas.</p>
+                        <h4 className="font-semibold">Tendência de Eficiência</h4>
+                        <p className="text-sm text-muted-foreground">A eficiência cresce consistentemente até sábado. Avalie a carga de trabalho no domingo para evitar burnout.</p>
                     </div>
                 </div>
             </CardContent>
