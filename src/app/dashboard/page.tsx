@@ -75,7 +75,7 @@ export default function DashboardPage() {
         .filter(a => a.status === 'concluido' && !a.amountPaid)
         .map(a => {
             const customer = customers.find(c => c.id === a.customerId);
-            const service = services.find(s => s.id === a.serviceId);
+            const service = services.find(s => s.id === a.serviceIds[0]);
             return {
                 id: a.id,
                 primary: customer?.name || 'Cliente desconhecido',
@@ -98,7 +98,7 @@ export default function DashboardPage() {
         const lastAppointment = appointments
             .filter(a => a.customerId === customer.id)
             .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0];
-        const lastService = services.find(s => s.id === lastAppointment?.serviceId);
+        const lastService = services.find(s => s.id === (lastAppointment?.serviceIds[0] || ''));
         
         return {
             id: customer.id,
@@ -288,43 +288,85 @@ export default function DashboardPage() {
                    </div>
                 </TabsContent>
                  <TabsContent value="executivo-avancado">
-                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-                        <DashboardStatCard
-                            title="Lifetime Value (LTV)"
-                            value="R$ 850,00"
-                            icon={BrainCircuit}
-                            description="Valor médio do cliente"
-                        />
-                        <DashboardStatCard
-                            title="Custo de Aquisição (CAC)"
-                            value="R$ 45,00"
-                            icon={BrainCircuit}
-                            description="Custo por novo cliente"
-                        />
-                        <DashboardStatCard
-                            title="Taxa de Churn"
-                            value="2.5%"
-                            icon={BrainCircuit}
-                            description="Cancelamentos mensais"
-                        />
-                        <DashboardStatCard
-                            title="Receita por Profissional"
-                            value="R$ 5.2k"
-                            icon={BrainCircuit}
-                            description="Média mensal por barbeiro"
-                        />
-                    </div>
-                     <div className="mt-6">
-                        <Card>
-                             <CardHeader>
-                                <CardTitle>Painel Executivo Avançado</CardTitle>
-                                <CardDescription>Métricas detalhadas para análise de negócio.</CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <p className="text-muted-foreground">Esta área conterá gráficos e dados avançados sobre a saúde financeira e operacional da barbearia, como LTV/CAC, análise de coorte de clientes, funil de vendas de planos e muito mais.</p>
-                            </CardContent>
-                        </Card>
-                    </div>
+                     <Tabs defaultValue="geral" className="w-full">
+                        <TabsList>
+                            <TabsTrigger value="geral">Visão Geral</TabsTrigger>
+                            <TabsTrigger value="comparativo">Comparativo Barbeiros</TabsTrigger>
+                            <TabsTrigger value="eficiencia">Alocação e Eficiência</TabsTrigger>
+                            <TabsTrigger value="produtos">Vendas de Produtos</TabsTrigger>
+                            <TabsTrigger value="metas">Metas e Objetivos</TabsTrigger>
+                            <TabsTrigger value="semanal">Análise Semanal</TabsTrigger>
+                        </TabsList>
+                        <TabsContent value="geral" className="mt-4">
+                             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                                <DashboardStatCard
+                                    title="Lifetime Value (LTV)"
+                                    value="R$ 850,00"
+                                    icon={BrainCircuit}
+                                    description="Valor médio do cliente"
+                                />
+                                <DashboardStatCard
+                                    title="Custo de Aquisição (CAC)"
+                                    value="R$ 45,00"
+                                    icon={BrainCircuit}
+                                    description="Custo por novo cliente"
+                                />
+                                <DashboardStatCard
+                                    title="Taxa de Churn"
+                                    value="2.5%"
+                                    icon={BrainCircuit}
+                                    description="Cancelamentos mensais"
+                                />
+                                <DashboardStatCard
+                                    title="Receita por Profissional"
+                                    value="R$ 5.2k"
+                                    icon={BrainCircuit}
+                                    description="Média mensal por barbeiro"
+                                />
+                            </div>
+                            <div className="mt-6">
+                                <Card>
+                                    <CardHeader>
+                                        <CardTitle>Painel de Visão Geral</CardTitle>
+                                        <CardDescription>Métricas de alto nível para a saúde do negócio.</CardDescription>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <p className="text-muted-foreground">Esta área conterá gráficos e dados avançados sobre a saúde financeira e operacional da barbearia, como LTV/CAC, análise de coorte de clientes, funil de vendas de planos e muito mais.</p>
+                                    </CardContent>
+                                </Card>
+                            </div>
+                        </TabsContent>
+                         <TabsContent value="comparativo" className="mt-4">
+                             <Card>
+                                <CardHeader><CardTitle>Comparativo entre Barbeiros</CardTitle></CardHeader>
+                                <CardContent><p className="text-muted-foreground">Em breve: Gráficos comparando faturamento, número de atendimentos, ticket médio e satisfação do cliente por barbeiro.</p></CardContent>
+                            </Card>
+                        </TabsContent>
+                        <TabsContent value="eficiencia" className="mt-4">
+                            <Card>
+                                <CardHeader><CardTitle>Alocação e Eficiência</CardTitle></CardHeader>
+                                <CardContent><p className="text-muted-foreground">Em breve: Análise de ocupação das cadeiras, tempo médio de atendimento por serviço e eficiência da agenda.</p></CardContent>
+                            </Card>
+                        </TabsContent>
+                        <TabsContent value="produtos" className="mt-4">
+                            <Card>
+                                <CardHeader><CardTitle>Vendas de Produtos</CardTitle></CardHeader>
+                                <CardContent><p className="text-muted-foreground">Em breve: Relatórios de produtos mais vendidos, margem de lucro e performance de vendas por barbeiro.</p></CardContent>
+                            </Card>
+                        </TabsContent>
+                        <TabsContent value="metas" className="mt-4">
+                            <Card>
+                                <CardHeader><CardTitle>Metas e Objetivos</CardTitle></CardHeader>
+                                <CardContent><p className="text-muted-foreground">Em breve: Definição e acompanhamento de metas de faturamento, novos clientes e vendas de planos para a equipe.</p></CardContent>
+                            </Card>
+                        </TabsContent>
+                        <TabsContent value="semanal" className="mt-4">
+                             <Card>
+                                <CardHeader><CardTitle>Análise Semanal</CardTitle></CardHeader>
+                                <CardContent><p className="text-muted-foreground">Em breve: Relatório consolidado com os principais indicadores de performance da semana anterior.</p></CardContent>
+                            </Card>
+                        </TabsContent>
+                    </Tabs>
                 </TabsContent>
             </Tabs>
         </div>
