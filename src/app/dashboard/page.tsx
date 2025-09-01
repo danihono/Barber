@@ -7,6 +7,7 @@ import { DashboardChartCard } from "@/components/dashboard-chart-card";
 import { customers, appointments, services, barbers, contracts } from "@/lib/data";
 import { subDays, isBefore, parse, startOfWeek, endOfWeek, isWithinInterval, format, getMonth, getYear, addMonths, differenceInDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { VisaoGeralDashboard } from "@/components/visao-geral-dashboard";
 
 const originData = [
   { name: 'App', value: 450, fill: 'hsl(var(--chart-1))' },
@@ -298,43 +299,7 @@ export default function DashboardPage() {
                             <TabsTrigger value="semanal">Análise Semanal</TabsTrigger>
                         </TabsList>
                         <TabsContent value="geral" className="mt-4">
-                             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-                                <DashboardStatCard
-                                    title="Lifetime Value (LTV)"
-                                    value="R$ 850,00"
-                                    icon={BrainCircuit}
-                                    description="Valor médio do cliente"
-                                />
-                                <DashboardStatCard
-                                    title="Custo de Aquisição (CAC)"
-                                    value="R$ 45,00"
-                                    icon={BrainCircuit}
-                                    description="Custo por novo cliente"
-                                />
-                                <DashboardStatCard
-                                    title="Taxa de Churn"
-                                    value="2.5%"
-                                    icon={BrainCircuit}
-                                    description="Cancelamentos mensais"
-                                />
-                                <DashboardStatCard
-                                    title="Receita por Profissional"
-                                    value="R$ 5.2k"
-                                    icon={BrainCircuit}
-                                    description="Média mensal por barbeiro"
-                                />
-                            </div>
-                            <div className="mt-6">
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle>Painel de Visão Geral</CardTitle>
-                                        <CardDescription>Métricas de alto nível para a saúde do negócio.</CardDescription>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-muted-foreground">Esta área conterá gráficos e dados avançados sobre a saúde financeira e operacional da barbearia, como LTV/CAC, análise de coorte de clientes, funil de vendas de planos e muito mais.</p>
-                                    </CardContent>
-                                </Card>
-                            </div>
+                             <VisaoGeralDashboard />
                         </TabsContent>
                          <TabsContent value="comparativo" className="mt-4">
                              <Card>
