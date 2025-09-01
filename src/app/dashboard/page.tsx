@@ -302,7 +302,6 @@ export default function DashboardPage() {
                             <TabsTrigger value="geral">Visão Geral</TabsTrigger>
                             <TabsTrigger value="comparativo">Comparativo Barbeiros</TabsTrigger>
                             <TabsTrigger value="eficiencia">Alocação e Eficiência</TabsTrigger>
-                            <TabsTrigger value="produtos">Vendas de Produtos</TabsTrigger>
                             <TabsTrigger value="metas">Metas e Objetivos</TabsTrigger>
                             <TabsTrigger value="semanal">Análise Semanal</TabsTrigger>
                         </TabsList>
@@ -314,12 +313,6 @@ export default function DashboardPage() {
                         </TabsContent>
                         <TabsContent value="eficiencia" className="mt-4">
                              <AlocacaoEficienciaDashboard />
-                        </TabsContent>
-                        <TabsContent value="produtos" className="mt-4">
-                            <Card>
-                                <CardHeader><CardTitle>Vendas de Produtos</CardTitle></CardHeader>
-                                <CardContent><p className="text-muted-foreground">Em breve: Relatórios de produtos mais vendidos, margem de lucro e performance de vendas por barbeiro.</p></CardContent>
-                            </Card>
                         </TabsContent>
                         <TabsContent value="metas" className="mt-4">
                             <Card>
