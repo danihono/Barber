@@ -1,3 +1,5 @@
+"use client";
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DollarSign, Users, CreditCard, Calendar, BarChart, Gift, UserCheck, Repeat, ShoppingCart, AlertTriangle, Users2, Briefcase, TrendingUp, TrendingDown, Package, LineChart, FileText, BrainCircuit, BarChart3, Clock, Percent, UserPlus, Lightbulb, Target } from "lucide-react";
@@ -11,6 +13,7 @@ import { VisaoGeralDashboard } from "@/components/visao-geral-dashboard";
 import { Progress } from "@/components/ui/progress";
 import { ComparativoBarbeirosDashboard } from "@/components/comparativo-barbeiros-dashboard";
 import { AlocacaoEficienciaDashboard } from "@/components/alocacao-eficiencia-dashboard";
+import { MetasObjetivosDashboard } from "@/components/metas-objetivos-dashboard";
 
 const originData = [
   { name: 'App', value: 450, fill: 'hsl(var(--chart-1))' },
@@ -39,7 +42,7 @@ export default function DashboardPage() {
             .filter(a => a.customerId === customer.id && a.status === 'concluido' && a.amountPaid)
             .reduce((sum, a) => sum + (a.amountPaid ?? 0), 0);
         const contractsTotal = contracts
-            .filter(c => c.customerId === customer.id && c.status === 'Ativa')
+            .filter(c => c.customerId === customer.id && (c.status === 'Ativa' || c.status === 'Ativo'))
             .reduce((sum, c) => sum + c.price, 0); // Assuming monthly price for simplicity
         return {
             id: customer.id,
@@ -315,10 +318,7 @@ export default function DashboardPage() {
                              <AlocacaoEficienciaDashboard />
                         </TabsContent>
                         <TabsContent value="metas" className="mt-4">
-                            <Card>
-                                <CardHeader><CardTitle>Metas e Objetivos</CardTitle></CardHeader>
-                                <CardContent><p className="text-muted-foreground">Em breve: Definição e acompanhamento de metas de faturamento, novos clientes e vendas de planos para a equipe.</p></CardContent>
-                            </Card>
+                            <MetasObjetivosDashboard />
                         </TabsContent>
                         <TabsContent value="semanal" className="mt-4">
                              <Card>
