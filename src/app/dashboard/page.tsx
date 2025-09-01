@@ -10,6 +10,7 @@ import { ptBR } from 'date-fns/locale';
 import { VisaoGeralDashboard } from "@/components/visao-geral-dashboard";
 import { Progress } from "@/components/ui/progress";
 import { ComparativoBarbeirosDashboard } from "@/components/comparativo-barbeiros-dashboard";
+import { AlocacaoEficienciaDashboard } from "@/components/alocacao-eficiencia-dashboard";
 
 const originData = [
   { name: 'App', value: 450, fill: 'hsl(var(--chart-1))' },
@@ -312,10 +313,7 @@ export default function DashboardPage() {
                              <ComparativoBarbeirosDashboard />
                         </TabsContent>
                         <TabsContent value="eficiencia" className="mt-4">
-                            <Card>
-                                <CardHeader><CardTitle>Alocação e Eficiência</CardTitle></CardHeader>
-                                <CardContent><p className="text-muted-foreground">Em breve: Análise de ocupação das cadeiras, tempo médio de atendimento por serviço e eficiência da agenda.</p></CardContent>
-                            </Card>
+                             <AlocacaoEficienciaDashboard />
                         </TabsContent>
                         <TabsContent value="produtos" className="mt-4">
                             <Card>
