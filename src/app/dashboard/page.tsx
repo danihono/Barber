@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { DollarSign, Users, CreditCard, Calendar, BarChart, Gift, UserCheck, Repeat, ShoppingCart, AlertTriangle, Users2, Briefcase, TrendingUp, TrendingDown, Package, LineChart, FileText } from "lucide-react";
+import { DollarSign, Users, CreditCard, Calendar, BarChart, Gift, UserCheck, Repeat, ShoppingCart, AlertTriangle, Users2, Briefcase, TrendingUp, TrendingDown, Package, LineChart, FileText, BrainCircuit } from "lucide-react";
 import { DashboardStatCard } from "@/components/dashboard-stat-card";
 import { DashboardListCard, DashboardListItem } from "@/components/dashboard-list-card";
 import { DashboardChartCard } from "@/components/dashboard-chart-card";
@@ -178,6 +178,7 @@ export default function DashboardPage() {
                     <TabsList className="self-start sm:self-center">
                         <TabsTrigger value="operacional">Operacional</TabsTrigger>
                         <TabsTrigger value="estrategico">Estratégico</TabsTrigger>
+                        <TabsTrigger value="executivo-avancado">Executivo Avançado</TabsTrigger>
                     </TabsList>
                 </div>
                 <TabsContent value="operacional">
@@ -285,6 +286,45 @@ export default function DashboardPage() {
                             </CardContent>
                         </Card>
                    </div>
+                </TabsContent>
+                 <TabsContent value="executivo-avancado">
+                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                        <DashboardStatCard
+                            title="Lifetime Value (LTV)"
+                            value="R$ 850,00"
+                            icon={BrainCircuit}
+                            description="Valor médio do cliente"
+                        />
+                        <DashboardStatCard
+                            title="Custo de Aquisição (CAC)"
+                            value="R$ 45,00"
+                            icon={BrainCircuit}
+                            description="Custo por novo cliente"
+                        />
+                        <DashboardStatCard
+                            title="Taxa de Churn"
+                            value="2.5%"
+                            icon={BrainCircuit}
+                            description="Cancelamentos mensais"
+                        />
+                        <DashboardStatCard
+                            title="Receita por Profissional"
+                            value="R$ 5.2k"
+                            icon={BrainCircuit}
+                            description="Média mensal por barbeiro"
+                        />
+                    </div>
+                     <div className="mt-6">
+                        <Card>
+                             <CardHeader>
+                                <CardTitle>Painel Executivo Avançado</CardTitle>
+                                <CardDescription>Métricas detalhadas para análise de negócio.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <p className="text-muted-foreground">Esta área conterá gráficos e dados avançados sobre a saúde financeira e operacional da barbearia, como LTV/CAC, análise de coorte de clientes, funil de vendas de planos e muito mais.</p>
+                            </CardContent>
+                        </Card>
+                    </div>
                 </TabsContent>
             </Tabs>
         </div>
