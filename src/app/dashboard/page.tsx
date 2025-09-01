@@ -108,7 +108,7 @@ export default function DashboardPage() {
     }).slice(0, 5);
     
     // STRATEGIC TAB
-    const activePlans = contracts.filter(c => c.status === 'Ativa').length.toString();
+    const activePlans = contracts.filter(c => c.status === 'Ativa' || c.status === 'Ativo').length.toString();
     
     const now = new Date();
     const currentMonth = getMonth(now);
@@ -134,7 +134,7 @@ export default function DashboardPage() {
     const salesDescription = `${salesPercentageChange >= 0 ? '+' : ''}${salesPercentageChange}% vs. mês anterior`;
 
     const monthlyRevenue = contracts
-        .filter(c => c.status === 'Ativa')
+        .filter(c => c.status === 'Ativa' || c.status === 'Ativo')
         .reduce((sum, c) => sum + c.price, 0);
 
     const revenueData = Array.from({ length: 6 }).map((_, i) => {
