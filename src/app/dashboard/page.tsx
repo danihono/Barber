@@ -14,6 +14,7 @@ import { Progress } from "@/components/ui/progress";
 import { ComparativoBarbeirosDashboard } from "@/components/comparativo-barbeiros-dashboard";
 import { AlocacaoEficienciaDashboard } from "@/components/alocacao-eficiencia-dashboard";
 import { MetasObjetivosDashboard } from "@/components/metas-objetivos-dashboard";
+import { AnaliseSemanalDashboard } from "@/components/analise-semanal-dashboard";
 
 const originData = [
   { name: 'App', value: 450, fill: 'hsl(var(--chart-1))' },
@@ -321,10 +322,7 @@ export default function DashboardPage() {
                             <MetasObjetivosDashboard />
                         </TabsContent>
                         <TabsContent value="semanal" className="mt-4">
-                             <Card>
-                                <CardHeader><CardTitle>Análise Semanal</CardTitle></CardHeader>
-                                <CardContent><p className="text-muted-foreground">Em breve: Relatório consolidado com os principais indicadores de performance da semana anterior.</p></CardContent>
-                            </Card>
+                            <AnaliseSemanalDashboard />
                         </TabsContent>
                     </Tabs>
                 </TabsContent>
