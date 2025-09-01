@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { DollarSign, Users, CreditCard, Calendar, BarChart, Gift, UserCheck, Repeat, ShoppingCart, AlertTriangle, Users2, Briefcase, TrendingUp, TrendingDown, Package, LineChart, FileText, BrainCircuit } from "lucide-react";
+import { DollarSign, Users, CreditCard, Calendar, BarChart, Gift, UserCheck, Repeat, ShoppingCart, AlertTriangle, Users2, Briefcase, TrendingUp, TrendingDown, Package, LineChart, FileText, BrainCircuit, BarChart3, Clock, Percent, UserPlus, Lightbulb, Target } from "lucide-react";
 import { DashboardStatCard } from "@/components/dashboard-stat-card";
 import { DashboardListCard, DashboardListItem } from "@/components/dashboard-list-card";
 import { DashboardChartCard } from "@/components/dashboard-chart-card";
@@ -8,6 +8,7 @@ import { customers, appointments, services, barbers, contracts } from "@/lib/dat
 import { subDays, isBefore, parse, startOfWeek, endOfWeek, isWithinInterval, format, getMonth, getYear, addMonths, differenceInDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { VisaoGeralDashboard } from "@/components/visao-geral-dashboard";
+import { Progress } from "@/components/ui/progress";
 
 const originData = [
   { name: 'App', value: 450, fill: 'hsl(var(--chart-1))' },
@@ -170,6 +171,11 @@ export default function DashboardPage() {
     }, 0);
     
     const totalRevenue = contracts.reduce((sum, contract) => sum + contract.price, 0); // Highly simplified
+    
+    const ltv = 850.50; // Placeholder
+    const cac = 45.80; // Placeholder
+    const churnRate = 3.5; // Placeholder
+    const revenuePerProfessional = 4500; // Placeholder
 
     return (
         <div className="p-4 sm:p-6 lg:p-8">

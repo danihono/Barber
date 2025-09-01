@@ -3,7 +3,7 @@
 import { BarChart, Bar, PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DashboardStatCard } from "@/components/dashboard-stat-card";
-import { BrainCircuit, Calendar, Clock, DollarSign, Target, TrendingUp, Users, Scissors, Percent, UserPlus } from 'lucide-react';
+import { BrainCircuit, Calendar, Clock, DollarSign, Target, TrendingUp, Users, Scissors, Percent, UserPlus, Lightbulb, BarChart3 } from 'lucide-react';
 import { Progress } from "@/components/ui/progress";
 
 // --- DADOS DE EXEMPLO (PLACEHOLDERS) ---
@@ -157,6 +157,53 @@ export function VisaoGeralDashboard() {
           </CardContent>
         </Card>
       </div>
+
+       {/* --- INSIGHTS ESTRATÉGICOS --- */}
+        <Card>
+            <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+                <BrainCircuit className="w-6 h-6 text-primary" /> Insights Estratégicos
+            </CardTitle>
+            <CardDescription>
+                Análises e recomendações automáticas para otimizar seu negócio.
+            </CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-4 md:grid-cols-3">
+                <Card className="bg-green-500/10 border-green-500/30">
+                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                    <CardTitle className="text-sm font-medium">Performance Excepcional</CardTitle>
+                    <TrendingUp className="w-4 h-4 text-green-600" />
+                    </CardHeader>
+                    <CardContent>
+                    <p className="text-sm text-muted-foreground">
+                        <span className="font-bold text-primary">Everton</span> superou a média de faturamento em <span className="font-bold text-green-600">15%</span> hoje. Considere um bônus!
+                    </p>
+                    </CardContent>
+                </Card>
+                 <Card className="bg-blue-500/10 border-blue-500/30">
+                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                    <CardTitle className="text-sm font-medium">Otimização de Horários</CardTitle>
+                    <Lightbulb className="w-4 h-4 text-blue-600" />
+                    </CardHeader>
+                    <CardContent>
+                     <p className="text-sm text-muted-foreground">
+                        Sextas e Sábados concentram <span className="font-bold text-primary">60%</span> do faturamento semanal. Promova pacotes para dias de menor movimento.
+                    </p>
+                    </CardContent>
+                </Card>
+                <Card className="bg-amber-500/10 border-amber-500/30">
+                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                    <CardTitle className="text-sm font-medium">Projeção da Meta Mensal</CardTitle>
+                    <BarChart3 className="w-4 h-4 text-amber-600" />
+                    </CardHeader>
+                    <CardContent>
+                    <p className="text-sm text-muted-foreground">
+                        No ritmo atual, a projeção é atingir <span className="font-bold text-amber-600">95%</span> da meta mensal. Aumentar o ticket médio pode fazer a diferença.
+                    </p>
+                    </CardContent>
+                </Card>
+            </CardContent>
+        </Card>
     </div>
   );
 }
