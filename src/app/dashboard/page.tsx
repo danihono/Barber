@@ -9,6 +9,7 @@ import { subDays, isBefore, parse, startOfWeek, endOfWeek, isWithinInterval, for
 import { ptBR } from 'date-fns/locale';
 import { VisaoGeralDashboard } from "@/components/visao-geral-dashboard";
 import { Progress } from "@/components/ui/progress";
+import { ComparativoBarbeirosDashboard } from "@/components/comparativo-barbeiros-dashboard";
 
 const originData = [
   { name: 'App', value: 450, fill: 'hsl(var(--chart-1))' },
@@ -308,10 +309,7 @@ export default function DashboardPage() {
                              <VisaoGeralDashboard />
                         </TabsContent>
                          <TabsContent value="comparativo" className="mt-4">
-                             <Card>
-                                <CardHeader><CardTitle>Comparativo entre Barbeiros</CardTitle></CardHeader>
-                                <CardContent><p className="text-muted-foreground">Em breve: Gráficos comparando faturamento, número de atendimentos, ticket médio e satisfação do cliente por barbeiro.</p></CardContent>
-                            </Card>
+                             <ComparativoBarbeirosDashboard />
                         </TabsContent>
                         <TabsContent value="eficiencia" className="mt-4">
                             <Card>
