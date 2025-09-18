@@ -8,7 +8,7 @@ import { Trophy, Clock, Star, Scissors } from "lucide-react";
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { barbers, appointments } from '@/lib/data';
-import { isToday, parseISO, startOfWeek, endOfWeek, isWithinInterval, format } from 'date-fns';
+import { isToday, parseISO, startOfWeek, endOfWeek, isWithinInterval, format, addDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import * as React from 'react';
 

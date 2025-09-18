@@ -17,14 +17,14 @@ export function VisaoGeralDashboard() {
     const avgServiceTime = concludedToday.length > 0 ? concludedToday.reduce((sum, a) => sum + a.duration, 0) / concludedToday.length : 0;
     
     const totalWorkTime = barbers.length * (20 - 9) * 60; // 9am to 8pm
-    const totalProductiveTime = appointments.filter(a => a.status === 'concluido' && isToday(parseISO(a.date))).reduce((sum, a) => sum + a.duration, 0);
+    const totalProductiveTime = appointments.filter(a => (a.status === 'concluido' || a.status === 'bloqueado') && isToday(parseISO(a.date))).reduce((sum, a) => sum + a.duration, 0);
     const efficiencyRate = totalWorkTime > 0 ? (totalProductiveTime / totalWorkTime) * 100 : 0;
 
     const newCustomersToday = customers.filter(c => c.registrationDate && isToday(parseISO(c.registrationDate))).length;
 
-    const recurrentCustomers = new Set(appointments.filter(a => a.status === 'concluido').map(a => a.customerId)).size;
-    const totalUniqueCustomers = new Set(appointments.map(a => a.customerId)).size;
-    const returnRate = totalUniqueCustomers > 0 ? (recurrentCustomers / totalUniqueCustomers) * 100 : 0;
+    const recurrentCustomersCount = new Set(appointments.filter(a => a.status === 'concluido').map(a => a.customerId)).size;
+    const totalCustomersWithAppointments = new Set(appointments.map(a => a.customerId)).size;
+    const returnRate = totalCustomersWithAppointments > 0 ? (recurrentCustomersCount / totalCustomersWithAppointments) * 100 : 0;
 
     const dailyGoal = 2000;
     const faturamentoVsMeta = dailyGoal > 0 ? (dailyRevenue / dailyGoal) * 100 : 0;
@@ -49,7 +49,7 @@ export function VisaoGeralDashboard() {
     });
 
     const serviceDistributionData = services.map(service => {
-        const count = appointments.filter(a => a.serviceIds.includes(service.id)).length;
+        const count = appointments.filter(a => a.status === 'concluido' && a.serviceIds.includes(service.id)).length;
         return { name: service.name, value: count };
     }).filter(s => s.value > 0);
     

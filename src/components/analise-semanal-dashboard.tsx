@@ -7,7 +7,7 @@ import { Users, Clock, PieChart as PieChartIcon, BarChart as BarChartIcon, Calen
 import { cn } from '@/lib/utils';
 import { Progress } from './ui/progress';
 import { appointments, barbers } from '@/lib/data';
-import { startOfWeek, endOfWeek, addDays, parseISO, isWithinInterval, getHours, format } from 'date-fns';
+import { startOfWeek, endOfWeek, addDays, parseISO, isWithinInterval, getHours, format, subDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 export function AnaliseSemanalDashboard() {
