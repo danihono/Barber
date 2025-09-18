@@ -7,7 +7,7 @@ import { DashboardStatCard } from "@/components/dashboard-stat-card";
 import { DashboardListCard, DashboardListItem } from "@/components/dashboard-list-card";
 import { DashboardChartCard } from "@/components/dashboard-chart-card";
 import { customers, appointments, services, barbers, contracts } from "@/lib/data";
-import { subDays, isBefore, parse, startOfWeek, endOfWeek, isWithinInterval, format, getMonth, getYear, addMonths, differenceInDays } from 'date-fns';
+import { subDays, isBefore, parse, startOfWeek, endOfWeek, isWithinInterval, format, getMonth, getYear, addMonths, differenceInDays, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { VisaoGeralDashboard } from "@/components/visao-geral-dashboard";
 import { Progress } from "@/components/ui/progress";
@@ -17,9 +17,9 @@ import { MetasObjetivosDashboard } from "@/components/metas-objetivos-dashboard"
 import { AnaliseSemanalDashboard } from "@/components/analise-semanal-dashboard";
 
 const originData = [
-  { name: 'App', value: 450, fill: 'hsl(var(--chart-1))' },
-  { name: 'Recepção', value: 250, fill: 'hsl(var(--chart-2))' },
-  { name: 'Outros', value: 100, fill: 'hsl(var(--chart-3))' },
+  { name: 'App', value: appointments.filter(a => a.origin === 'app').length, fill: 'hsl(var(--chart-1))' },
+  { name: 'Recepção', value: appointments.filter(a => a.origin === 'reception').length, fill: 'hsl(var(--chart-2))' },
+  { name: 'Outros', value: appointments.filter(a => a.origin === 'other').length, fill: 'hsl(var(--chart-3))' },
 ];
 
 export default function DashboardPage() {
@@ -28,10 +28,10 @@ export default function DashboardPage() {
     // OPERATIONAL TAB
     const activeProfessionals = barbers.length.toString();
     const openComandas = appointments.filter(a => a.status === 'agendado').length.toString();
-    const activeCustomersCount = customers.filter(c => c.plan !== 'Nenhum' || (c.lastVisit && differenceInDays(new Date(), parse(c.lastVisit, 'yyyy-MM-dd', new Date())) <= 90)).length.toString();
+    const activeCustomersCount = customers.filter(c => c.plan !== 'Nenhum' || (c.lastVisit && differenceInDays(new Date(), parseISO(c.lastVisit)) <= 90)).length.toString();
     const expiringContracts = contracts.filter(c => {
         try {
-            const transactionDate = parse(c.transactionDate, "yyyy-MM-dd", new Date());
+            const transactionDate = parseISO(c.transactionDate);
             const expirationDate = addMonths(transactionDate, 12); // Assuming yearly contracts for now
             return differenceInDays(expirationDate, new Date()) <= 30 && differenceInDays(expirationDate, new Date()) > 0;
         } catch (e) { return false; }
@@ -83,11 +83,12 @@ export default function DashboardPage() {
         .filter(a => a.status === 'concluido' && !a.amountPaid)
         .map(a => {
             const customer = customers.find(c => c.id === a.customerId);
-            const service = services.find(s => s.id === a.serviceIds[0]);
+            const serviceNames = a.serviceIds.map(id => services.find(s => s.id === id)?.name).filter(Boolean).join(', ');
+            const total = a.serviceIds.reduce((sum, id) => sum + (services.find(s => s.id === id)?.price ?? 0), 0);
             return {
                 id: a.id,
                 primary: customer?.name || 'Cliente desconhecido',
-                secondary: `R$ ${service?.price.toFixed(2) ?? '0.00'} pendente`
+                secondary: `R$ ${total.toFixed(2)} pendente (${serviceNames})`
             }
         }).slice(0, 5);
 
@@ -97,7 +98,7 @@ export default function DashboardPage() {
             return false;
         }
         try {
-            const lastVisitDate = parse(customer.lastVisit, 'yyyy-MM-dd', new Date());
+            const lastVisitDate = parseISO(customer.lastVisit);
             return isBefore(lastVisitDate, twentyDaysAgo);
         } catch { return false; }
     });
@@ -106,12 +107,12 @@ export default function DashboardPage() {
         const lastAppointment = appointments
             .filter(a => a.customerId === customer.id)
             .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0];
-        const lastService = services.find(s => s.id === (lastAppointment?.serviceIds[0] || ''));
+        const lastServiceNames = lastAppointment?.serviceIds.map(id => services.find(s => s.id === id)?.name).filter(Boolean).join(', ');
         
         return {
             id: customer.id,
             primary: customer.name,
-            secondary: `Último serviço: ${lastService?.name || 'Não informado'}. Convidar para voltar!`
+            secondary: `Último serviço: ${lastServiceNames || 'Não informado'}. Convidar para voltar!`
         };
     }).slice(0, 5);
     
@@ -126,14 +127,14 @@ export default function DashboardPage() {
 
     const salesThisMonth = contracts.filter(c => {
       try {
-        const date = parse(c.transactionDate, 'yyyy-MM-dd', new Date());
+        const date = parseISO(c.transactionDate);
         return getMonth(date) === currentMonth && getYear(date) === currentYear;
       } catch { return false; }
     }).length;
 
     const salesLastMonth = contracts.filter(c => {
       try {
-        const date = parse(c.transactionDate, 'yyyy-MM-dd', new Date());
+        const date = parseISO(c.transactionDate);
         return getMonth(date) === lastMonth && getYear(date) === lastMonthYear;
       } catch { return false; }
     }).length;
@@ -150,33 +151,62 @@ export default function DashboardPage() {
         const month = getMonth(date);
         const year = getYear(date);
         
-        const revenue = contracts.filter(c => {
-            try {
-                const tDate = parse(c.transactionDate, 'yyyy-MM-dd', new Date());
-                // This logic assumes contract is active and contributes to revenue every month after start
-                // A more complex logic would be needed for real-world scenarios
-                return tDate <= date;
-            } catch { return false; }
-        }).reduce((sum, c) => sum + c.price, 0);
+        const monthlyAppointmentsRevenue = appointments
+            .filter(a => {
+                try {
+                    const aDate = parseISO(a.date);
+                    return a.status === 'concluido' && getMonth(aDate) === month && getYear(aDate) === year;
+                } catch { return false; }
+            })
+            .reduce((sum, a) => sum + (a.amountPaid ?? 0), 0);
+
+        const monthlyContractsRevenue = contracts
+            .filter(c => {
+                try {
+                    const tDate = parseISO(c.transactionDate);
+                    // This logic assumes contract is active and contributes to revenue every month after start
+                    return tDate <= date && (c.status === 'Ativa' || c.status === 'Ativo');
+                } catch { return false; }
+            })
+            .reduce((sum, c) => sum + c.price, 0);
+
 
         return {
             month: format(date, 'MMM', { locale: ptBR }),
-            revenue: revenue,
+            revenue: monthlyAppointmentsRevenue + monthlyContractsRevenue,
         };
     });
 
-    const yearlyRevenue = contracts.reduce((sum, c) => {
-      try {
-        const date = parse(c.transactionDate, 'yyyy-MM-dd', new Date());
-        if (getYear(date) === currentYear) {
-          // This is a simplification. Real calculation would depend on contract duration and start date.
-          return sum + (c.price * (12 - getMonth(date)));
-        }
-        return sum;
-      } catch { return sum; }
-    }, 0);
+    const yearlyRevenue = appointments
+        .filter(a => {
+            try {
+                return getYear(parseISO(a.date)) === currentYear && a.status === 'concluido';
+            } catch { return false; }
+        })
+        .reduce((sum, a) => sum + (a.amountPaid ?? 0), 0) + 
+        contracts
+        .filter(c => {
+            try {
+                const tDate = parseISO(c.transactionDate);
+                return getYear(tDate) === currentYear && (c.status === 'Ativa' || c.status === 'Ativo');
+            } catch { return false; }
+        })
+        .reduce((sum, c) => {
+            const tDate = parseISO(c.transactionDate);
+            const monthsInYear = 12 - getMonth(tDate);
+            return sum + (c.price * monthsInYear);
+        }, 0);
     
-    const totalRevenue = contracts.reduce((sum, contract) => sum + contract.price, 0); // Highly simplified
+    const totalRevenue = appointments
+        .filter(a => a.status === 'concluido')
+        .reduce((sum, a) => sum + (a.amountPaid ?? 0), 0) +
+        contracts.reduce((sum, c) => {
+            // Simplified: count each contract's price for each month it was active
+            try {
+                const monthsActive = differenceInDays(new Date(), parseISO(c.transactionDate)) / 30;
+                return sum + c.price * Math.max(1, Math.floor(monthsActive));
+            } catch { return sum; }
+        }, 0);
     
     const ltv = 850.50; // Placeholder
     const cac = 45.80; // Placeholder
