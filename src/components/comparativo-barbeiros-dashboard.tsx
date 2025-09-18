@@ -7,6 +7,10 @@ import { Badge } from "@/components/ui/badge";
 import { Trophy, Clock, Star, Scissors } from "lucide-react";
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
+import { barbers, appointments } from '@/lib/data';
+import { isToday, parseISO, startOfWeek, endOfWeek, isWithinInterval, format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+import * as React from 'react';
 
 // --- DADOS DE EXEMPLO (PLACEHOLDERS) ---
 
@@ -17,28 +21,6 @@ const getBarberImage = (name: string) => {
     return `https://placehold.co/100x100.png`;
 }
 
-const rankingData = [
-  { rank: 1, name: 'Everton', revenue: 480.00, appointments: 6, image: getBarberImage('Everton') },
-  { rank: 2, name: 'Raimundo', revenue: 440.00, appointments: 6, image: getBarberImage('Raimundo') },
-  { rank: 3, name: 'Eduardo', revenue: 425.50, appointments: 6, image: getBarberImage('Eduardo') },
-];
-
-const weeklyRevenueData = [
-  { day: 'Seg', Everton: 300, Eduardo: 250, Raimundo: 280 },
-  { day: 'Ter', Everton: 350, Eduardo: 300, Raimundo: 320 },
-  { day: 'Qua', Everton: 480, Eduardo: 425, Raimundo: 440 },
-  { day: 'Qui', Everton: 450, Eduardo: 400, Raimundo: 410 },
-  { day: 'Sex', Everton: 600, Eduardo: 550, Raimundo: 580 },
-  { day: 'Sáb', Everton: 750, Eduardo: 700, Raimundo: 720 },
-  { day: 'Dom', Everton: 150, Eduardo: 100, Raimundo: 120 },
-];
-
-const barberMetrics = [
-    { name: 'Everton', avgTime: 40, rating: 4.9, specialties: ['Corte Moderno', 'Platinado', 'Fade'] },
-    { name: 'Raimundo', avgTime: 45, rating: 4.8, specialties: ['Corte Clássico', 'Barba Terapia', 'Selagem'] },
-    { name: 'Eduardo', avgTime: 42, rating: 4.9, specialties: ['Pigmentação', 'Luzes', 'Navalhado'] },
-];
-
 const getTrophyColor = (rank: number) => {
     if (rank === 1) return "text-amber-400";
     if (rank === 2) return "text-slate-400";
@@ -47,6 +29,65 @@ const getTrophyColor = (rank: number) => {
 }
 
 export function ComparativoBarbeirosDashboard() {
+    const todayAppointments = appointments.filter(a => isToday(parseISO(a.date)) && a.status === 'concluido');
+    
+    const rankingData = barbers.map(barber => {
+        const barberAppointments = todayAppointments.filter(a => a.barberId === barber.id);
+        const revenue = barberAppointments.reduce((sum, a) => sum + (a.amountPaid || 0), 0);
+        return {
+            name: barber.name,
+            revenue: revenue,
+            appointments: barberAppointments.length,
+            image: getBarberImage(barber.name)
+        }
+    }).sort((a, b) => b.revenue - a.revenue)
+      .map((d, i) => ({ ...d, rank: i + 1 }));
+      
+    const today = new Date();
+    const startOfThisWeek = startOfWeek(today, { locale: ptBR });
+    const endOfThisWeek = endOfWeek(today, { locale: ptBR });
+
+    const weeklyAppointments = appointments.filter(a => {
+        const appDate = parseISO(a.date);
+        return isWithinInterval(appDate, { start: startOfThisWeek, end: endOfThisWeek }) && a.status === 'concluido';
+    });
+    
+    const weeklyRevenueData = Array.from({length: 7}, (_, i) => {
+        const day = addDays(startOfThisWeek, i);
+        const dayStr = format(day, 'E', { locale: ptBR });
+        
+        let dailyData: { [key: string]: any } = { day: dayStr };
+        
+        barbers.forEach(barber => {
+            const barberDayRevenue = weeklyAppointments
+                .filter(a => a.barberId === barber.id && parseISO(a.date).toDateString() === day.toDateString())
+                .reduce((sum, a) => sum + (a.amountPaid || 0), 0);
+            dailyData[barber.name] = barberDayRevenue;
+        });
+        
+        return dailyData;
+    });
+
+    const barberMetrics = barbers.map(barber => {
+        const concludedApps = appointments.filter(a => a.barberId === barber.id && a.status === 'concluido');
+        const avgTime = concludedApps.length > 0 ? concludedApps.reduce((sum, a) => sum + a.duration, 0) / concludedApps.length : 0;
+        
+        // Placeholder data, as it's not in the model
+        const barberData:any = {
+            'Everton': { rating: 4.9, specialties: ['Corte Moderno', 'Platinado', 'Fade'] },
+            'Raimundo': { rating: 4.8, specialties: ['Corte Clássico', 'Barba Terapia', 'Selagem'] },
+            'Eduardo': { rating: 4.9, specialties: ['Pigmentação', 'Luzes', 'Navalhado'] },
+        }
+        
+        return {
+            name: barber.name,
+            avgTime: avgTime,
+            rating: barberData[barber.name]?.rating || 0,
+            specialties: barberData[barber.name]?.specialties || [],
+        };
+    });
+
+
   return (
     <div className="space-y-6">
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -65,7 +106,7 @@ export function ComparativoBarbeirosDashboard() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {rankingData.map((barber) => (
+                 {rankingData.length > 0 ? rankingData.map((barber) => (
                   <TableRow key={barber.name}>
                     <TableCell>
                       <Trophy className={cn("w-5 h-5", getTrophyColor(barber.rank))} />
@@ -76,7 +117,9 @@ export function ComparativoBarbeirosDashboard() {
                     </TableCell>
                     <TableCell className="text-right">R$ {barber.revenue.toFixed(2)}</TableCell>
                   </TableRow>
-                ))}
+                )) : (
+                    <TableRow><TableCell colSpan={3} className="text-center h-24">Nenhum dado hoje.</TableCell></TableRow>
+                )}
               </TableBody>
             </Table>
           </CardContent>
@@ -102,9 +145,9 @@ export function ComparativoBarbeirosDashboard() {
                     }}
                 />
                 <Legend />
-                <Bar dataKey="Everton" fill="hsl(var(--chart-1))" name="Everton" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="Eduardo" fill="hsl(var(--chart-2))" name="Eduardo" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="Raimundo" fill="hsl(var(--chart-3))" name="Raimundo" radius={[4, 4, 0, 0]} />
+                {barbers.map((barber, i) => (
+                    <Bar key={barber.id} dataKey={barber.name} fill={`hsl(var(--chart-${i+1}))`} name={barber.name} radius={[4, 4, 0, 0]} />
+                ))}
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -127,7 +170,7 @@ export function ComparativoBarbeirosDashboard() {
                             <Clock className="w-4 h-4 text-muted-foreground" />
                             <span>Tempo Médio Atendimento</span>
                         </div>
-                        <span className="font-bold">{barber.avgTime} min</span>
+                        <span className="font-bold">{barber.avgTime.toFixed(0)} min</span>
                     </div>
                     <div className="flex items-center justify-between text-sm p-2 bg-muted/50 rounded-md">
                          <div className="flex items-center gap-2">

@@ -5,52 +5,69 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { DashboardStatCard } from "@/components/dashboard-stat-card";
 import { BrainCircuit, Calendar, Clock, DollarSign, Target, TrendingUp, Users, Scissors, Percent, UserPlus, Lightbulb, BarChart3 } from 'lucide-react';
 import { Progress } from "@/components/ui/progress";
-
-// --- DADOS DE EXEMPLO (PLACEHOLDERS) ---
-
-const dailyRevenue = 1345.50;
-const dailyAppointments = 18;
-const avgServiceTime = 42;
-const efficiencyRate = 85;
-const newCustomersToday = 3;
-const returnRate = 75;
-const dailyGoal = 2000;
-
-const faturamentoVsMeta = (dailyRevenue / dailyGoal) * 100;
-
-const barberPerformanceData = [
-  { name: 'Everton', Faturamento: 480.00, Atendimentos: 6 },
-  { name: 'Eduardo', Faturamento: 425.50, Atendimentos: 6 },
-  { name: 'Raimundo', Faturamento: 440.00, Atendimentos: 6 },
-];
-
-const weeklyEvolutionData = [
-  { name: 'Seg', Faturamento: 980 },
-  { name: 'Ter', Faturamento: 1150 },
-  { name: 'Qua', Faturamento: 1345 },
-  { name: 'Qui', Faturamento: 1280 },
-  { name: 'Sex', Faturamento: 1890 },
-  { name: 'Sáb', Faturamento: 2150 },
-];
-
-const serviceDistributionData = [
-  { name: 'Corte', value: 40, fill: 'hsl(var(--chart-1))'},
-  { name: 'Barba', value: 30, fill: 'hsl(var(--chart-2))'},
-  { name: 'Plano Premium', value: 15, fill: 'hsl(var(--plan-premium-gold))'},
-  { name: 'Outros', value: 15, fill: 'hsl(var(--chart-3))'},
-];
+import { appointments, barbers, customers, services } from '@/lib/data';
+import { isToday, parseISO } from 'date-fns';
 
 export function VisaoGeralDashboard() {
+    const todayAppointments = appointments.filter(a => isToday(parseISO(a.date)));
+    const concludedToday = todayAppointments.filter(a => a.status === 'concluido');
+    
+    const dailyRevenue = concludedToday.reduce((sum, a) => sum + (a.amountPaid || 0), 0);
+    const dailyAppointments = todayAppointments.length;
+    const avgServiceTime = concludedToday.length > 0 ? concludedToday.reduce((sum, a) => sum + a.duration, 0) / concludedToday.length : 0;
+    
+    const totalWorkTime = barbers.length * (20 - 9) * 60; // 9am to 8pm
+    const totalProductiveTime = appointments.filter(a => a.status === 'concluido' && isToday(parseISO(a.date))).reduce((sum, a) => sum + a.duration, 0);
+    const efficiencyRate = totalWorkTime > 0 ? (totalProductiveTime / totalWorkTime) * 100 : 0;
+
+    const newCustomersToday = customers.filter(c => c.registrationDate && isToday(parseISO(c.registrationDate))).length;
+
+    const recurrentCustomers = new Set(appointments.filter(a => a.status === 'concluido').map(a => a.customerId)).size;
+    const totalUniqueCustomers = new Set(appointments.map(a => a.customerId)).size;
+    const returnRate = totalUniqueCustomers > 0 ? (recurrentCustomers / totalUniqueCustomers) * 100 : 0;
+
+    const dailyGoal = 2000;
+    const faturamentoVsMeta = dailyGoal > 0 ? (dailyRevenue / dailyGoal) * 100 : 0;
+
+    const barberPerformanceData = barbers.map(barber => {
+        const barberAppointments = concludedToday.filter(a => a.barberId === barber.id);
+        const faturamento = barberAppointments.reduce((sum, a) => sum + (a.amountPaid || 0), 0);
+        return {
+            name: barber.name,
+            Faturamento: faturamento,
+            Atendimentos: barberAppointments.length,
+        };
+    });
+
+    const weeklyEvolutionData = Array.from({ length: 7 }).map((_, i) => {
+        const day = new Date();
+        day.setDate(day.getDate() - (6 - i));
+        const dayStr = day.toLocaleDateString('pt-BR', { weekday: 'short' });
+        const dayAppointments = appointments.filter(a => parseISO(a.date).toDateString() === day.toDateString() && a.status === 'concluido');
+        const faturamento = dayAppointments.reduce((sum, a) => sum + (a.amountPaid || 0), 0);
+        return { name: dayStr, Faturamento: faturamento };
+    });
+
+    const serviceDistributionData = services.map(service => {
+        const count = appointments.filter(a => a.serviceIds.includes(service.id)).length;
+        return { name: service.name, value: count };
+    }).filter(s => s.value > 0);
+    
+    const topServices = serviceDistributionData.sort((a,b) => b.value - a.value).slice(0, 3);
+    const otherServicesValue = serviceDistributionData.slice(3).reduce((acc, s) => acc + s.value, 0);
+    const finalServiceData = [...topServices, { name: 'Outros', value: otherServicesValue }].filter(d => d.value > 0).map((d, i) => ({...d, fill: `hsl(var(--chart-${i+1}))`}));
+
+
   return (
     <div className="space-y-6">
       {/* --- LINHA DE MÉTRICAS PRINCIPAIS --- */}
       <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
         <DashboardStatCard title="Faturamento do Dia" value={`R$ ${dailyRevenue.toFixed(2)}`} icon={DollarSign} description="Receita de hoje" />
         <DashboardStatCard title="Agendamentos do Dia" value={dailyAppointments.toString()} icon={Calendar} description="Total de hoje" />
-        <DashboardStatCard title="Tempo Médio Serviço" value={`${avgServiceTime} min`} icon={Clock} description="Média por atendimento" />
-        <DashboardStatCard title="Taxa de Eficiência" value={`${efficiencyRate}%`} icon={Percent} description="Ocupação da agenda" />
+        <DashboardStatCard title="Tempo Médio Serviço" value={`${avgServiceTime.toFixed(0)} min`} icon={Clock} description="Média por atendimento" />
+        <DashboardStatCard title="Taxa de Eficiência" value={`${efficiencyRate.toFixed(1)}%`} icon={Percent} description="Ocupação da agenda" />
         <DashboardStatCard title="Clientes Novos do Dia" value={newCustomersToday.toString()} icon={UserPlus} description="Novos clientes hoje" />
-        <DashboardStatCard title="Taxa de Retorno" value={`${returnRate}%`} icon={TrendingUp} description="Clientes recorrentes" />
+        <DashboardStatCard title="Taxa de Retorno" value={`${returnRate.toFixed(1)}%`} icon={TrendingUp} description="Clientes recorrentes" />
       </div>
 
       {/* --- FATURAMENTO VS META --- */}
@@ -109,7 +126,7 @@ export function VisaoGeralDashboard() {
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                  <Pie
-                    data={serviceDistributionData}
+                    data={finalServiceData}
                     cx="50%"
                     cy="50%"
                     labelLine={false}
@@ -117,7 +134,7 @@ export function VisaoGeralDashboard() {
                     dataKey="value"
                     label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
                 >
-                    {serviceDistributionData.map((entry, index) => (
+                    {finalServiceData.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={entry.fill} />
                     ))}
                 </Pie>

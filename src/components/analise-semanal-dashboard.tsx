@@ -6,60 +6,94 @@ import { DashboardStatCard } from "@/components/dashboard-stat-card";
 import { Users, Clock, PieChart as PieChartIcon, BarChart as BarChartIcon, CalendarClock, BatteryCharging, TrendingUp, Calendar, Watch, Lightbulb, TrendingDown, Flame, Target } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { Progress } from './ui/progress';
-
-// --- DADOS DE EXEMPLO (PLACEHOLDERS) ---
-
-const dailyData = [
-  { day: 'Segunda', revenue: 850.00, appointments: 12 },
-  { day: 'Terça', revenue: 920.00, appointments: 15 },
-  { day: 'Quarta', revenue: 1100.00, appointments: 18 },
-  { day: 'Quinta', revenue: 1250.00, appointments: 20 },
-  { day: 'Sexta', revenue: 1400.00, appointments: 22 },
-  { day: 'Sábado', revenue: 1800.00, appointments: 28 },
-  { day: 'Domingo', revenue: 600.00, appointments: 8 },
-];
-
-const weeklyPerformanceData = [
-    { day: 'Seg', 'Everton': 320, 'Eduardo': 280, 'Raimundo': 250 },
-    { day: 'Ter', 'Everton': 380, 'Eduardo': 310, 'Raimundo': 230 },
-    { day: 'Qua', 'Everton': 450, 'Eduardo': 350, 'Raimundo': 300 },
-    { day: 'Qui', 'Everton': 480, 'Eduardo': 400, 'Raimundo': 370 },
-    { day: 'Sex', 'Everton': 550, 'Eduardo': 450, 'Raimundo': 400 },
-    { day: 'Sáb', 'Everton': 780, 'Eduardo': 520, 'Raimundo': 500 },
-    { day: 'Dom', 'Everton': 250, 'Eduardo': 200, 'Raimundo': 150 },
-];
-
-const comparisonData = [
-    { day: 'Seg', 'Esta Semana': 850, 'Semana Anterior': 800 },
-    { day: 'Ter', 'Esta Semana': 920, 'Semana Anterior': 880 },
-    { day: 'Qua', 'Esta Semana': 1100, 'Semana Anterior': 1050 },
-    { day: 'Qui', 'Esta Semana': 1250, 'Semana Anterior': 1200 },
-    { day: 'Sex', 'Esta Semana': 1400, 'Semana Anterior': 1350 },
-    { day: 'Sáb', 'Esta Semana': 1800, 'Semana Anterior': 1750 },
-    { day: 'Dom', 'Esta Semana': 600, 'Semana Anterior': 550 },
-];
-
-const scheduleDistributionData = [
-    { slot: '8h-10h', Atendimentos: 45 },
-    { slot: '10h-12h', Atendimentos: 65 },
-    { slot: '12h-14h', Atendimentos: 55 },
-    { slot: '14h-16h', Atendimentos: 85 },
-    { slot: '16h-18h', Atendimentos: 75 },
-    { slot: '18h-20h', Atendimentos: 35 },
-];
-
-const efficiencyByDayData = [
-  { day: 'Seg', Eficiência: 70 },
-  { day: 'Ter', Eficiência: 75 },
-  { day: 'Qua', Eficiência: 85 },
-  { day: 'Qui', Eficiência: 92 },
-  { day: 'Sex', Eficiência: 95 },
-  { day: 'Sáb', Eficiência: 98 },
-  { day: 'Dom', Eficiência: 60 },
-];
-
+import { appointments, barbers } from '@/lib/data';
+import { startOfWeek, endOfWeek, addDays, parseISO, isWithinInterval, getHours, format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 
 export function AnaliseSemanalDashboard() {
+    const today = new Date();
+    const startOfThisWeek = startOfWeek(today, { locale: ptBR });
+    const endOfThisWeek = endOfWeek(today, { locale: ptBR });
+    const startOfLastWeek = subDays(startOfThisWeek, 7);
+    const endOfLastWeek = subDays(endOfThisWeek, 7);
+
+    const weeklyAppointments = appointments.filter(a => {
+        const appDate = parseISO(a.date);
+        return isWithinInterval(appDate, { start: startOfThisWeek, end: endOfThisWeek }) && a.status === 'concluido';
+    });
+
+    const lastWeeklyAppointments = appointments.filter(a => {
+        const appDate = parseISO(a.date);
+        return isWithinInterval(appDate, { start: startOfLastWeek, end: endOfLastWeek }) && a.status === 'concluido';
+    });
+
+    const dailyData = Array.from({ length: 7 }).map((_, i) => {
+        const day = addDays(startOfThisWeek, i);
+        const dayAppointments = weeklyAppointments.filter(a => parseISO(a.date).toDateString() === day.toDateString());
+        return {
+            day: format(day, 'EEEE', { locale: ptBR }),
+            revenue: dayAppointments.reduce((sum, a) => sum + (a.amountPaid || 0), 0),
+            appointments: dayAppointments.length,
+        };
+    });
+
+    const weeklyPerformanceData = Array.from({ length: 7 }).map((_, i) => {
+        const day = addDays(startOfThisWeek, i);
+        const dayStr = format(day, 'E', { locale: ptBR });
+        let performance: { [key: string]: any } = { day: dayStr };
+        barbers.forEach(barber => {
+            performance[barber.name] = weeklyAppointments
+                .filter(a => a.barberId === barber.id && parseISO(a.date).toDateString() === day.toDateString())
+                .reduce((sum, a) => sum + (a.amountPaid || 0), 0);
+        });
+        return performance;
+    });
+
+    const comparisonData = Array.from({ length: 7 }).map((_, i) => {
+        const dayCurrentWeek = addDays(startOfThisWeek, i);
+        const dayLastWeek = addDays(startOfLastWeek, i);
+        const dayStr = format(dayCurrentWeek, 'E', { locale: ptBR });
+
+        const revenueThisWeek = weeklyAppointments
+            .filter(a => parseISO(a.date).toDateString() === dayCurrentWeek.toDateString())
+            .reduce((sum, a) => sum + (a.amountPaid || 0), 0);
+        
+        const revenueLastWeek = lastWeeklyAppointments
+            .filter(a => parseISO(a.date).toDateString() === dayLastWeek.toDateString())
+            .reduce((sum, a) => sum + (a.amountPaid || 0), 0);
+
+        return {
+            day: dayStr,
+            'Esta Semana': revenueThisWeek,
+            'Semana Anterior': revenueLastWeek,
+        };
+    });
+
+    const scheduleDistributionData = Array.from({ length: 6 }).map((_, i) => {
+        const startHour = 8 + i * 2;
+        const endHour = startHour + 2;
+        const slot = `${startHour}h-${endHour}h`;
+        const count = weeklyAppointments.filter(a => {
+            const hour = getHours(parseISO(`${a.date}T${a.time}`));
+            return hour >= startHour && hour < endHour;
+        }).length;
+        return { slot, Atendimentos: count };
+    });
+
+    const efficiencyByDayData = Array.from({ length: 7 }).map((_, i) => {
+        const day = addDays(startOfThisWeek, i);
+        const dayStr = format(day, 'E', { locale: ptBR });
+        const dayAppointments = weeklyAppointments.filter(a => parseISO(a.date).toDateString() === day.toDateString());
+        const productiveMinutes = dayAppointments.reduce((sum, a) => sum + a.duration, 0);
+        const workingMinutes = barbers.length * (20 - 9) * 60;
+        const efficiency = workingMinutes > 0 ? (productiveMinutes / workingMinutes) * 100 : 0;
+        return { day: dayStr, Eficiência: efficiency > 100 ? 100 : efficiency };
+    });
+
+    const bestDay = dailyData.reduce((max, current) => current.revenue > max.revenue ? current : max, { revenue: -1, day: 'N/A' });
+    const worstDay = dailyData.reduce((min, current) => current.revenue < min.revenue ? current : min, { revenue: Infinity, day: 'N/A' });
+
+
   return (
     <div className="space-y-6">
        <CardHeader className='p-0 mb-4'>
@@ -109,8 +143,8 @@ export function AnaliseSemanalDashboard() {
               <AreaChart data={efficiencyByDayData}>
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="day" tick={{ fontSize: 12 }} />
-                <YAxis tick={{ fontSize: 12 }} tickFormatter={(value) => `${value}%`} />
-                <Tooltip />
+                <YAxis tick={{ fontSize: 12 }} tickFormatter={(value) => `${value.toFixed(0)}%`} domain={[0, 100]} />
+                <Tooltip formatter={(value: number) => `${value.toFixed(1)}%`} />
                 <Area type="monotone" dataKey="Eficiência" stroke="hsl(var(--chart-1))" fill="hsl(var(--chart-1))" fillOpacity={0.3} />
               </AreaChart>
             </ResponsiveContainer>
@@ -129,9 +163,9 @@ export function AnaliseSemanalDashboard() {
                 <YAxis tick={{ fontSize: 12 }}/>
                 <Tooltip cursor={{fill: 'hsl(var(--accent))'}}/>
                 <Legend />
-                <Bar dataKey="Everton" stackId="a" fill="hsl(var(--chart-1))" name="Everton" />
-                <Bar dataKey="Eduardo" stackId="a" fill="hsl(var(--chart-2))" name="Eduardo" />
-                <Bar dataKey="Raimundo" stackId="a" fill="hsl(var(--chart-3))" name="Raimundo" />
+                 {barbers.map((barber, i) => (
+                    <Bar key={barber.id} dataKey={barber.name} stackId="a" fill={`hsl(var(--chart-${i+1}))`} name={barber.name} />
+                 ))}
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -146,7 +180,7 @@ export function AnaliseSemanalDashboard() {
                 <BarChart data={scheduleDistributionData}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} />
                     <XAxis dataKey="slot" tick={{ fontSize: 12 }}/>
-                    <YAxis tick={{ fontSize: 12 }} />
+                    <YAxis tick={{ fontSize: 12 }} allowDecimals={false} />
                     <Tooltip cursor={{fill: 'hsl(var(--accent))'}}/>
                     <Bar dataKey="Atendimentos" name="Atendimentos" radius={[4, 4, 0, 0]} fill="hsl(var(--chart-4))" />
                 </BarChart>
@@ -160,25 +194,29 @@ export function AnaliseSemanalDashboard() {
                 <CardTitle className="flex items-center gap-2"><Lightbulb className="w-5 h-5 text-amber-400" /> Insights Semanais</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-                <div className="flex items-start gap-4 p-4 bg-muted/50 rounded-lg">
-                    <TrendingUp className="w-5 h-5 text-green-500 mt-1" />
-                    <div>
-                        <h4 className="font-semibold">Melhor Dia</h4>
-                        <p className="text-sm text-muted-foreground">Sábado com R$ 1.800 (44% acima da média). Considere expandir horários aos sábados.</p>
+                {bestDay.day !== 'N/A' && (
+                    <div className="flex items-start gap-4 p-4 bg-muted/50 rounded-lg">
+                        <TrendingUp className="w-5 h-5 text-green-500 mt-1" />
+                        <div>
+                            <h4 className="font-semibold">Melhor Dia</h4>
+                            <p className="text-sm text-muted-foreground">{bestDay.day} foi o dia de maior faturamento com R$ {bestDay.revenue.toFixed(2)}. Considere expandir horários neste dia.</p>
+                        </div>
                     </div>
-                </div>
-                 <div className="flex items-start gap-4 p-4 bg-muted/50 rounded-lg">
-                    <TrendingDown className="w-5 h-5 text-red-500 mt-1" />
-                    <div>
-                        <h4 className="font-semibold">Oportunidade</h4>
-                        <p className="text-sm text-muted-foreground">Domingo tem menor movimento e eficiência. Promoções especiais ou fechamento para descanso podem ser opções.</p>
+                )}
+                 {worstDay.day !== 'N/A' && worstDay.revenue < Infinity && (
+                    <div className="flex items-start gap-4 p-4 bg-muted/50 rounded-lg">
+                        <TrendingDown className="w-5 h-5 text-red-500 mt-1" />
+                        <div>
+                            <h4 className="font-semibold">Oportunidade</h4>
+                            <p className="text-sm text-muted-foreground">{worstDay.day} teve o menor movimento. Promoções especiais ou fechamento para descanso podem ser opções.</p>
+                        </div>
                     </div>
-                </div>
+                )}
                  <div className="flex items-start gap-4 p-4 bg-muted/50 rounded-lg">
                     <Flame className="w-5 h-5 text-blue-500 mt-1" />
                     <div>
                         <h4 className="font-semibold">Tendência de Eficiência</h4>
-                        <p className="text-sm text-muted-foreground">A eficiência cresce consistentemente até sábado. Avalie a carga de trabalho no domingo para evitar burnout.</p>
+                        <p className="text-sm text-muted-foreground">A eficiência cresce consistentemente ao longo da semana. Avalie a carga de trabalho para evitar burnout no pico.</p>
                     </div>
                 </div>
             </CardContent>

@@ -6,27 +6,92 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { CheckCircle, Edit, Flag, Target, TrendingUp, Users } from "lucide-react";
 import Image from "next/image";
+import { appointments, barbers, contracts, customers } from "@/lib/data";
+import { getMonth, getYear, isThisMonth, parseISO, subMonths } from "date-fns";
 
-// --- DADOS DE EXEMPLO (PLACEHOLDERS) ---
-
-const monthlyGoals = {
-    revenue: { current: 18540.50, goal: 25000 },
-    newCustomers: { current: 42, goal: 60 },
-    planSales: { current: 8, goal: 15 },
-};
-
-const barberGoals = [
-    { name: 'Everton', image: "https://i.postimg.cc/RqbTZn2b/kling-20250805-Image-Reference-An-ultra-2024-0.png", revenue: { current: 4800, goal: 6000 }, ratingGoal: 4.9, attendanceGoal: 98 },
-    { name: 'Eduardo', image: "https://i.postimg.cc/F7dVdH4F/kling-20250805-Image-Reference-An-ultra-r-2070-0.png", revenue: { current: 4250, goal: 5800 }, ratingGoal: 4.9, attendanceGoal: 99 },
-    { name: 'Raimundo', image: "https://i.postimg.cc/bdvTPRVt/kling-20250805-Image-Reference-An-ultra-r-2072-0.png", revenue: { current: 4400, goal: 5800 }, ratingGoal: 4.8, attendanceGoal: 97 },
-];
-
-const history = [
-    { period: "Mês Anterior", revenue: "105%", newCustomers: "98%", planSales: "110%" },
-    { period: "2 Meses Atrás", revenue: "102%", newCustomers: "105%", planSales: "100%" },
-];
+const getBarberImage = (name: string) => {
+    if (name === 'Everton') return "https://i.postimg.cc/RqbTZn2b/kling-20250805-Image-Reference-An-ultra-2024-0.png";
+    if (name === 'Raimundo') return "https://i.postimg.cc/F7dVdH4F/kling-20250805-Image-Reference-An-ultra-r-2070-0.png";
+    if (name === 'Raimundo') return "https://i.postimg.cc/bdvTPRVt/kling-20250805-Image-Reference-An-ultra-r-2072-0.png";
+    return `https://placehold.co/100x100.png`;
+}
 
 export function MetasObjetivosDashboard() {
+  const now = new Date();
+  
+  // Goals (can be moved to a config file)
+  const GOALS = {
+      dailyRevenue: 1500,
+      weeklyRevenue: 9000,
+      monthlyRevenue: 36000,
+      annualRevenue: 432000,
+      monthlyNewCustomers: 60,
+      monthlyPlanSales: 15,
+      barberMonthlyRevenue: 6000,
+      barberRating: 4.8,
+      barberAttendance: 98,
+  }
+
+  // --- DYNAMIC CALCULATIONS ---
+  
+  const thisMonthAppointments = appointments.filter(a => a.status === 'concluido' && isThisMonth(parseISO(a.date)));
+  const thisMonthRevenue = thisMonthAppointments.reduce((sum, a) => sum + (a.amountPaid || 0), 0);
+  
+  const thisMonthNewCustomers = customers.filter(c => c.registrationDate && isThisMonth(parseISO(c.registrationDate))).length;
+  
+  const thisMonthPlanSales = contracts.filter(c => isThisMonth(parseISO(c.transactionDate))).length;
+
+  const monthlyGoals = {
+      revenue: { current: thisMonthRevenue, goal: GOALS.monthlyRevenue },
+      newCustomers: { current: thisMonthNewCustomers, goal: GOALS.monthlyNewCustomers },
+      planSales: { current: thisMonthPlanSales, goal: GOALS.monthlyPlanSales },
+  };
+
+  const barberGoals = barbers.map(barber => {
+    const barberApps = thisMonthAppointments.filter(a => a.barberId === barber.id);
+    const revenue = barberApps.reduce((sum, a) => sum + (a.amountPaid || 0), 0);
+
+    // Placeholder data
+    const barberData:any = {
+        'Everton': { rating: 4.9, attendance: 98 },
+        'Eduardo': { rating: 4.9, attendance: 99 },
+        'Raimundo': { rating: 4.8, attendance: 97 },
+    }
+    
+    return {
+        name: barber.name,
+        image: getBarberImage(barber.name),
+        revenue: { current: revenue, goal: GOALS.barberMonthlyRevenue },
+        ratingGoal: barberData[barber.name]?.rating || 0,
+        attendanceGoal: barberData[barber.name]?.attendance || 0,
+    }
+  });
+  
+  const getHistoricProgress = (monthsAgo: number) => {
+    const targetMonth = getMonth(subMonths(now, monthsAgo));
+    const targetYear = getYear(subMonths(now, monthsAgo));
+
+    const monthAppointments = appointments.filter(a => a.status === 'concluido' && getMonth(parseISO(a.date)) === targetMonth && getYear(parseISO(a.date)) === targetYear);
+    const revenue = monthAppointments.reduce((sum, a) => sum + (a.amountPaid || 0), 0);
+
+    const newCustomers = customers.filter(c => c.registrationDate && getMonth(parseISO(c.registrationDate)) === targetMonth && getYear(parseISO(c.registrationDate)) === targetYear).length;
+    
+    const planSales = contracts.filter(c => getMonth(parseISO(c.transactionDate)) === targetMonth && getYear(parseISO(c.transactionDate)) === targetYear).length;
+
+    return {
+        revenue: GOALS.monthlyRevenue > 0 ? (revenue / GOALS.monthlyRevenue * 100).toFixed(0) + '%' : '0%',
+        newCustomers: GOALS.monthlyNewCustomers > 0 ? (newCustomers / GOALS.monthlyNewCustomers * 100).toFixed(0) + '%' : '0%',
+        planSales: GOALS.monthlyPlanSales > 0 ? (planSales / GOALS.monthlyPlanSales * 100).toFixed(0) + '%' : '0%',
+    }
+  };
+  
+  const history = [
+    { period: "Mês Anterior", ...getHistoricProgress(1) },
+    { period: "2 Meses Atrás", ...getHistoricProgress(2) },
+  ];
+
+  const annualProjection = thisMonthRevenue > 0 ? (thisMonthRevenue / (now.getDate() / 30.44)) * 12 : 0; // Simple projection
+
   return (
     <div className="space-y-6">
       {/* --- DEFINIÇÃO DE METAS --- */}
@@ -41,19 +106,19 @@ export function MetasObjetivosDashboard() {
         <CardContent className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <div className="p-4 bg-muted/50 rounded-lg">
             <p className="text-sm font-medium text-muted-foreground">Meta Diária (Faturamento)</p>
-            <p className="text-2xl font-bold">R$ 1.500</p>
+            <p className="text-2xl font-bold">R$ {GOALS.dailyRevenue.toFixed(2)}</p>
           </div>
            <div className="p-4 bg-muted/50 rounded-lg">
             <p className="text-sm font-medium text-muted-foreground">Meta Semanal (Faturamento)</p>
-            <p className="text-2xl font-bold">R$ 9.000</p>
+            <p className="text-2xl font-bold">R$ {GOALS.weeklyRevenue.toFixed(2)}</p>
           </div>
            <div className="p-4 bg-muted/50 rounded-lg">
             <p className="text-sm font-medium text-muted-foreground">Meta Mensal (Faturamento)</p>
-            <p className="text-2xl font-bold">R$ 36.000</p>
+            <p className="text-2xl font-bold">R$ {GOALS.monthlyRevenue.toFixed(2)}</p>
           </div>
            <div className="p-4 bg-muted/50 rounded-lg">
             <p className="text-sm font-medium text-muted-foreground">Meta Anual (Faturamento)</p>
-            <p className="text-2xl font-bold">R$ 432.000</p>
+            <p className="text-2xl font-bold">R$ {GOALS.annualRevenue.toFixed(2)}</p>
           </div>
         </CardContent>
       </Card>
@@ -98,8 +163,8 @@ export function MetasObjetivosDashboard() {
                 <CardDescription>Estimativa com base no desempenho atual.</CardDescription>
             </CardHeader>
             <CardContent>
-                <p className="text-3xl font-bold text-green-600">R$ 451.250,00</p>
-                <p className="text-sm text-muted-foreground">Uma projeção de <span className="font-bold text-green-600">104%</span> da meta anual.</p>
+                <p className="text-3xl font-bold text-green-600">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(annualProjection)}</p>
+                <p className="text-sm text-muted-foreground">Uma projeção de <span className="font-bold text-green-600">{GOALS.annualRevenue > 0 ? (annualProjection / GOALS.annualRevenue * 100).toFixed(1) : 0}%</span> da meta anual.</p>
             </CardContent>
         </Card>
         {/* --- HISTÓRICO DE ATINGIMENTO --- */}
@@ -145,8 +210,8 @@ export function MetasObjetivosDashboard() {
                     <TableRow>
                         <TableHead>Barbeiro</TableHead>
                         <TableHead>Progresso Faturamento</TableHead>
-                        <TableHead>Meta Avaliação</TableHead>
-                        <TableHead>Meta Frequência</TableHead>
+                        <TableHead>Avaliação (Meta)</TableHead>
+                        <TableHead>Frequência (Meta)</TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
