@@ -1,6 +1,7 @@
 
 
 
+
 import { db } from './firebase';
 import { collection, getDocs, addDoc, doc, setDoc, deleteDoc, writeBatch, query, where, getCountFromServer, getDoc, updateDoc } from "firebase/firestore";
 import { format, parseISO, parse, addMonths } from 'date-fns';
@@ -132,7 +133,7 @@ export const barbers: Barber[] = [
 
 export const services: Service[] = [
     { id: '1', name: 'Barba', duration: 30, price: 75 },
-    { id: '2', name: 'Corte de Cabelo', duration: 45, price: 75 },
+    { id: '2', name: 'Corte de Cabelo', duration: 30, price: 75 },
     { id: '3', name: 'Corte Maquina', duration: 30, price: 60 },
     { id: '4', name: 'Depilação de Orelha', duration: 15, price: 35 },
     { id: '5', name: 'Depilação Nariz', duration: 15, price: 35 },
