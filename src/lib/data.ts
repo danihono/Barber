@@ -3,9 +3,10 @@
 
 
 
+
 import { db } from './firebase';
 import { collection, getDocs, addDoc, doc, setDoc, deleteDoc, writeBatch, query, where, getCountFromServer, getDoc, updateDoc } from "firebase/firestore";
-import { format, parseISO, parse, addMonths } from 'date-fns';
+import { format, parseISO, parse, addMonths, subDays } from 'date-fns';
 
 export type Customer = {
     id: string;
@@ -66,13 +67,22 @@ export type Contract = {
     status: 'Ativo' | 'Inativo' | 'Cancelado' | 'Ativa';
 };
 
-export let customers: Customer[] = [];
+export let customers: Customer[] = [
+    { id: 'c4', name: 'Heitor', email: 'heitor@example.com', phone: '19999999994', plan: 'Nenhum', nextPayment: null, preferences: [], registrationDate: '01/01/2024' },
+    { id: 'c5', name: 'Jorge', email: 'jorge@example.com', phone: '19999999995', plan: 'Nenhum', nextPayment: null, preferences: [], registrationDate: '01/01/2024' },
+    { id: 'c6', name: 'Enrico', email: 'enrico@example.com', phone: '19999999996', plan: 'Nenhum', nextPayment: null, preferences: [], registrationDate: '01/01/2024' },
+    { id: 'c7', name: 'Luigi', email: 'luigi@example.com', phone: '19999999997', plan: 'Nenhum', nextPayment: null, preferences: [], registrationDate: '01/01/2024' },
+];
 
 // Fetch customers from Firestore
 export const fetchCustomers = async () => {
     try {
         const querySnapshot = await getDocs(collection(db, "customers"));
-        customers = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Customer));
+        // Temporarily merge static data with firestore for testing
+        const firestoreCustomers = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Customer));
+        const customerIds = new Set(firestoreCustomers.map(c => c.id));
+        const merged = [...firestoreCustomers, ...customers.filter(c => !customerIds.has(c.id))];
+        customers = merged;
         return customers;
     } catch (error) {
         console.error("Error fetching customers: ", error);
@@ -150,13 +160,21 @@ export const services: Service[] = [
     { id: '15', name: 'Tintura', duration: 60, price: 80 },
 ];
 
-export let appointments: Appointment[] = [];
+export let appointments: Appointment[] = [
+    { id: 'app4', customerId: 'c4', barberId: '1', serviceIds: ['2'], date: format(subDays(new Date(), 30), 'yyyy-MM-dd'), time: '10:00', duration: 30, status: 'concluido', origin: 'reception', amountPaid: 75, paymentMethod: 'pix' },
+    { id: 'app5', customerId: 'c5', barberId: '2', serviceIds: ['2'], date: format(subDays(new Date(), 35), 'yyyy-MM-dd'), time: '11:00', duration: 30, status: 'concluido', origin: 'reception', amountPaid: 75, paymentMethod: 'pix' },
+    { id: 'app6', customerId: 'c6', barberId: '3', serviceIds: ['2'], date: format(subDays(new Date(), 40), 'yyyy-MM-dd'), time: '14:00', duration: 30, status: 'concluido', origin: 'reception', amountPaid: 75, paymentMethod: 'pix' },
+    { id: 'app7', customerId: 'c7', barberId: '1', serviceIds: ['2'], date: format(subDays(new Date(), 45), 'yyyy-MM-dd'), time: '16:00', duration: 30, status: 'concluido', origin: 'reception', amountPaid: 75, paymentMethod: 'pix' },
+];
 
 // Fetch appointments from Firestore
 export const fetchAppointments = async () => {
     try {
         const querySnapshot = await getDocs(collection(db, "appointments"));
-        appointments = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Appointment));
+        const firestoreAppointments = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Appointment));
+        const appointmentIds = new Set(firestoreAppointments.map(a => a.id));
+        const merged = [...firestoreAppointments, ...appointments.filter(a => !appointmentIds.has(a.id))];
+        appointments = merged;
         return appointments;
     } catch (error) {
         console.error("Error fetching appointments: ", error);
@@ -367,3 +385,4 @@ export const syncCustomerPlansFromContracts = async () => {
     
 
     
+
