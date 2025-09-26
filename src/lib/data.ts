@@ -4,6 +4,7 @@
 
 
 
+
 import { db } from './firebase';
 import { collection, getDocs, addDoc, doc, setDoc, deleteDoc, writeBatch, query, where, getCountFromServer, getDoc, updateDoc } from "firebase/firestore";
 import { format, parseISO, parse, addMonths, subDays } from 'date-fns';
@@ -72,6 +73,7 @@ export let customers: Customer[] = [
     { id: 'c5', name: 'Jorge', email: 'jorge@example.com', phone: '19999999995', plan: 'Nenhum', nextPayment: null, preferences: [], registrationDate: '01/01/2024' },
     { id: 'c6', name: 'Enrico', email: 'enrico@example.com', phone: '19999999996', plan: 'Nenhum', nextPayment: null, preferences: [], registrationDate: '01/01/2024' },
     { id: 'c7', name: 'Luigi', email: 'luigi@example.com', phone: '19999999997', plan: 'Nenhum', nextPayment: null, preferences: [], registrationDate: '01/01/2024' },
+    { id: 'c8', name: 'Everton Carvalho', email: 'everton.carvalho@example.com', phone: '19999999998', plan: 'Nenhum', nextPayment: null, preferences: [], registrationDate: '01/01/2024' },
 ];
 
 // Fetch customers from Firestore
@@ -165,6 +167,7 @@ export let appointments: Appointment[] = [
     { id: 'app5', customerId: 'c5', barberId: '2', serviceIds: ['2'], date: format(subDays(new Date(), 35), 'yyyy-MM-dd'), time: '11:00', duration: 30, status: 'concluido', origin: 'reception', amountPaid: 75, paymentMethod: 'pix' },
     { id: 'app6', customerId: 'c6', barberId: '3', serviceIds: ['2'], date: format(subDays(new Date(), 40), 'yyyy-MM-dd'), time: '14:00', duration: 30, status: 'concluido', origin: 'reception', amountPaid: 75, paymentMethod: 'pix' },
     { id: 'app7', customerId: 'c7', barberId: '1', serviceIds: ['2'], date: format(subDays(new Date(), 45), 'yyyy-MM-dd'), time: '16:00', duration: 30, status: 'concluido', origin: 'reception', amountPaid: 75, paymentMethod: 'pix' },
+    { id: 'app8', customerId: 'c8', barberId: '1', serviceIds: ['2'], date: format(subDays(new Date(), 35), 'yyyy-MM-dd'), time: '10:00', duration: 30, status: 'concluido', origin: 'reception', amountPaid: 75, paymentMethod: 'pix' },
 ];
 
 // Fetch appointments from Firestore
@@ -385,4 +388,5 @@ export const syncCustomerPlansFromContracts = async () => {
     
 
     
+
 
