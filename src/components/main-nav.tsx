@@ -22,8 +22,7 @@ const links = [
                 subLinks: [
                     { href: '/customers', label: 'Lista de Clientes', icon: List, tooltip: "Lista de Clientes" },
                     { href: '/customers/new', label: 'Cadastrar Clientes', icon: UserPlus, tooltip: "Cadastrar Clientes" },
-                    { href: '/customers/blocked', label: 'Clientes Bloqueados', icon: UserCog, tooltip: "Clientes Bloqueados" },
-                    { href: '/customers/repurchases', label: 'Clientes Recompras', icon: Repeat, tooltip: "Clientes Recompras" },
+                    { href: '/customers/avulsos', label: 'Clientes Avulsos', icon: User, tooltip: "Clientes Avulsos" },
                 ]
             },
             { href: '/pre-approved-customers', label: 'Cliente pré-aprovado', icon: UserCheck, tooltip: 'Clientes Pré-Aprovados' },
