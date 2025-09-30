@@ -25,9 +25,6 @@ const links = [
                     { href: '/customers/avulsos', label: 'Clientes Avulsos', icon: User, tooltip: "Clientes Avulsos" },
                 ]
             },
-            { href: '/pre-approved-customers', label: 'Cliente pré-aprovado', icon: UserCheck, tooltip: 'Clientes Pré-Aprovados' },
-            { href: '/pre-canceled-customers', label: 'Cliente pré-cancelado', icon: UserX, tooltip: 'Clientes Pré-Cancelados' },
-            { href: '/holiday-hours', label: 'Horários de feriados', icon: CalendarOff, tooltip: 'Horários de Feriados' },
         ]
     },
     {
