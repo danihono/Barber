@@ -192,7 +192,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
 
     return (
         <>
-            <Card className="h-full flex flex-col shadow-none border-0 relative z-0">
+            <Card className="h-full flex flex-col shadow-none border-0">
                 <CardHeader className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-b">
                      <div className="flex items-center gap-2">
                         <Button variant="outline" size="sm" onClick={() => setSelectedDate(new Date())}>Hoje</Button>

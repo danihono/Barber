@@ -104,7 +104,7 @@ export default function AgendarPage() {
     const isBookingComplete = selectedService && selectedDate && selectedBarber && selectedTime;
 
     const getBarberImage = (name: string) => {
-        if (name === 'Everton') {
+        if (name === 'Everton Carvalho') {
             return "https://i.postimg.cc/RqbTZn2b/kling-20250805-Image-Reference-An-ultra-2024-0.png";
         }
         if (name === 'Raimundo') {

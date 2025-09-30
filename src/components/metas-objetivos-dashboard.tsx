@@ -10,9 +10,9 @@ import { appointments, barbers, contracts, customers } from "@/lib/data";
 import { getMonth, getYear, isThisMonth, parseISO, subMonths } from "date-fns";
 
 const getBarberImage = (name: string) => {
-    if (name === 'Everton') return "https://i.postimg.cc/RqbTZn2b/kling-20250805-Image-Reference-An-ultra-2024-0.png";
+    if (name === 'Everton Carvalho') return "https://i.postimg.cc/RqbTZn2b/kling-20250805-Image-Reference-An-ultra-2024-0.png";
     if (name === 'Raimundo') return "https://i.postimg.cc/F7dVdH4F/kling-20250805-Image-Reference-An-ultra-r-2070-0.png";
-    if (name === 'Raimundo') return "https://i.postimg.cc/bdvTPRVt/kling-20250805-Image-Reference-An-ultra-r-2072-0.png";
+    if (name === 'Eduardo') return "https://i.postimg.cc/bdvTPRVt/kling-20250805-Image-Reference-An-ultra-r-2072-0.png";
     return `https://placehold.co/100x100.png`;
 }
 
@@ -53,7 +53,7 @@ export function MetasObjetivosDashboard() {
 
     // Placeholder data
     const barberData:any = {
-        'Everton': { rating: 4.9, attendance: 98 },
+        'Everton Carvalho': { rating: 4.9, attendance: 98 },
         'Eduardo': { rating: 4.9, attendance: 99 },
         'Raimundo': { rating: 4.8, attendance: 97 },
     }
