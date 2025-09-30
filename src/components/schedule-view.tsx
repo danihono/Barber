@@ -170,7 +170,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
     const displayBarbers = viewMode === 'barber' && barberId ? barbers.filter(b => b.id === barberId) : barbers;
 
     const getBarberImage = (name: string) => {
-        if (name === 'Everton') return "https://i.postimg.cc/RqbTZn2b/kling-20250805-Image-Reference-An-ultra-2024-0.png";
+        if (name === 'Everton Carvalho') return "https://i.postimg.cc/RqbTZn2b/kling-20250805-Image-Reference-An-ultra-2024-0.png";
         if (name === 'Raimundo') return "https://i.postimg.cc/bdvTPRVt/kling-20250805-Image-Reference-An-ultra-r-2072-0.png";
         if (name === 'Eduardo') return "https://i.postimg.cc/F7dVdH4F/kling-20250805-Image-Reference-An-ultra-r-2070-0.png";
         return `https://placehold.co/100x100.png`;
@@ -192,7 +192,7 @@ export function ScheduleView({ viewMode = 'admin', barberId = null }: ScheduleVi
 
     return (
         <>
-            <Card className="h-full flex flex-col shadow-none border-0">
+            <Card className="h-full flex flex-col shadow-none border-0 relative z-0">
                 <CardHeader className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-b">
                      <div className="flex items-center gap-2">
                         <Button variant="outline" size="sm" onClick={() => setSelectedDate(new Date())}>Hoje</Button>
